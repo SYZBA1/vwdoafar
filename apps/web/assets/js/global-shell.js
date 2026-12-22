@@ -259,7 +259,7 @@
       </div>
       <div class="global-footer-bottom">
         <div class="global-footer-bottom-inner">
-          <span>Rescue websites · <a href="resources.html">Publications</a> · <a href="contact.html">Privacy</a> · <a href="contact.html">Terms</a></span>
+          <span>VWDO websites · <a href="resources.html">Publications</a> · <a href="contact.html">Privacy</a> · <a href="contact.html">Terms</a></span>
           <div>
             <span>VWDO · Ethiopian Resident Charity · Reg. No. 2177</span>
           </div>
