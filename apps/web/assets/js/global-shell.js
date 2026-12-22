@@ -144,26 +144,31 @@
                 <a href="resources.html">Annual Profile</a>
               </div>
             </div>
-            <button class="global-search" type="button" aria-label="${text("search")}">⌕</button>
+            <div class="global-nav-item">
+              <a class="${activePage === "projects" ? "active" : ""}" href="projects.html">Projects</a>
+              <div class="global-mega-menu">
+                <a href="projects.html">Projects Portfolio</a>
+                <a href="programs.html">Programs</a>
+                <a href="where-we-work.html">Field Locations</a>
+                <a href="gallery.html">Photo Gallery</a>
+              </div>
+            </div>
+            <div class="global-nav-item">
+              <a href="resources.html">Report</a>
+            </div>
           </nav>
+          <button class="global-search" type="button" aria-label="${text("search")}">⌕</button>
           <a class="global-donate" href="donate.html">${text("donate")} ♡</a>
           <button class="global-menu-toggle" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
         </div>
-      </div>
-      <div class="global-profile-bar">
-        <div class="global-profile-inner">
-          <span aria-hidden="true">📢</span>
-          <span>Read our latest organizational profile and publications</span>
-          <a href="assets/pdf/VWDO-Profile-New.pdf">Download PDF reports →</a>
-        </div>
-        <button class="global-profile-close" type="button" aria-label="Close profile notice">×</button>
       </div>
       <nav class="global-mobile-panel" aria-label="Mobile navigation">
         <a href="index.html">${text("home")}</a>
         <a href="about.html">${text("who")}</a>
         <a href="programs.html">${text("what")}</a>
         <a href="where-we-work.html">${text("where")}</a>
-        <a href="projects.html">${text("organization")} · ${translations[lang].what}</a>
+        <a href="projects.html">Projects</a>
+        <a href="resources.html">Report</a>
         <a href="news.html">${text("news")}</a>
         <a href="resources.html">${text("resources")}</a>
         <a href="contact.html">${text("contact")}</a>
@@ -180,8 +185,19 @@
       localStorage.setItem("vwdo-language", language() === "en" ? "am" : "en");
       window.location.reload();
     }));
-    header.querySelector(".global-profile-close").addEventListener("click", function () {
-      header.querySelector(".global-profile-bar").remove();
+    header.querySelector(".global-search").addEventListener("click", function () {
+      let modal = document.querySelector(".search-modal-overlay");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.className = "search-modal-overlay";
+        modal.innerHTML = '<div class="search-modal-box"><button class="search-modal-close" aria-label="Close search">&times;</button><input type="text" class="search-modal-input" placeholder="Search VWDO"></div>';
+        document.body.appendChild(modal);
+      }
+      modal.classList.add("open");
+      const input = modal.querySelector(".search-modal-input");
+      if (input) input.focus();
+      const close = modal.querySelector(".search-modal-close");
+      if (close) close.onclick = () => modal.classList.remove("open");
     });
     header.querySelectorAll(".global-mega-menu").forEach(menu => {
       if (menu.querySelector(".global-mega-image")) return;
@@ -201,32 +217,21 @@
         <div class="global-footer-brand">
           <h2>VWDO</h2>
           <p data-footer-desc>${text("footerDesc")}</p>
-          <h3>${text("efficiency")}</h3>
+          <ul class="global-footer-links">
+            <li><a href="about.html">${text("who")}</a></li>
+            <li><a href="where-we-work.html">${text("where")}</a></li>
+            <li><a href="programs.html">${text("what")}</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="resources.html">Report</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>${text("efficiency")}</h2>
           <div class="global-efficiency-chart"><span>86%</span></div>
           <ul class="global-efficiency-labels">
             <li><strong>86%</strong> Program services</li>
             <li><strong>8%</strong> Management and general</li>
             <li><strong>6%</strong> Fundraising</li>
-          </ul>
-        </div>
-        <div>
-          <h2>${text("organization")}</h2>
-          <ul class="global-footer-links">
-            <li><a href="about.html">${text("who")}</a></li>
-            <li><a href="where-we-work.html">${text("where")}</a></li>
-            <li><a href="programs.html">${text("what")}</a></li>
-            <li><a href="get-involved.html">${text("organization")}</a></li>
-            <li><a href="news.html">${text("news")}</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>${text("give")}</h2>
-          <ul class="global-footer-links">
-            <li><a href="donate.html">${text("donate")}</a></li>
-            <li><a href="sponsor.html">Sponsor a child</a></li>
-            <li><a href="get-involved.html">Careers</a></li>
-            <li><a href="contact.html">${text("contact")}</a></li>
-            <li><a href="resources.html">${text("resources")}</a></li>
           </ul>
         </div>
         <div class="global-footer-newsletter">
@@ -237,6 +242,13 @@
             <button type="submit">${text("subscribe")}</button>
           </form>
           <h3>${text("follow")}</h3>
+          <ul class="global-footer-links">
+            <li><a href="donate.html">${text("donate")}</a></li>
+            <li><a href="sponsor.html">Sponsor a child</a></li>
+            <li><a href="get-involved.html">Careers</a></li>
+            <li><a href="contact.html">${text("contact")}</a></li>
+            <li><a href="resources.html">${text("resources")}</a></li>
+          </ul>
           <div class="global-socials">
             <a href="https://facebook.com" aria-label="Facebook">f</a>
             <a href="https://instagram.com" aria-label="Instagram">ig</a>
@@ -247,12 +259,11 @@
       </div>
       <div class="global-footer-bottom">
         <div class="global-footer-bottom-inner">
-          <span>${text("copyright")}</span>
+          <span>Rescue websites · <a href="resources.html">Publications</a> · <a href="contact.html">Privacy</a> · <a href="contact.html">Terms</a></span>
           <div>
-            <a href="contact.html">${text("legal")}</a>
-            <a href="contact.html">${text("terms")}</a>
-            <a href="resources.html">${text("resources")}</a>
+            <span>VWDO · Ethiopian Resident Charity · Reg. No. 2177</span>
           </div>
+          <span>${text("copyright")}</span>
         </div>
       </div>`;
     document.querySelectorAll(".site-footer").forEach(el => el.remove());

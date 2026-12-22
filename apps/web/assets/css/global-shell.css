@@ -18,7 +18,8 @@ body {
 .global-site-header {
   background: #fff;
   color: #fff;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 1000;
 }
 
@@ -124,6 +125,13 @@ body {
 }
 
 .global-nav-item { height: 72px; display: flex; align-items: stretch; position: relative; }
+.global-nav-item:not(:last-child)::after {
+  content: "";
+  align-self: center;
+  height: 28px;
+  width: 1px;
+  background: #d5d8d6;
+}
 .global-nav-item > a,
 .global-nav > button {
   color: #111;
@@ -188,11 +196,15 @@ body {
 .global-search {
   width: 42px;
   height: 72px;
-  border-left: 1px solid #ddd !important;
-  border-right: 1px solid #ddd !important;
+  border: 0;
+  border-left: 1px solid #ddd;
+  border-right: 1px solid #ddd;
   display: grid;
   place-items: center;
   font-size: 1.3rem !important;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
 }
 
 .global-donate,
@@ -209,7 +221,7 @@ body {
   text-transform: none;
 }
 
-.global-donate { margin-left: auto; }
+.global-donate { margin-left: 0; }
 
 .global-language {
   min-height: 38px;
@@ -256,13 +268,15 @@ body {
   margin: 0 auto;
   padding: 3.5rem 2rem 3rem;
   display: grid;
-  grid-template-columns: 1.15fr .8fr .8fr 1.25fr;
-  gap: 3.5rem;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 4.5rem;
+  background: #f7f3e9;
+  color: #18332d;
 }
 
 .global-footer h2,
 .global-footer h3 {
-  color: #fff;
+  color: #18332d;
   margin: 0 0 1.2rem;
   font-family: "Noto Sans Ethiopic", "Nyala", "Segoe UI", sans-serif;
 }
@@ -274,10 +288,13 @@ body {
 
 .global-footer-brand p,
 .global-footer-newsletter p {
-  color: #d8cfc8;
+  color: #4d5955;
   line-height: 1.65;
   font-size: .91rem;
 }
+
+.global-footer a { color: #18332d; text-decoration: none; }
+.global-footer a:hover { color: #29A84A; }
 
 .global-footer-links {
   list-style: none;
@@ -303,7 +320,7 @@ body {
   position: absolute;
   inset: 28px;
   border-radius: 50%;
-  background: #25130e;
+  background: #f7f3e9;
 }
 
 .global-efficiency-chart span {
@@ -322,9 +339,11 @@ body {
   padding: 0;
   display: grid;
   gap: .55rem;
-  color: #d8cfc8;
+  color: #4d5955;
   font-size: .82rem;
 }
+
+.global-efficiency-labels strong { color: #18332d; }
 
 .global-efficiency-labels strong { color: #fff; }
 
