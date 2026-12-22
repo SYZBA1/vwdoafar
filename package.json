@@ -1,9 +1,18 @@
 {
-  "name": "vwdoafar-site",
+  "name": "vwdoafar-monorepo",
   "version": "1.0.0",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js"
+    "dev": "npm run dev --workspace @vwdoafar/web",
+    "start": "npm run start --workspace @vwdoafar/web",
+    "build": "npm run build --workspace @vwdoafar/web",
+    "verify:site": "cd apps/web && python ../../tools/site-scripts/verify_site.py"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

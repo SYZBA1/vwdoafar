@@ -1,0 +1,6 @@
+{
+  "name": "@vwdoafar/site-config",
+  "version": "1.0.0",
+  "private": true,
+  "exports": "./site.config.json"
+}

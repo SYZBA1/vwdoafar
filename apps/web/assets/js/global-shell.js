@@ -1,0 +1,255 @@
+(function () {
+  const translations = {
+    en: {
+      home: "Home", who: "Who We Are", what: "What We Do", where: "Where We Work",
+      give: "Give", news: "News", resources: "Resources", contact: "Contact",
+      donate: "Donate", search: "Search", serve: "Serve With Us", switch: "አማርኛ",
+      organization: "Organization", efficiency: "Our efficiency", newsletter: "Join our mailing list",
+      subscribe: "Subscribe", follow: "Follow us", legal: "Privacy", terms: "Terms and Conditions",
+      newsletterText: "Get the latest VWDO news and learn how you can make a difference.",
+      footerDesc: "VWDO empowers pastoralist communities, women, children and people with disabilities in Ethiopia.",
+      copyright: "© 2026 Voice of Wilderness Developmental Organization. All rights reserved."
+    },
+    am: {
+      home: "መነሻ", who: "ስለ እኛ", what: "ምን እንሰራለን", where: "የምንሰራበት",
+      give: "ለመርዳት", news: "ዜና", resources: "ምንጮች", contact: "አግኙን",
+      donate: "ለግሱ", search: "ፈልግ", serve: "ከእኛ ጋር ያገልግሉ", switch: "English",
+      organization: "ድርጅት", efficiency: "የእኛ ቅልጥፍና", newsletter: "ወደ ደብዳቤ ዝርዝር ይቀላቀሉ",
+      subscribe: "ይመዝገቡ", follow: "ይከተሉን", legal: "የግላዊነት", terms: "ውሎዎች እና ሁኔታዎች",
+      newsletterText: "የቅርብ ጊዜ የVWDO ዜናዎችን ያግኙ እና ልዩነት እንዴት ማምጣት እንደሚችሉ ይወቁ።",
+      footerDesc: "VWDO የኢትዮጵያን የእረኛ ማህበረሰቦችን፣ ሴቶችን፣ ህፃናትን እና አካል ጉዳተኞችን ያበረታታል።",
+      copyright: "© 2026 የዱር ድምጽ የልማት ድርጅት። ሁሉም መብቶች ተጠብቀዋል።"
+    }
+  };
+
+  const exactText = {
+    "Who We Are": { en: "Who We Are", am: "ስለ እኛ" },
+    "What We Do": { en: "What We Do", am: "ምን እንሰራለን" },
+    "Where We Work": { en: "Where We Work", am: "የምንሰራበት" },
+    "Get Involved": { en: "Get Involved", am: "ይቀላቀሉ" },
+    "Donate": { en: "Donate", am: "ለግሱ" },
+    "Donate to VWDO": { en: "Donate to VWDO", am: "ለVWDO ለግሱ" },
+    "Contact Us": { en: "Contact Us", am: "አግኙን" },
+    "Publications & Reports": { en: "Publications & Reports", am: "ህትመቶች እና ሪፖርቶች" },
+    "News & Field Updates": { en: "News & Field Updates", am: "ዜና እና የመስክ መረጃ" },
+    "Photo Gallery": { en: "Photo Gallery", am: "የፎቶ ማዕከለ-ስዕላት" },
+    "Our Programs": { en: "Our Programs", am: "የእኛ ፕሮግራሞች" },
+    "Our Projects": { en: "Our Projects", am: "የእኛ ፕሮጄክቶች" },
+    "Learn More": { en: "Learn More", am: "ተጨማሪ ይወቁ" },
+    "Subscribe": { en: "Subscribe", am: "ይመዝገቡ" },
+    "Submit": { en: "Submit", am: "አስገባ" },
+    "Send Message": { en: "Send Message", am: "መልእክት ላክ" },
+    "Full Name": { en: "Full Name", am: "ሙሉ ስም" },
+    "Email Address": { en: "Email Address", am: "ኢሜይል አድራሻ" },
+    "Your Message": { en: "Your Message", am: "መልእክትዎ" }
+  };
+
+  function language() {
+    return localStorage.getItem("vwdo-language") || "en";
+  }
+
+  function text(key) {
+    return translations[language()][key];
+  }
+
+  function replaceExistingShell() {
+    document.querySelectorAll(".site-header, .site-header-mesa, .announcement-bar-mesa").forEach(el => el.remove());
+  }
+
+  function buildHeader() {
+    const lang = language();
+    const header = document.createElement("header");
+    header.className = "global-site-header";
+    header.innerHTML = `
+      <div class="global-utility-bar">
+        <div class="global-utility-inner">
+          <a class="global-crisis" href="news.html"><span aria-hidden="true">△</span> Crisis Watch</a>
+          <nav aria-label="Utility navigation">
+            <a href="get-involved.html">Careers</a>
+            <a href="get-involved.html#volunteer">Volunteer</a>
+            <button type="button" class="global-utility-language">${text("switch")}</button>
+          </nav>
+        </div>
+      </div>
+      <div class="global-main-bar">
+        <div class="global-site-header-inner">
+          <a class="global-brand" href="index.html" aria-label="VWDO home">
+            <img src="assets/img/logo.svg" alt="VWDO">
+            <span class="global-brand-copy">
+              <span class="global-brand-title">VWDO</span>
+              <span class="global-brand-subtitle">Voice of Wilderness</span>
+            </span>
+          </a>
+          <nav class="global-nav" aria-label="Main navigation">
+            <div class="global-nav-item">
+              <a href="about.html">${text("who")}</a>
+              <div class="global-mega-menu">
+                <a href="about.html">About VWDO</a>
+                <a href="about.html#leadership">Leadership &amp; Governance</a>
+                <a href="about.html#strategic-objectives">Our Strategy</a>
+                <a href="resources.html">Annual Report</a>
+                <a href="get-involved.html">Careers</a>
+              </div>
+            </div>
+            <div class="global-nav-item">
+              <a href="where-we-work.html">${text("where")}</a>
+              <div class="global-mega-menu">
+                <a href="where-we-work.html">Field locations</a>
+                <a href="where-we-work.html#komame">Komame Town</a>
+                <a href="where-we-work.html#asgefen">Asgefen Kebele</a>
+                <a href="where-we-work.html#daletiy">Daletiy &amp; Fentigera</a>
+                <a href="projects.html">Projects portfolio</a>
+              </div>
+            </div>
+            <div class="global-nav-item">
+              <a href="programs.html">${text("what")}</a>
+              <div class="global-mega-menu">
+                <a href="programs.html#education">Education</a>
+                <a href="hope-center.html">Hope Center for Disability</a>
+                <a href="programs.html#women-empowerment">Women Empowerment</a>
+                <a href="programs.html#wash">Clean Water</a>
+                <a href="programs.html#food-security">Food Security</a>
+              </div>
+            </div>
+            <div class="global-nav-item">
+              <a href="get-involved.html">How to Help</a>
+              <div class="global-mega-menu">
+                <a href="get-involved.html#volunteer">Volunteer</a>
+                <a href="get-involved.html#vacancies">Careers &amp; Vacancies</a>
+                <a href="get-involved.html#tenders">Tenders &amp; Bids</a>
+                <a href="donate.html">Ways to Give</a>
+                <a href="sponsor.html">Sponsor a Child</a>
+              </div>
+            </div>
+            <div class="global-nav-item">
+              <a href="news.html">${text("news")}</a>
+              <div class="global-mega-menu">
+                <a href="news.html">Latest news</a>
+                <a href="gallery.html">Photo Gallery</a>
+                <a href="resources.html">Publications &amp; Reports</a>
+                <a href="resources.html">Annual Profile</a>
+              </div>
+            </div>
+            <button class="global-search" type="button" aria-label="${text("search")}">⌕</button>
+          </nav>
+          <a class="global-donate" href="donate.html">${text("donate")} ♡</a>
+          <button class="global-menu-toggle" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
+        </div>
+      </div>
+      <nav class="global-mobile-panel" aria-label="Mobile navigation">
+        <a href="index.html">${text("home")}</a>
+        <a href="about.html">${text("who")}</a>
+        <a href="programs.html">${text("what")}</a>
+        <a href="where-we-work.html">${text("where")}</a>
+        <a href="projects.html">${text("organization")} · ${translations[lang].what}</a>
+        <a href="news.html">${text("news")}</a>
+        <a href="resources.html">${text("resources")}</a>
+        <a href="contact.html">${text("contact")}</a>
+        <a href="donate.html">${text("donate")}</a>
+      </nav>`;
+    document.body.prepend(header);
+
+    header.querySelector(".global-menu-toggle").addEventListener("click", function () {
+      const panel = header.querySelector(".global-mobile-panel");
+      const open = panel.classList.toggle("open");
+      this.setAttribute("aria-expanded", String(open));
+    });
+    header.querySelectorAll(".global-utility-language").forEach(button => button.addEventListener("click", function () {
+      localStorage.setItem("vwdo-language", language() === "en" ? "am" : "en");
+      window.location.reload();
+    }));
+  }
+
+  function buildFooter() {
+    const footer = document.createElement("footer");
+    footer.className = "global-footer";
+    footer.innerHTML = `
+      <div class="global-footer-main">
+        <div class="global-footer-brand">
+          <h2>VWDO</h2>
+          <p data-footer-desc>${text("footerDesc")}</p>
+          <h3>${text("efficiency")}</h3>
+          <div class="global-efficiency-chart"><span>86%</span></div>
+          <ul class="global-efficiency-labels">
+            <li><strong>86%</strong> Program services</li>
+            <li><strong>8%</strong> Management and general</li>
+            <li><strong>6%</strong> Fundraising</li>
+          </ul>
+        </div>
+        <div>
+          <h2>${text("organization")}</h2>
+          <ul class="global-footer-links">
+            <li><a href="about.html">${text("who")}</a></li>
+            <li><a href="where-we-work.html">${text("where")}</a></li>
+            <li><a href="programs.html">${text("what")}</a></li>
+            <li><a href="get-involved.html">${text("organization")}</a></li>
+            <li><a href="news.html">${text("news")}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>${text("give")}</h2>
+          <ul class="global-footer-links">
+            <li><a href="donate.html">${text("donate")}</a></li>
+            <li><a href="sponsor.html">Sponsor a child</a></li>
+            <li><a href="get-involved.html">Careers</a></li>
+            <li><a href="contact.html">${text("contact")}</a></li>
+            <li><a href="resources.html">${text("resources")}</a></li>
+          </ul>
+        </div>
+        <div class="global-footer-newsletter">
+          <h2>${text("newsletter")}</h2>
+          <p>${text("newsletterText")}</p>
+          <form class="global-newsletter-form">
+            <input type="email" aria-label="Email" placeholder="Email">
+            <button type="submit">${text("subscribe")}</button>
+          </form>
+          <h3>${text("follow")}</h3>
+          <div class="global-socials">
+            <a href="https://facebook.com" aria-label="Facebook">f</a>
+            <a href="https://instagram.com" aria-label="Instagram">ig</a>
+            <a href="https://youtube.com" aria-label="YouTube">yt</a>
+            <a href="https://linkedin.com" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+      <div class="global-footer-bottom">
+        <div class="global-footer-bottom-inner">
+          <span>${text("copyright")}</span>
+          <div>
+            <a href="contact.html">${text("legal")}</a>
+            <a href="contact.html">${text("terms")}</a>
+            <a href="resources.html">${text("resources")}</a>
+          </div>
+        </div>
+      </div>`;
+    document.querySelectorAll(".site-footer").forEach(el => el.remove());
+    const cookieBanner = document.querySelector(".cookie-banner");
+    if (cookieBanner) {
+      document.body.insertBefore(footer, cookieBanner);
+    } else {
+      document.body.appendChild(footer);
+    }
+  }
+
+  function applyTextTranslations() {
+    if (language() !== "am") return;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      if (!node.parentElement || /SCRIPT|STYLE/.test(node.parentElement.tagName)) return;
+      const value = node.nodeValue.trim();
+      if (exactText[value]) node.nodeValue = node.nodeValue.replace(value, exactText[value].am);
+    });
+  }
+
+  replaceExistingShell();
+  buildHeader();
+  buildFooter();
+  document.documentElement.lang = language() === "am" ? "am" : "en";
+  applyTextTranslations();
+
+  document.querySelectorAll(".global-newsletter-form").forEach(form => {
+    form.addEventListener("submit", event => event.preventDefault());
+  });
+})();

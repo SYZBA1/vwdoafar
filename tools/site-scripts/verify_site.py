@@ -24,6 +24,6 @@ for hf in sorted(html_files):
     print(f"[{status}] {hf}: {len(img_srcs)} imgs, {len(local_hrefs)} links | Missing imgs: {missing_imgs} | Missing links: {missing_links}")
 
 if all_ok:
-    print("\n🎉 ALL HTML FILES, IMAGES, AND LINKS ARE 100% VALID!")
+    print("\nALL HTML FILES, IMAGES, AND LINKS ARE 100% VALID!")
 else:
-    print("\n⚠️ Some files have missing links or images.")
+    print("\nSome files have missing links or images.")

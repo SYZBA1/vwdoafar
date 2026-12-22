@@ -11,3 +11,7 @@ desktop.ini
 # Editor & IDE directories
 .vscode/
 .idea/
+
+# Monorepo build and package output
+dist/
+node_modules/
