@@ -58,6 +58,19 @@
 
   function buildHeader() {
     const lang = language();
+    const currentPage = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const activeFor = {
+      "about.html": "who",
+      "where-we-work.html": "where",
+      "programs.html": "what",
+      "hope-center.html": "what",
+      "projects.html": "projects",
+      "get-involved.html": "help",
+      "news.html": "news",
+      "gallery.html": "news",
+      "resources.html": "news"
+    };
+    const activePage = activeFor[currentPage];
     const header = document.createElement("header");
     header.className = "global-site-header";
     header.innerHTML = `
@@ -83,7 +96,7 @@
           </a>
           <nav class="global-nav" aria-label="Main navigation">
             <div class="global-nav-item">
-              <a href="about.html">${text("who")}</a>
+              <a class="${activePage === "who" ? "active" : ""}" href="about.html">${text("who")}</a>
               <div class="global-mega-menu">
                 <a href="about.html">About VWDO</a>
                 <a href="about.html#leadership">Leadership &amp; Governance</a>
@@ -93,7 +106,7 @@
               </div>
             </div>
             <div class="global-nav-item">
-              <a href="where-we-work.html">${text("where")}</a>
+              <a class="${activePage === "where" ? "active" : ""}" href="where-we-work.html">${text("where")}</a>
               <div class="global-mega-menu">
                 <a href="where-we-work.html">Field locations</a>
                 <a href="where-we-work.html#komame">Komame Town</a>
@@ -103,7 +116,7 @@
               </div>
             </div>
             <div class="global-nav-item">
-              <a href="programs.html">${text("what")}</a>
+              <a class="${activePage === "what" ? "active" : ""}" href="programs.html">${text("what")}</a>
               <div class="global-mega-menu">
                 <a href="programs.html#education">Education</a>
                 <a href="hope-center.html">Hope Center for Disability</a>
@@ -113,7 +126,7 @@
               </div>
             </div>
             <div class="global-nav-item">
-              <a href="get-involved.html">How to Help</a>
+              <a class="${activePage === "help" ? "active" : ""}" href="get-involved.html">How to Help</a>
               <div class="global-mega-menu">
                 <a href="get-involved.html#volunteer">Volunteer</a>
                 <a href="get-involved.html#vacancies">Careers &amp; Vacancies</a>
@@ -123,7 +136,7 @@
               </div>
             </div>
             <div class="global-nav-item">
-              <a href="news.html">${text("news")}</a>
+              <a class="${activePage === "news" ? "active" : ""}" href="news.html">${text("news")}</a>
               <div class="global-mega-menu">
                 <a href="news.html">Latest news</a>
                 <a href="gallery.html">Photo Gallery</a>
@@ -262,6 +275,14 @@
       if (exactText[value]) node.nodeValue = node.nodeValue.replace(value, exactText[value].am);
     });
   }
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .global-profile-bar { background: #29A84A !important; }
+    .global-mega-menu { background: #29A84A !important; }
+    .global-mega-menu a { color: #fff !important; border-bottom-color: rgba(255,255,255,.25) !important; }
+  `;
+  document.head.appendChild(style);
 
   replaceExistingShell();
   buildHeader();
