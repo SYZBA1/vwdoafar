@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 480" width="100%" height="100%">
+  <defs>
+    <filter id="vennShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1B1F1D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  
+  <!-- Circle 1: Community (Green) -->
+  <g filter="url(#vennShadow)">
+    <circle cx="210" cy="180" r="140" fill="#2E7D3A" fill-opacity="0.22" stroke="#2E7D3A" stroke-width="3"/>
+    <text x="145" y="150" font-family="'Fraunces', serif" font-size="20" font-weight="700" fill="#1B1F1D">Community</text>
+    <text x="130" y="175" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#2E7D3A">Ownership &amp; Needs</text>
+  </g>
+
+  <!-- Circle 2: Education & Empowerment (Gold) -->
+  <g filter="url(#vennShadow)">
+    <circle cx="330" cy="180" r="140" fill="#E7A41C" fill-opacity="0.22" stroke="#E7A41C" stroke-width="3"/>
+    <text x="345" y="150" font-family="'Fraunces', serif" font-size="20" font-weight="700" fill="#1B1F1D">Education</text>
+    <text x="340" y="175" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#B5412B">Knowledge &amp; Growth</text>
+  </g>
+
+  <!-- Circle 3: Strategic Partnerships (Terracotta) -->
+  <g filter="url(#vennShadow)">
+    <circle cx="270" cy="285" r="140" fill="#B5412B" fill-opacity="0.18" stroke="#B5412B" stroke-width="3"/>
+    <text x="270" y="380" font-family="'Fraunces', serif" font-size="20" font-weight="700" fill="#1B1F1D" text-anchor="middle">Partnerships</text>
+    <text x="270" y="405" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#1B1F1D" text-anchor="middle">Government, NGOs &amp; Donors</text>
+  </g>
+
+  <!-- Central Overlap: VWDO Sustainable Impact -->
+  <circle cx="270" cy="215" r="48" fill="#FFFFFF" stroke="#2E7D3A" stroke-width="3" filter="url(#vennShadow)"/>
+  <text x="270" y="212" font-family="'Fraunces', serif" font-size="15" font-weight="800" fill="#2E7D3A" text-anchor="middle">VWDO</text>
+  <text x="270" y="228" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#E7A41C" text-anchor="middle">IMPACT</text>
+</svg>

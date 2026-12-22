@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="100%" height="100%">
+  <!-- Background Shape of Ethiopia (Stylized) -->
+  <path d="M 120,180 Q 200,70 340,90 T 520,190 T 560,330 T 420,460 T 260,450 T 130,360 T 80,260 Z" 
+        fill="#F5EFE0" stroke="#E0D5C1" stroke-width="2"/>
+  
+  <!-- Afar Regional State (Highlighted) -->
+  <path d="M 280,100 Q 380,110 430,190 T 360,260 T 290,190 Z" 
+        fill="#E2F0D9" stroke="#2E7D3A" stroke-width="2.5"/>
+  <text x="350" y="170" font-family="'Fraunces', serif" font-size="16" font-weight="700" fill="#2E7D3A" opacity="0.8">AFAR REGION</text>
+
+  <!-- Amhara Region (Highlighted) -->
+  <path d="M 170,120 Q 270,110 280,190 T 230,260 T 150,220 Z" 
+        fill="#FDF0D5" stroke="#E7A41C" stroke-width="2"/>
+  <text x="180" y="195" font-family="'Fraunces', serif" font-size="14" font-weight="700" fill="#B5412B" opacity="0.7">AMHARA</text>
+
+  <!-- Location Pins -->
+  <!-- Komame (Afar Project Office & High School) -->
+  <g transform="translate(340, 195)">
+    <circle cx="0" cy="0" r="9" fill="#2E7D3A"/>
+    <circle cx="0" cy="0" r="4" fill="#FFFFFF"/>
+    <text x="14" y="5" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#1B1F1D">Komame (HQ Project Office)</text>
+  </g>
+
+  <!-- Asgefen -->
+  <g transform="translate(355, 215)">
+    <circle cx="0" cy="0" r="7" fill="#B5412B"/>
+    <circle cx="0" cy="0" r="3" fill="#FFFFFF"/>
+    <text x="12" y="4" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#1B1F1D">Asgefen Primary</text>
+  </g>
+
+  <!-- Daletiy & Fentigera -->
+  <g transform="translate(370, 175)">
+    <circle cx="0" cy="0" r="7" fill="#2E7D3A"/>
+    <circle cx="0" cy="0" r="3" fill="#FFFFFF"/>
+    <text x="12" y="4" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#1B1F1D">Daletiy &amp; Fentigera (WASH &amp; Schools)</text>
+  </g>
+
+  <!-- Abayatir & Sefi Beret (Amhara) -->
+  <g transform="translate(265, 225)">
+    <circle cx="0" cy="0" r="7" fill="#E7A41C"/>
+    <circle cx="0" cy="0" r="3" fill="#FFFFFF"/>
+    <text x="-150" y="5" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#1B1F1D">Abayatir &amp; Sefi Beret (Amhara)</text>
+  </g>
+
+  <!-- Addis Ababa (National HQ) -->
+  <g transform="translate(250, 260)">
+    <polygon points="0,-9 3,-3 9,-3 4,2 6,8 0,4 -6,8 -4,2 -9,-3 -3,-3" fill="#B5412B"/>
+    <text x="14" y="5" font-family="'Inter', sans-serif" font-size="13" font-weight="800" fill="#B5412B">Addis Ababa (Head Office)</text>
+  </g>
+</svg>

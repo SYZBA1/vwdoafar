@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#2E7D3A"/>
+  <circle cx="32" cy="32" r="28" fill="#3BA442" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="18" fill="#FFF8EC"/>
+  <!-- Stylized Camel & Sun -->
+  <circle cx="32" cy="24" r="5" fill="#E7A41C" opacity="0.6"/>
+  <text x="32" y="37" font-family="'Fraunces', serif" font-size="9" font-weight="900" fill="#1E3A8A" text-anchor="middle">VWDO</text>
+</svg>

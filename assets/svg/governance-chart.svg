@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="100%" height="100%">
+  <defs>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1B1F1D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Level 1: General Assembly -->
+  <g filter="url(#cardShadow)">
+    <rect x="140" y="20" width="400" height="74" rx="16" fill="#FFFFFF" stroke="#2E7D3A" stroke-width="2.5"/>
+    <text x="340" y="50" font-family="'Fraunces', serif" font-size="20" font-weight="700" fill="#1B1F1D" text-anchor="middle">General Assembly</text>
+    <text x="340" y="74" font-family="'Inter', sans-serif" font-size="12" fill="#5A6660" text-anchor="middle">Supreme Governing Body · Major Policies, Annual Program &amp; Budget</text>
+  </g>
+
+  <!-- Connector Line 1 -->
+  <line x1="340" y1="94" x2="340" y2="135" stroke="#2E7D3A" stroke-width="3" stroke-dasharray="4,4"/>
+
+  <!-- Level 2: Board of Directors -->
+  <g filter="url(#cardShadow)">
+    <rect x="160" y="135" width="360" height="74" rx="16" fill="#FAF5EC" stroke="#E7A41C" stroke-width="2.5"/>
+    <text x="340" y="165" font-family="'Fraunces', serif" font-size="19" font-weight="700" fill="#1B1F1D" text-anchor="middle">Board of Directors (5 Prominent Members)</text>
+    <text x="340" y="189" font-family="'Inter', sans-serif" font-size="12" fill="#5A6660" text-anchor="middle">Elected Educationalists, Development Practitioners &amp; EFA Advocates</text>
+  </g>
+
+  <!-- Connector Line 2 -->
+  <line x1="340" y1="209" x2="340" y2="250" stroke="#E7A41C" stroke-width="3" stroke-dasharray="4,4"/>
+
+  <!-- Level 3: Secretariat & Field Office -->
+  <!-- Addis Ababa Head Office -->
+  <g filter="url(#cardShadow)">
+    <rect x="40" y="250" width="280" height="120" rx="16" fill="#FFFFFF" stroke="#2E7D3A" stroke-width="2"/>
+    <text x="180" y="280" font-family="'Fraunces', serif" font-size="16" font-weight="700" fill="#2E7D3A" text-anchor="middle">Secretariat (Head Office - Addis Ababa)</text>
+    <text x="180" y="306" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#1B1F1D" text-anchor="middle">Executive Director (Beletew Mengesha)</text>
+    <text x="180" y="328" font-family="'Inter', sans-serif" font-size="11.5" fill="#5A6660" text-anchor="middle">Program Manager</text>
+    <text x="180" y="348" font-family="'Inter', sans-serif" font-size="11.5" fill="#5A6660" text-anchor="middle">Admin &amp; Finance Head</text>
+  </g>
+
+  <!-- Komame Project Office -->
+  <g filter="url(#cardShadow)">
+    <rect x="360" y="250" width="280" height="120" rx="16" fill="#FFFFFF" stroke="#B5412B" stroke-width="2"/>
+    <text x="500" y="280" font-family="'Fraunces', serif" font-size="16" font-weight="700" fill="#B5412B" text-anchor="middle">Field Operations (Afar &amp; Amhara)</text>
+    <text x="500" y="306" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#1B1F1D" text-anchor="middle">Project Office: Komame Town</text>
+    <text x="500" y="328" font-family="'Inter', sans-serif" font-size="11.5" fill="#5A6660" text-anchor="middle">Sumu Robi Woreda, Afar Region</text>
+    <text x="500" y="348" font-family="'Inter', sans-serif" font-size="11.5" fill="#5A6660" text-anchor="middle">Field Coordinators, Schools &amp; Hope Center</text>
+  </g>
+</svg>

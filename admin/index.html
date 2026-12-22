@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VWDO Admin Management Console — Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <style>
+    :root {
+      --sidebar-width: 260px;
+      --admin-bg: #F4F6F5;
+      --admin-card: #FFFFFF;
+      --admin-border: #E2E8E5;
+    }
+    body {
+      background-color: var(--admin-bg);
+      display: flex;
+      min-height: 100vh;
+      padding-top: 0 !important;
+    }
+    /* Admin Sidebar */
+    .admin-sidebar {
+      width: var(--sidebar-width);
+      background-color: #152219;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+    }
+    .admin-brand {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .admin-brand img {
+      width: 40px;
+      height: 40px;
+    }
+    .admin-menu {
+      list-style: none;
+      padding: 1.25rem 0.75rem;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex-grow: 1;
+    }
+    .admin-menu a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      color: #B2C2B8;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-fast);
+      text-decoration: none;
+    }
+    .admin-menu a:hover, .admin-menu a.active {
+      background-color: var(--vw-green);
+      color: #FFFFFF;
+    }
+    .admin-footer-user {
+      padding: 1.25rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .user-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--vw-gold);
+      color: var(--vw-ink);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Workspace */
+    .admin-main {
+      margin-left: var(--sidebar-width);
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .admin-topbar {
+      height: 70px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--admin-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+    .admin-body {
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Stat Cards */
+    .admin-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .admin-stat-card {
+      background: var(--admin-card);
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--admin-border);
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .stat-val {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--vw-ink);
+      line-height: 1;
+    }
+
+    /* Content Cards */
+    .admin-card {
+      background: var(--admin-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--admin-border);
+      box-shadow: var(--shadow-subtle);
+      overflow: hidden;
+    }
+    .admin-card-header {
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid var(--admin-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Table */
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+    .admin-table th {
+      background: #F8FAF9;
+      padding: 0.85rem 1.5rem;
+      font-weight: 700;
+      color: var(--vw-ink-light);
+      border-bottom: 1px solid var(--admin-border);
+    }
+    .admin-table td {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--admin-border);
+      vertical-align: middle;
+    }
+    .admin-table tr:hover td {
+      background: #FAFCFB;
+    }
+
+    /* Action Buttons */
+    .btn-action {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--vw-line);
+      background: #FFFFFF;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+    .btn-action:hover {
+      background: var(--vw-sand);
+      border-color: var(--vw-ink-light);
+    }
+
+    /* Tab panels */
+    .admin-tab { display: none; }
+    .admin-tab.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <img src="../assets/img/logo.svg" alt="VWDO Logo">
+      <div>
+        <strong style="display: block; font-size: 1.1rem; letter-spacing: -0.01em;">VWDO Console</strong>
+        <span style="font-size: 0.72rem; color: var(--vw-gold);">Admin &amp; CMS Sync</span>
+      </div>
+    </div>
+
+    <ul class="admin-menu">
+      <li><a href="#" class="active" onclick="switchAdminTab('tab-overview', this)">📊 Dashboard Overview</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-projects', this)">📁 Projects Manager (16)</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-inquiries', this)">📩 Inquiries &amp; Pledges (24)</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-resources', this)">📄 Publications &amp; PDFs</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-tenders', this)">📢 Vacancies &amp; Tenders</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-counters', this)">🔢 Impact Stat Counters</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-settings', this)">⚙️ Settings &amp; Roles</a></li>
+    </ul>
+
+    <div class="admin-footer-user">
+      <div class="user-avatar">BM</div>
+      <div style="flex-grow: 1; min-width: 0;">
+        <strong style="display: block; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Beletew Mengesha</strong>
+        <span style="font-size: 0.72rem; color: #8F9E95;">Executive Director (Super Admin)</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div>
+        <h2 style="font-size: 1.25rem; margin: 0;">Organization Management Hub</h2>
+        <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Voice of Wilderness Developmental Organization · Reg. #2177</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <a href="../index.html" class="btn btn-outline btn-sm" target="_blank" style="padding: 0.45rem 1rem;">
+          🌐 View Live Site &rarr;
+        </a>
+        <button class="btn btn-green btn-sm" onclick="alert('Joomla & Helix database sync is active and operational!')">
+          ⚡ Sync Changes
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-body">
+      
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="admin-tab active">
+        <!-- Stat Grid -->
+        <div class="admin-stat-grid" style="margin-bottom: 2rem;">
+          <div class="admin-stat-card">
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--vw-green); text-transform: uppercase;">Active Projects</span>
+            <div class="stat-val">16</div>
+            <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">12 Handed Over · 2 Active · 2 Seeking Funds</span>
+          </div>
+
+          <div class="admin-stat-card">
+            <span style="font-size: 0.8rem; font-weight: 700; color: #B57D00; text-transform: uppercase;">Inquiries &amp; Pledges</span>
+            <div class="stat-val">24</div>
+            <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">8 Sponsorships · 12 Donors · 4 Volunteers</span>
+          </div>
+
+          <div class="admin-stat-card">
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--vw-terracotta); text-transform: uppercase;">Beneficiaries Reached</span>
+            <div class="stat-val">6,500+</div>
+            <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">4,000 Water · 1,600 KG · 700 Farmers</span>
+          </div>
+
+          <div class="admin-stat-card">
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--vw-green); text-transform: uppercase;">Operational Years</span>
+            <div class="stat-val">20</div>
+            <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Serving Afar &amp; Amhara since 2006</span>
+          </div>
+        </div>
+
+        <!-- Recent Inquiries Table -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Recent Donor, Partner &amp; Sponsorship Inquiries</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Real-time form submissions from website visitors</span>
+            </div>
+            <div>
+              <button class="btn-action" onclick="alert('Inquiry log exported to CSV')">📥 Export CSV</button>
+            </div>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Applicant / Organization</th>
+                <th>Category</th>
+                <th>Contact</th>
+                <th>Date Received</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Dr. Maria Lindqvist</strong><br><small>Nordic Aid Foundation</small></td>
+                <td><span class="badge badge-green">Hope Center Grant</span></td>
+                <td>maria.l@nordicaid.org</td>
+                <td>Today, 07:15</td>
+                <td><span class="badge badge-gold">New</span></td>
+                <td><button class="btn-action" onclick="alert('Viewing inquiry dossier...')">View Details</button></td>
+              </tr>
+              <tr>
+                <td><strong>David &amp; Sarah Jenkins</strong><br><small>Individual Sponsor</small></td>
+                <td><span class="badge badge-green">Child Sponsorship</span></td>
+                <td>jenkins.family@gmail.com</td>
+                <td>Yesterday</td>
+                <td><span class="badge badge-green">Matched</span></td>
+                <td><button class="btn-action" onclick="alert('Viewing child profile...')">Profile</button></td>
+              </tr>
+              <tr>
+                <td><strong>Sumu Robi Youth Union</strong><br><small>Afar Regional State</small></td>
+                <td><span class="badge badge-sand">Sports Mentorship</span></td>
+                <td>sumurobi.youth@yahoo.com</td>
+                <td>Nov 18, 2026</td>
+                <td><span class="badge badge-green">Approved</span></td>
+                <td><button class="btn-action" onclick="alert('Opening dispatch...')">View</button></td>
+              </tr>
+              <tr>
+                <td><strong>Samuel Hailemariam</strong><br><small>Civil Engineer Volunteer</small></td>
+                <td><span class="badge badge-terracotta">Volunteer Fieldwork</span></td>
+                <td>shailemariam@gmail.com</td>
+                <td>Nov 16, 2026</td>
+                <td><span class="badge badge-sand">Reviewed</span></td>
+                <td><button class="btn-action" onclick="alert('Reviewing volunteer CV...')">CV Review</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: PROJECTS -->
+      <section id="tab-projects" class="admin-tab">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Portfolio Projects (16)</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Publish, edit and archive verified field projects</span>
+            </div>
+            <button class="btn btn-green btn-sm" onclick="alert('Project Editor Modal opened')">+ Add New Project</button>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Project Title</th>
+                <th>Region</th>
+                <th>Funder / Partner</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Asgefen Primary School</strong></td>
+                <td>Afar (Sumu Robi)</td>
+                <td>IDRB-Ethiopia &amp; CPA-UK</td>
+                <td><span class="badge badge-green">Completed (Handed Over)</span></td>
+                <td><button class="btn-action">Edit</button> <button class="btn-action">Photos</button></td>
+              </tr>
+              <tr>
+                <td><strong>Hope Center for Disabilities</strong></td>
+                <td>Afar (Sumu Robi)</td>
+                <td>Go-Design Inc. (Phase 1)</td>
+                <td><span class="badge badge-gold">Active / Phase 2 Seeking</span></td>
+                <td><button class="btn-action">Edit</button> <button class="btn-action">Photos</button></td>
+              </tr>
+              <tr>
+                <td><strong>Komame Kindergarten</strong></td>
+                <td>Afar (Komame)</td>
+                <td>Founded 2004</td>
+                <td><span class="badge badge-gold">Seeking Funding Partner</span></td>
+                <td><button class="btn-action">Edit</button> <button class="btn-action">Photos</button></td>
+              </tr>
+              <tr>
+                <td><strong>Daletiy Clean Water Pipeline</strong></td>
+                <td>Afar (Daletiy)</td>
+                <td>RURP South Korea</td>
+                <td><span class="badge badge-green">Serving 4,000+</span></td>
+                <td><button class="btn-action">Edit</button> <button class="btn-action">Photos</button></td>
+              </tr>
+              <tr>
+                <td><strong>Girls' Boarding Dormitory</strong></td>
+                <td>Afar (Komame)</td>
+                <td>Embassy of Japan &amp; CPA</td>
+                <td><span class="badge badge-green">Active Operational</span></td>
+                <td><button class="btn-action">Edit</button> <button class="btn-action">Photos</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: INQUIRIES -->
+      <section id="tab-inquiries" class="admin-tab">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 style="font-size: 1.1rem; margin: 0;">Full Inquiries &amp; Pledges Log</h3>
+            <button class="btn-action" onclick="alert('Exporting complete database...')">Export Complete Log</button>
+          </div>
+          <p style="padding: 1.5rem; color: var(--vw-ink-muted);">
+            All form submissions from <code>contact.html</code>, <code>sponsor.html</code>, and <code>donate.html</code> are synchronized in this verified administrative ledger.
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 4: RESOURCES -->
+      <section id="tab-resources" class="admin-tab">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 style="font-size: 1.1rem; margin: 0;">Publications &amp; Reports PDF Upload</h3>
+            <button class="btn btn-green btn-sm" onclick="alert('Select PDF file from device...')">+ Upload New Document</button>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Document Name</th>
+                <th>Category</th>
+                <th>File Size</th>
+                <th>Upload Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VWDO Brief Organizational Profile.pdf</strong></td>
+                <td>Profile / Overview</td>
+                <td>2.5 MB</td>
+                <td>Nov 20, 2026</td>
+                <td><span class="badge badge-green">Published Live</span></td>
+              </tr>
+              <tr>
+                <td><strong>VWDO NGO Website Requirement Form.pdf</strong></td>
+                <td>Technical Spec</td>
+                <td>400 KB</td>
+                <td>Nov 20, 2026</td>
+                <td><span class="badge badge-green">Published Live</span></td>
+              </tr>
+              <tr>
+                <td><strong>VWDO Website Documentation v2.0.pdf</strong></td>
+                <td>Architecture</td>
+                <td>12.8 MB</td>
+                <td>Nov 20, 2026</td>
+                <td><span class="badge badge-green">Published Live</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: TENDERS & VACANCIES -->
+      <section id="tab-tenders" class="admin-tab">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 style="font-size: 1.1rem; margin: 0;">Procurement Bids &amp; Vacancy Announcements</h3>
+            <button class="btn btn-green btn-sm" onclick="alert('New announcement form...')">+ Announce New Tender/Job</button>
+          </div>
+          <div style="padding: 1.5rem;">
+            <div style="border: 1px solid var(--admin-border); padding: 1.25rem; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <span class="badge badge-gold" style="margin-bottom: 0.5rem;">Active Notice</span>
+                <h4 style="margin: 0.25rem 0;">Hope Center Phase 2 Assistive Devices &amp; Solar Package</h4>
+                <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Ref: VWDO-TND-2026/01 · Status: Terms of Reference in preparation</span>
+              </div>
+              <button class="btn-action">Edit Notice</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: IMPACT COUNTERS -->
+      <section id="tab-counters" class="admin-tab">
+        <div class="admin-card" style="max-width: 640px;">
+          <div class="admin-card-header">
+            <h3 style="font-size: 1.1rem; margin: 0;">Homepage Live Impact Counters</h3>
+          </div>
+          <div style="padding: 1.75rem;">
+            <div class="form-group">
+              <label class="form-label">Years of Community Service</label>
+              <input type="number" class="form-control" value="20">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Schools Constructed</label>
+              <input type="text" class="form-control" value="5+">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Water Supply Beneficiaries</label>
+              <input type="text" class="form-control" value="4000+">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kindergarten Graduates</label>
+              <input type="text" class="form-control" value="1600+">
+            </div>
+            <button class="btn btn-green" onclick="alert('Counters successfully updated on live site!')">Save Updated Counters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: SETTINGS -->
+      <section id="tab-settings" class="admin-tab">
+        <div class="admin-card" style="max-width: 640px;">
+          <div class="admin-card-header">
+            <h3 style="font-size: 1.1rem; margin: 0;">System Roles &amp; Security</h3>
+          </div>
+          <div style="padding: 1.75rem;">
+            <p style="font-size: 0.9rem; color: var(--vw-ink-muted); margin-bottom: 1.25rem;">
+              Manage multi-tier admin permissions aligned with Joomla &amp; SP Page Builder roles.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
+              <div style="padding: 0.75rem 1rem; border: 1px solid var(--admin-border); border-radius: var(--radius-sm); display: flex; justify-content: space-between;">
+                <span><strong>Beletew Mengesha</strong> (Executive Director)</span>
+                <span class="badge badge-green">Super Administrator</span>
+              </div>
+              <div style="padding: 0.75rem 1rem; border: 1px solid var(--admin-border); border-radius: var(--radius-sm); display: flex; justify-content: space-between;">
+                <span><strong>Zebra Digital Solution</strong> (Web Technical Support)</span>
+                <span class="badge badge-gold">Technical Super User</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="alert('Backup snapshot downloaded')">💾 Download System Backup</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    function switchAdminTab(tabId, el) {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.admin-menu a').forEach(a => a.classList.remove('active'));
+      
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      if (el) el.classList.add('active');
+    }
+  </script>
+</body>
+</html>

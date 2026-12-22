@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where We Work — VWDO | Operating in Afar, Amhara &amp; Addis Ababa</title>
+  <meta name="description" content="Explore VWDO's real interactive geographic map across Afar Regional State, Amhara Regional State, and Addis Ababa.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <!-- Leaflet CSS for Real Interactive Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Announcement Bar -->
+  <aside class="announcement-bar" role="complementary" aria-label="Announcement">
+    <span>📢 Read our latest organizational profile and publications</span>
+    <a href="resources.html">Download PDF reports &rarr;</a>
+    <button class="announcement-close" aria-label="Dismiss announcement">&times;</button>
+  </aside>
+
+  <!-- Site Header (Smart Sticky Navigation) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-logo" aria-label="VWDO Home">
+        <img src="assets/img/logo.svg" alt="VWDO Official Emblem" width="54" height="54">
+        <div class="logo-text">
+          <span class="logo-title">VWDO</span>
+          <span class="logo-tagline">Voice of Wilderness</span>
+          <span class="logo-sub">ቮይስ ኦፍ ዋይልደርነስ ዲቨሎፕመንታል ኦርጋናይዜሽን</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          
+          <!-- Who We Are: DIRECT LINK, NO MEGA MENU -->
+          <li class="nav-item">
+            <a href="about.html" class="nav-link ">
+              Who We Are
+            </a>
+          </li>
+
+          <!-- What We Do: Streamlined Mega Menu -->
+          <li class="nav-item">
+            <a href="programs.html" class="nav-link active">
+              What We Do
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="mega-menu" style="min-width: 320px; max-width: 360px;">
+              <a href="programs.html#education" class="mega-item">
+                <span class="mega-title">Access to Education</span>
+                <span class="mega-desc">Schools, girls' boarding dormitory &amp; supplies</span>
+              </a>
+              <a href="hope-center.html" class="mega-item">
+                <span class="mega-title">Hope Center for Disability</span>
+                <span class="mega-desc">Residential care, education &amp; vocational training</span>
+              </a>
+              <a href="projects.html" class="mega-item">
+                <span class="mega-title">Projects Portfolio &rarr;</span>
+                <span class="mega-desc">16+ verified completed &amp; ongoing field projects</span>
+              </a>
+              <a href="gallery.html" class="mega-item">
+                <span class="mega-title">Photo Gallery &rarr;</span>
+                <span class="mega-desc">Authentic field photos and documentary records</span>
+              </a>
+              <a href="where-we-work.html" class="mega-item">
+                <span class="mega-title">Where We Work &rarr;</span>
+                <span class="mega-desc">Afar, Amhara &amp; Addis Ababa project locations</span>
+              </a>
+            </div>
+          </li>
+
+          <!-- Give -->
+          <li class="nav-item">
+            <a href="donate.html" class="nav-link ">
+              Give
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="mega-menu" style="min-width: 280px; max-width: 320px;">
+              <a href="donate.html" class="mega-item">
+                <span class="mega-title">Ways to Give</span>
+                <span class="mega-desc">Bank transfer, local &amp; international giving</span>
+              </a>
+              <a href="sponsor.html" class="mega-item">
+                <span class="mega-title">Sponsor a Child</span>
+                <span class="mega-desc">Direct support for vulnerable Afar children</span>
+              </a>
+              <a href="hope-center.html" class="mega-item">
+                <span class="mega-title">Support Hope Center</span>
+                <span class="mega-desc">Furnishing and operational fund for PWDs</span>
+              </a>
+            </div>
+          </li>
+
+          <!-- Get Involved -->
+          <li class="nav-item">
+            <a href="get-involved.html" class="nav-link ">
+              Get Involved
+            </a>
+          </li>
+
+          <!-- Resources -->
+          <li class="nav-item">
+            <a href="resources.html" class="nav-link ">
+              Resources
+            </a>
+          </li>
+
+          <!-- Contact -->
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link ">
+              Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions: Amharic switch + Donate + Mobile Toggle -->
+      <div class="header-actions">
+        <!-- Amharic Version Icon next to Donate Button -->
+        <a href="javascript:void(0)" onclick="alert('የአማርኛ ቋንቋ ትርጉም በቅርቡ ይተገበራል (Amharic translation version is launching soon!)')" class="lang-switch-btn" title="ወደ አማርኛ ቋንቋ ይቀይሩ (Switch to Amharic)">
+          <span style="font-size: 1.15rem; line-height: 1;">🌐</span>
+          <span class="lang-text">አማርኛ</span>
+        </a>
+
+        <a href="donate.html" class="btn btn-primary btn-sm">Donate Now</a>
+
+        <button class="mobile-toggle" aria-label="Open mobile menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="drawer-backdrop"></div>
+  <aside class="mobile-drawer" aria-label="Mobile Navigation Drawer">
+    <div>
+      <div class="drawer-header">
+        <div class="site-logo">
+          <img src="assets/img/logo.svg" alt="VWDO Logo" width="44" height="44">
+          <span class="logo-title">VWDO</span>
+        </div>
+        <button class="drawer-close" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="drawer-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">Who We Are</a>
+        <a href="programs.html">What We Do</a>
+        <a href="projects.html">Projects Portfolio</a>
+        <a href="where-we-work.html">Where We Work</a>
+        <a href="sponsor.html">Sponsor a Child</a>
+        <a href="hope-center.html">Hope Center for Disability</a>
+        <a href="donate.html">Donate &amp; Ways to Give</a>
+        <a href="get-involved.html">Get Involved (Jobs &amp; Bids)</a>
+        <a href="resources.html">Publications &amp; Reports</a>
+        <a href="gallery.html">Photo Gallery</a>
+        <a href="news.html">News &amp; Field Updates</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="admin/index.html" style="color: var(--vw-gold);">Admin Dashboard &rarr;</a>
+      </nav>
+    </div>
+    <div style="margin-top: 2rem;">
+      <a href="donate.html" class="btn btn-primary" style="width: 100%; margin-bottom: 0.75rem;">Donate to VWDO</a>
+      <a href="javascript:void(0)" onclick="alert('የአማርኛ ቋንቋ በቅርቡ ይቀርባል')" class="btn btn-outline" style="width: 100%; font-size: 0.9rem;">
+        🌐 ቋንቋ: አማርኛ (Amharic)
+      </a>
+      <p style="font-size: 0.75rem; text-align: center; margin-top: 1rem; color: var(--vw-ink-muted);">
+        Charity Registration No. 2177 · Addis Ababa &amp; Afar
+      </p>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="page-hero" style="background-image: url('assets/img/projects/girls-dormitory-exterior.jpg');">
+      <div class="container text-center" style="text-align: center;">
+        <span class="eyebrow">Geographic Footprint</span>
+        <h1>Where We Work</h1>
+        <p style="max-width: 780px; margin: 0 auto;">
+          Explore our field network across the rugged pastoralist terrain of Afar Regional State and the agro-pastoralist zones of Amhara Regional State, anchored by our Addis Ababa secretariat.
+        </p>
+      </div>
+    </section>
+
+    <!-- Real Interactive Map Section -->
+    <section class="bg-cloud" style="padding: var(--section-pad-y) 0;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-green">Interactive Field Map</span>
+          <h2>Field Operations Map</h2>
+          <p>Click on any marker below to view our active schools, water pipelines, project offices, and field centers.</p>
+        </div>
+
+        <!-- Real Leaflet Map Container -->
+        <div id="vwdo-real-map" aria-label="Interactive map of VWDO project sites in Ethiopia"></div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem; font-size: 0.9rem; color: var(--vw-ink-muted);">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #2E7D3A;"></span>
+            <span><strong>Afar Hub:</strong> Komame, Asgefen, Daletiy &amp; Fentigera</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #E7A41C;"></span>
+            <span><strong>Amhara Hub:</strong> Abayatir &amp; Sefi Beret</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #B5412B;"></span>
+            <span><strong>National HQ:</strong> Addis Ababa</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Dive Facility Cards -->
+    <section class="bg-sand" style="padding: var(--section-pad-y) 0;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-terracotta">Field Facilities</span>
+          <h2>Detailed Project Centers</h2>
+        </div>
+
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+          
+          <div id="komame" class="card">
+            <span class="badge badge-green" style="align-self: flex-start; margin-bottom: 0.75rem;">Afar Regional State</span>
+            <h3>Komame Town (District Capital)</h3>
+            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
+              Capital city of Sumu Robi Woreda. Base of the <strong>VWDO Field Project Office</strong>. Coordinates five distinct infrastructure facilities: Komame Kindergarten, Komame High School (built by Japan Embassy), Model Girls' Boarding Dormitory, and the upcoming Hope Center for Disabilities.
+            </p>
+          </div>
+
+          <div id="asgefen" class="card">
+            <span class="badge badge-green" style="align-self: flex-start; margin-bottom: 0.75rem;">Afar Regional State</span>
+            <h3>Asgefen Kebele</h3>
+            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
+              Location of <strong>Asgefen Primary School</strong>, established in 2006 to provide education following traditional regional clashes. Successfully expanded to Grade 8 level with Go-Design classroom blocks, benefiting ~650 students before government handover.
+            </p>
+          </div>
+
+          <div id="daletiy" class="card">
+            <span class="badge badge-green" style="align-self: flex-start; margin-bottom: 0.75rem;">Afar Regional State</span>
+            <h3>Daletiy &amp; Fentigera Kebeles</h3>
+            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
+              Home to two lower-primary schools constructed with Embassy of Japan grants in 2013, and the landmark <strong>Daletiy Water Project</strong> funded by RURP South Korea, which supplies clean potable water to over 4,000 community members.
+            </p>
+          </div>
+
+          <div id="amhara" class="card">
+            <span class="badge badge-gold" style="align-self: flex-start; margin-bottom: 0.75rem;">Amhara Regional State</span>
+            <h3>Abayatir &amp; Sefi Beret (North Shewa)</h3>
+            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
+              Location of the church-based Compassion School (500+ pupils) built with Christian Partners in Africa (CPA), relief biscuit distribution at Sefi Beret Primary, and certified seed distribution to 700 drought-affected farmers in Kewet Woreda.
+            </p>
+          </div>
+
+          <div id="addis" class="card">
+            <span class="badge badge-terracotta" style="align-self: flex-start; margin-bottom: 0.75rem;">National Headquarters</span>
+            <h3>Addis Ababa (Head Office)</h3>
+            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
+              Houses executive secretariat, donor compliance, finance, and consortia liaisons (CRDA, BEN-E, UEWCA, PELUM). Also hosted the targeted educational materials distribution for 150 needy students in Goro Kebele supported by Redeemer Church of St. Louis.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="site-logo">
+            <img src="assets/img/logo.svg" alt="VWDO Logo" width="48" height="48">
+            <div class="logo-text">
+              <span class="logo-title" style="color: #FFFFFF;">VWDO</span>
+              <span class="logo-tagline" style="color: var(--vw-gold);">Voice of Wilderness</span>
+            </div>
+          </div>
+          <p>
+            Indigenous, non-profit Ethiopian Resident Charity Organization dedicated to empowering pastoralist communities, women, children and people with disabilities in Afar and Amhara Regional States.
+          </p>
+          <div style="font-size: 0.85rem; color: #8D9691;">
+            <strong>Registration No. 2177</strong><br>
+            Federal Charities and Societies Agency
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Who We Are</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About VWDO</a></li>
+            <li><a href="about.html#strategic-objectives">Strategic Objectives</a></li>
+            <li><a href="about.html#leadership">Board &amp; Leadership</a></li>
+            <li><a href="about.html#credibility">Credibility &amp; Consortia</a></li>
+            <li><a href="where-we-work.html">Where We Work</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>What We Do</h4>
+          <ul class="footer-links">
+            <li><a href="programs.html#education">Access to Education</a></li>
+            <li><a href="hope-center.html">Hope Center for Disability</a></li>
+            <li><a href="projects.html">Projects Portfolio</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="where-we-work.html">Where We Work</a></li>
+            <li><a href="news.html">News &amp; Field Updates</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get Involved</h4>
+          <ul class="footer-links">
+            <li><a href="donate.html">Ways to Give</a></li>
+            <li><a href="sponsor.html">Sponsor an Afar Child</a></li>
+            <li><a href="get-involved.html#volunteer">Volunteer</a></li>
+            <li><a href="get-involved.html#vacancies">Vacancies &amp; Careers</a></li>
+            <li><a href="get-involved.html#tenders">Tenders &amp; Bids</a></li>
+            <li><a href="resources.html">Publications &amp; Reports</a></li>
+            <li><a href="admin/index.html" style="color: var(--vw-gold); font-weight: 600;">🔒 Staff Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <p style="font-size: 0.875rem; color: #C0C8C3; line-height: 1.5; margin-bottom: 0.75rem;">
+            <strong>Addis Ababa Head Office:</strong><br>
+            Addis Ababa, Ethiopia
+          </p>
+          <p style="font-size: 0.875rem; color: #C0C8C3; line-height: 1.5; margin-bottom: 0.75rem;">
+            <strong>Project Office:</strong><br>
+            Komame Town, Sumu Robi Woreda, Afar Region
+          </p>
+          <p style="font-size: 0.875rem; color: #C0C8C3; line-height: 1.5;">
+            <strong>Executive Director:</strong> Beletew Mengesha<br>
+            <strong>Tele:</strong> +251 -911-69 55 75<br>
+            <strong>Email:</strong> voicewdo@gmail.com
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Voice of Wilderness Developmental Organization (VWDO). All rights reserved.
+        </div>
+        <div class="footer-legal-links">
+          <span>Ethiopian Resident Charity Reg. #2177</span>
+          <a href="contact.html">Contact Us</a>
+          <a href="resources.html">Download Profile</a>
+          <a href="admin/index.html">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" role="dialog" aria-label="Image Preview">
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Close Lightbox">&times;</button>
+      <img src="" alt="" class="lightbox-img">
+      <div class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+
+  <!-- Leaflet JS & Real Map Initialization -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize Leaflet map centered on Afar/Amhara corridor
+      var map = L.map('vwdo-real-map', {
+        scrollWheelZoom: false
+      }).setView([10.35, 40.10], 8);
+
+      // OpenStreetMap Tiles
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(map);
+
+      // Custom Pin Markers
+      var sites = [
+        {
+          name: "Komame (Field Project Office &amp; High School)",
+          lat: 10.450,
+          lng: 40.280,
+          color: "#2E7D3A",
+          image: "assets/img/projects/komame-highschool-main.jpg",
+          desc: "District Capital of Sumu Robi Woreda. Houses VWDO Field Project Office, Komame High School, Kindergarten, and Girls' Boarding Dormitory."
+        },
+        {
+          name: "Asgefen Primary School",
+          lat: 10.530,
+          lng: 40.350,
+          color: "#2E7D3A",
+          image: "assets/img/projects/asgefen-school-exterior.jpg",
+          desc: "Grade 1–8 Primary School established in 2006 benefiting ~650 pastoralist students with school feeding and classrooms."
+        },
+        {
+          name: "Daletiy &amp; Fentigera (WASH &amp; Schools)",
+          lat: 10.660,
+          lng: 40.420,
+          color: "#2E7D3A",
+          image: "assets/img/projects/daletiy-water-tap-clean-water.jpg",
+          desc: "Major clean water project supplying 4,000+ residents, plus two primary school buildings built with Japan Embassy grant."
+        },
+        {
+          name: "Abayatir &amp; Sefi Beret (Amhara Region)",
+          lat: 9.980,
+          lng: 39.880,
+          color: "#E7A41C",
+          image: "assets/img/projects/compassion-amhara-school.jpg",
+          desc: "Compassion School (500+ students) and 2016 drought relief seed distribution to 700 needy farmers in Kewet Woreda."
+        },
+        {
+          name: "Addis Ababa (National Head Office)",
+          lat: 9.010,
+          lng: 38.760,
+          color: "#B5412B",
+          image: "assets/img/projects/addis-ababa-materials-goro-1.jpg",
+          desc: "Executive Directorate, national donor compliance, and 150-student educational materials support in Goro Kebele."
+        }
+      ];
+
+      sites.forEach(function(s) {
+        var markerHtml = '<div style="background-color:' + s.color + '; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,0.4);"></div>';
+        var customIcon = L.divIcon({
+          html: markerHtml,
+          className: 'custom-leaflet-marker',
+          iconSize: [24, 24],
+          iconAnchor: [12, 12]
+        });
+
+        var popupContent = '<div class="map-popup">' +
+          '<h4>' + s.name + '</h4>' +
+          '<p>' + s.desc + '</p>' +
+          '<img src="' + s.image + '" alt="' + s.name + '">' +
+          '</div>';
+
+        L.marker([s.lat, s.lng], { icon: customIcon })
+          .addTo(map)
+          .bindPopup(popupContent);
+      });
+    });
+  </script>
+</body>
+</html>
