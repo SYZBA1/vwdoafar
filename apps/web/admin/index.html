@@ -548,4 +548,12 @@
     }
   </script>
 </body>
+<script>
+fetch('/api/session').then(r=>r.ok?r.json():Promise.reject()).then(session=>{
+  const badge=document.createElement('div');
+  badge.style.cssText='position:fixed;right:1rem;top:1rem;background:#145924;color:white;padding:.55rem .8rem;z-index:9999';
+  badge.textContent=session.role==='admin'?'Administrator':'Staff';
+  document.body.appendChild(badge);
+}).catch(()=>location.href='/login.html');
+</script>
 </html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VWDO Staff Login</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/global-shell.css">
+  <style>
+    body { background:#f4f6f5; padding-top:0!important; }
+    .login-wrap { width:min(760px,calc(100% - 2rem)); margin:4.5rem auto 6rem; }
+    .login-card { background:#fff; border:1px solid #dce4df; border-top:4px solid #29A84A; padding:2.5rem; box-shadow:0 8px 30px rgba(0,0,0,.08); }
+    .login-brand { display:flex; align-items:center; gap:1rem; margin-bottom:2.2rem; }
+    .login-brand img { width:72px;height:72px; }
+    .login-card h1 { margin:0; font-size:2.2rem; }
+    .login-tabs { display:flex;border-bottom:1px solid #cdd5d1;margin-bottom:2rem; }
+    .login-tabs button { border:0;background:none;padding:.75rem 1.25rem;cursor:pointer;color:#145924; }
+    .login-tabs button.active { background:#e9f4ec; }
+    .login-field { display:grid; gap:.45rem; margin-bottom:1.2rem; }
+    .login-field input { height:42px;border:1px solid #9baaa2;padding:.5rem .75rem;font:inherit; }
+    .login-submit { border:0;background:#145924;color:#fff;padding:.75rem 1.35rem;font-weight:800;cursor:pointer; }
+    .login-message { min-height:1.5rem;color:#a12b25;margin-top:1rem; }
+    .request-panel { display:none; }
+  </style>
+</head>
+<body>
+  <main class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand"><img src="assets/img/logo.svg" alt="VWDO"><div><strong>VWDO</strong><br><small>Voice of Wilderness</small></div></div>
+      <h1>User account</h1>
+      <div class="login-tabs">
+        <button id="loginTab" class="active" type="button">Log in</button>
+        <button id="requestTab" type="button">Request new password</button>
+      </div>
+      <form id="loginForm">
+        <div class="login-field"><label for="username">Email or username *</label><input id="username" name="username" autocomplete="username" required></div>
+        <div class="login-field"><label for="password">Password *</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="login-submit" type="submit">Log in</button>
+      </form>
+      <form id="requestForm" class="request-panel">
+        <div class="login-field"><label for="requestEmail">Email address *</label><input id="requestEmail" name="email" type="email" required></div>
+        <div class="login-field"><label for="requestRole">Requested role</label><select id="requestRole" name="role"><option>Staff</option></select></div>
+        <button class="login-submit" type="submit">Request password</button>
+      </form>
+      <div id="loginMessage" class="login-message" role="status"></div>
+    </div>
+  </main>
+  <script>
+    const loginTab=document.getElementById("loginTab"), requestTab=document.getElementById("requestTab");
+    const loginForm=document.getElementById("loginForm"), requestForm=document.getElementById("requestForm"), message=document.getElementById("loginMessage");
+    loginTab.onclick=()=>{loginTab.classList.add("active");requestTab.classList.remove("active");loginForm.style.display="block";requestForm.style.display="none";message.textContent=""};
+    requestTab.onclick=()=>{requestTab.classList.add("active");loginTab.classList.remove("active");loginForm.style.display="none";requestForm.style.display="block";message.textContent=""};
+    loginForm.onsubmit=async e=>{e.preventDefault();message.textContent="Signing in…";const body={username:username.value,password:password.value};try{const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Login failed");location.href=d.role==="admin"?"admin/index.html":"staff/index.html"}catch(err){message.textContent=err.message}};
+    requestForm.onsubmit=async e=>{e.preventDefault();message.textContent="Submitting…";try{const r=await fetch("/api/request-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:requestEmail.value,role:requestRole.value})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed");message.style.color="#145924";message.textContent=d.message}catch(err){message.style.color="#a12b25";message.textContent=err.message}};
+  </script>
+</body>
+</html>

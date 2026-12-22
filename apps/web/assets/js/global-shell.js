@@ -41,7 +41,39 @@
     "Send Message": { en: "Send Message", am: "መልእክት ላክ" },
     "Full Name": { en: "Full Name", am: "ሙሉ ስም" },
     "Email Address": { en: "Email Address", am: "ኢሜይል አድራሻ" },
-    "Your Message": { en: "Your Message", am: "መልእክትዎ" }
+    "Your Message": { en: "Your Message", am: "መልእክትዎ" },
+    "Home": { en: "Home", am: "መነሻ" },
+    "How to Help": { en: "How to Help", am: "እንዴት መርዳት እንደሚቻል" },
+    "News": { en: "News", am: "ዜና" },
+    "Projects": { en: "Projects", am: "ፕሮጀክቶች" },
+    "Report": { en: "Report", am: "ሪፖርት" },
+    "Careers": { en: "Careers", am: "ስራዎች" },
+    "Volunteer": { en: "Volunteer", am: "በበጎ ፈቃደኝነት" },
+    "Log in": { en: "Log in", am: "ግባ" },
+    "Search": { en: "Search", am: "ፈልግ" },
+    "Education": { en: "Education", am: "ትምህርት" },
+    "Programs": { en: "Programs", am: "ፕሮግራሞች" },
+    "Projects Portfolio": { en: "Projects Portfolio", am: "የፕሮጀክቶች ማህደር" },
+    "Field Locations": { en: "Field Locations", am: "የስራ ቦታዎች" },
+    "Our Mission": { en: "Our Mission", am: "የእኛ ተልዕኮ" },
+    "Our Vision": { en: "Our Vision", am: "የእኛ ራዕይ" },
+    "Our Values": { en: "Our Values", am: "የእኛ እሴቶች" },
+    "Leadership": { en: "Leadership", am: "አመራር" },
+    "Contact": { en: "Contact", am: "አግኙን" },
+    "Contact Us": { en: "Contact Us", am: "አግኙን" },
+    "About VWDO": { en: "About VWDO", am: "ስለ VWDO" },
+    "Latest news": { en: "Latest news", am: "ወቅታዊ ዜና" },
+    "Ways to Give": { en: "Ways to Give", am: "የመለገስ መንገዶች" },
+    "Sponsor a Child": { en: "Sponsor a Child", am: "ህፃን ይደግፉ" },
+    "Privacy": { en: "Privacy", am: "ግላዊነት" },
+    "Terms": { en: "Terms", am: "ውሎዎች" },
+    "Terms and Conditions": { en: "Terms and Conditions", am: "ውሎዎች እና ሁኔታዎች" },
+    "Phone": { en: "Phone", am: "ስልክ" },
+    "Email": { en: "Email", am: "ኢሜይል" },
+    "Address": { en: "Address", am: "አድራሻ" },
+    "Message": { en: "Message", am: "መልእክት" },
+    "Read More": { en: "Read More", am: "ተጨማሪ ያንብቡ" },
+    "View Details": { en: "View Details", am: "ዝርዝር ይመልከቱ" }
   };
 
   function language() {
@@ -77,8 +109,9 @@
       <div class="global-utility-bar">
         <div class="global-utility-inner">
           <a class="global-crisis" href="projects.html"><span aria-hidden="true">△</span> Projects</a>
+          <a class="global-report" href="resources.html">Report</a>
           <nav aria-label="Utility navigation">
-            <a class="global-login" href="admin/index.html"><span aria-hidden="true">♙</span> Log in</a>
+            <a class="global-login" href="login.html"><span aria-hidden="true">♙</span> Log in</a>
             <a href="get-involved.html">Careers</a>
             <a href="get-involved.html#volunteer">Volunteer</a>
             <button type="button" class="global-utility-language">${text("switch")}</button>
@@ -144,18 +177,6 @@
                 <a href="resources.html">Annual Profile</a>
               </div>
             </div>
-            <div class="global-nav-item">
-              <a class="${activePage === "projects" ? "active" : ""}" href="projects.html">Projects</a>
-              <div class="global-mega-menu">
-                <a href="projects.html">Projects Portfolio</a>
-                <a href="programs.html">Programs</a>
-                <a href="where-we-work.html">Field Locations</a>
-                <a href="gallery.html">Photo Gallery</a>
-              </div>
-            </div>
-            <div class="global-nav-item">
-              <a href="resources.html">Report</a>
-            </div>
           </nav>
           <button class="global-search" type="button" aria-label="${text("search")}">⌕</button>
           <a class="global-donate" href="donate.html">${text("donate")} ♡</a>
@@ -203,10 +224,26 @@
       if (menu.querySelector(".global-mega-image")) return;
       const image = document.createElement("img");
       image.className = "global-mega-image";
-      image.src = "assets/img/projects/hope-center-foundation.jpg";
+      const navItem = menu.closest(".global-nav-item");
+      const link = navItem && navItem.querySelector(":scope > a");
+      const href = link ? link.getAttribute("href") : "";
+      const imageByPage = {
+        "about.html": "assets/img/projects/hope-center-foundation.jpg",
+        "where-we-work.html": "assets/img/projects/daletiy-water-tap-clean-water.jpg",
+        "programs.html": "assets/img/projects/komame-kg-children.jpg",
+        "get-involved.html": "assets/img/projects/great-running-afar-donors-1.jpg",
+        "news.html": "assets/img/projects/global-action-week-gaw-1.jpg"
+      };
+      image.src = imageByPage[href] || "assets/img/projects/hope-center-foundation.jpg";
       image.alt = "VWDO community and environment program";
       menu.prepend(image);
     });
+    let lastScroll = 0;
+    window.addEventListener("scroll", () => {
+      const scrolled = window.scrollY > 24;
+      header.classList.toggle("scrolled", scrolled);
+      lastScroll = window.scrollY;
+    }, { passive: true });
   }
 
   function buildFooter() {
@@ -284,6 +321,23 @@
       if (!node.parentElement || /SCRIPT|STYLE/.test(node.parentElement.tagName)) return;
       const value = node.nodeValue.trim();
       if (exactText[value]) node.nodeValue = node.nodeValue.replace(value, exactText[value].am);
+      if (!exactText[value]) {
+        let translated = node.nodeValue;
+        Object.keys(exactText).sort((a,b) => b.length-a.length).forEach(key => {
+          translated = translated.split(key).join(exactText[key].am);
+        });
+        node.nodeValue = translated;
+      }
+    });
+    const placeholders = {
+      "Search VWDO projects, schools, programs...": "የVWDO ፕሮጀክቶችን፣ ት/ቤቶችን፣ ፕሮግራሞችን ፈልግ...",
+      "Email": "ኢሜይል"
+    };
+    document.querySelectorAll("[placeholder]").forEach(el => {
+      if (placeholders[el.placeholder]) el.placeholder = placeholders[el.placeholder];
+    });
+    document.querySelectorAll("option").forEach(el => {
+      if (exactText[el.textContent.trim()]) el.textContent = exactText[el.textContent.trim()].am;
     });
   }
 

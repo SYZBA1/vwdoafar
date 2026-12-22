@@ -42,6 +42,7 @@ body {
 
 .global-utility-inner nav { display: flex; align-items: center; gap: 1.35rem; }
 .global-utility-inner a { color: #fff; text-decoration: none; }
+.global-report { margin-left: 1.4rem; font-weight: 800; }
 .global-crisis { font-weight: 800; }
 .global-crisis span { color: #145924; margin-right: .35rem; }
 .global-login span { margin-right: .28rem; }
@@ -54,6 +55,12 @@ body {
 }
 
 .global-main-bar { background: #fff; }
+
+.global-site-header.scrolled .global-utility-bar {
+  height: 0;
+  overflow: hidden;
+  transition: height .18s ease;
+}
 
 .global-profile-bar {
   min-height: 38px;
@@ -164,12 +171,16 @@ body {
   top: 72px;
   left: 50%;
   transform: translateX(-50%);
-  width: 760px;
-  grid-template-columns: 280px 1fr 1fr;
+  width: min(760px, calc(100vw - 2rem));
+  grid-template-columns: minmax(180px, 280px) 1fr 1fr;
   gap: 0 2.5rem;
   padding: 1.5rem 2.5rem 1.5rem 1.5rem;
   background: #f4c43e;
   box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+
+@media (max-width: 900px) {
+  .global-mega-menu { width: calc(100vw - 2rem); }
 }
 
 .global-nav-item:hover .global-mega-menu,
