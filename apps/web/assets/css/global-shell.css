@@ -5,6 +5,16 @@
   --shell-cream: #f7f3e9;
 }
 
+body {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+html,
+body {
+  margin: 0;
+}
+
 .global-site-header {
   background: #fff;
   color: #fff;
@@ -33,6 +43,7 @@
 .global-utility-inner a { color: #fff; text-decoration: none; }
 .global-crisis { font-weight: 800; }
 .global-crisis span { color: #e35d46; margin-right: .35rem; }
+.global-login span { margin-right: .28rem; }
 .global-utility-language {
   border: 0;
   background: transparent;
@@ -42,6 +53,37 @@
 }
 
 .global-main-bar { background: #fff; }
+
+.global-profile-bar {
+  min-height: 38px;
+  background: #2d8a57;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: .78rem;
+}
+
+.global-profile-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: .55rem 3rem;
+  text-align: center;
+}
+
+.global-profile-inner a { color: #fff; font-weight: 800; text-decoration: none; }
+.global-profile-close {
+  position: absolute;
+  right: 1.2rem;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
 
 .global-site-header-inner {
   max-width: 1360px;
@@ -109,16 +151,24 @@
   top: 72px;
   left: 50%;
   transform: translateX(-50%);
-  width: 680px;
-  grid-template-columns: 1fr 1fr;
+  width: 760px;
+  grid-template-columns: 280px 1fr 1fr;
   gap: 0 2.5rem;
-  padding: 2rem 3rem;
+  padding: 1.5rem 2.5rem 1.5rem 1.5rem;
   background: #f4c43e;
   box-shadow: 0 10px 30px rgba(0,0,0,.18);
 }
 
 .global-nav-item:hover .global-mega-menu,
 .global-nav-item:focus-within .global-mega-menu { display: grid; }
+.global-mega-image {
+  grid-row: 1 / span 5;
+  width: 280px;
+  height: 260px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
 .global-mega-menu a {
   color: #111;
   text-decoration: none;
@@ -456,6 +506,7 @@ h1, h2, h3, h4, h5, h6,
   .global-menu-toggle { display: block; }
   .global-donate { margin-left: auto; min-height: 56px; }
   .global-footer-main { grid-template-columns: 1fr 1fr; }
+  .global-profile-inner { justify-content: flex-start; padding-left: 1rem; }
 }
 
 @media (max-width: 700px) {
@@ -467,4 +518,6 @@ h1, h2, h3, h4, h5, h6,
   .global-footer-main { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 1.25rem; }
   .global-footer-bottom-inner { align-items: flex-start; flex-direction: column; padding: 1.25rem; }
   .global-mobile-panel { padding: 1rem 1.25rem 1.5rem; }
+  .global-profile-bar { font-size: .68rem; }
+  .global-profile-inner { padding-right: 2.2rem; }
 }

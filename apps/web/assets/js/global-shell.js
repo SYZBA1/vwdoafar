@@ -53,7 +53,7 @@
   }
 
   function replaceExistingShell() {
-    document.querySelectorAll(".site-header, .site-header-mesa, .announcement-bar-mesa").forEach(el => el.remove());
+    document.querySelectorAll(".site-header, .site-header-mesa, .announcement-bar, .announcement-bar-mesa").forEach(el => el.remove());
   }
 
   function buildHeader() {
@@ -63,8 +63,9 @@
     header.innerHTML = `
       <div class="global-utility-bar">
         <div class="global-utility-inner">
-          <a class="global-crisis" href="news.html"><span aria-hidden="true">△</span> Crisis Watch</a>
+          <a class="global-crisis" href="projects.html"><span aria-hidden="true">△</span> Projects</a>
           <nav aria-label="Utility navigation">
+            <a class="global-login" href="admin/index.html"><span aria-hidden="true">♙</span> Log in</a>
             <a href="get-involved.html">Careers</a>
             <a href="get-involved.html#volunteer">Volunteer</a>
             <button type="button" class="global-utility-language">${text("switch")}</button>
@@ -136,6 +137,14 @@
           <button class="global-menu-toggle" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
         </div>
       </div>
+      <div class="global-profile-bar">
+        <div class="global-profile-inner">
+          <span aria-hidden="true">📢</span>
+          <span>Read our latest organizational profile and publications</span>
+          <a href="assets/pdf/VWDO-Profile-New.pdf">Download PDF reports →</a>
+        </div>
+        <button class="global-profile-close" type="button" aria-label="Close profile notice">×</button>
+      </div>
       <nav class="global-mobile-panel" aria-label="Mobile navigation">
         <a href="index.html">${text("home")}</a>
         <a href="about.html">${text("who")}</a>
@@ -158,6 +167,17 @@
       localStorage.setItem("vwdo-language", language() === "en" ? "am" : "en");
       window.location.reload();
     }));
+    header.querySelector(".global-profile-close").addEventListener("click", function () {
+      header.querySelector(".global-profile-bar").remove();
+    });
+    header.querySelectorAll(".global-mega-menu").forEach(menu => {
+      if (menu.querySelector(".global-mega-image")) return;
+      const image = document.createElement("img");
+      image.className = "global-mega-image";
+      image.src = "assets/img/projects/hope-center-foundation.jpg";
+      image.alt = "VWDO community and environment program";
+      menu.prepend(image);
+    });
   }
 
   function buildFooter() {
