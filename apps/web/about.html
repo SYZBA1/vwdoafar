@@ -320,48 +320,10 @@
           <p>Democratic oversight by a General Assembly and a 5-member elected Board of prominent educationalists and development experts.</p>
         </div>
 
-        <div style="max-width: 720px; margin: 0 auto 3.5rem auto;">
-          <img src="assets/svg/governance-chart.svg" alt="VWDO Governance Architecture Chart" style="width: 100%;">
-        </div>
+        <div id="vwdo-org-tree" class="vw-org-tree"></div>
 
-        <!-- Leadership Profiles -->
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
-          <div class="card">
-            <span class="badge badge-green" style="align-self: flex-start; margin-bottom: 0.75rem;">Executive Leadership</span>
-            <h3>Beletew Mengesha</h3>
-            <p style="font-weight: 600; color: var(--vw-green); margin-bottom: 0.75rem;">Founder &amp; Executive Director</p>
-            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
-              Visionary founder with over 20 years of dedicated humanitarian and educational development leadership in Afar and Amhara regions. Oversees all strategic operations, government liaison, and international donor compliance.
-            </p>
-            <div style="font-size: 0.85rem; color: var(--vw-ink-light); margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--vw-line);">
-              Tele: +251 -911-69 55 75 | Email: voicewdo@gmail.com
-            </div>
-          </div>
-
-          <div class="card">
-            <span class="badge badge-gold" style="align-self: flex-start; margin-bottom: 0.75rem;">Board Oversight</span>
-            <h3>5-Member Board of Directors</h3>
-            <p style="font-weight: 600; color: var(--vw-gold); margin-bottom: 0.75rem;">Elected by General Assembly</p>
-            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
-              Composed of 5 prominent educationalists, development practitioners, and active advocates for Education for All (EFA). Entitled to oversee routine program audits, budget allocations, and institutional policies.
-            </p>
-            <div style="font-size: 0.85rem; color: var(--vw-ink-light); margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--vw-line);">
-              Bi-annual performance audits &amp; policy approval
-            </div>
-          </div>
-
-          <div class="card">
-            <span class="badge badge-terracotta" style="align-self: flex-start; margin-bottom: 0.75rem;">Field Operations</span>
-            <h3>Komame Project Office</h3>
-            <p style="font-weight: 600; color: var(--vw-terracotta); margin-bottom: 0.75rem;">Sumu Robi Woreda, Afar Region</p>
-            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
-              Resident field officers and program supervisors managing daily school feeding, teacher liaison, dormitory welfare, community water points, and the ongoing Hope Center construction.
-            </p>
-            <div style="font-size: 0.85rem; color: var(--vw-ink-light); margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--vw-line);">
-              Field Coordination: Komame Town, Afar
-            </div>
-          </div>
-        </div>
+        <!-- Founder's Message Spotlight -->
+        <div id="vwdo-founder-quote" class="vw-founder-quote-wrap"></div>
       </div>
     </section>
 
@@ -394,40 +356,7 @@
 
         <div>
           <h4 style="text-align: center; margin-bottom: 1.5rem; color: var(--vw-ink-muted);">Honored Donors &amp; Supporting Partners</h4>
-          <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
-            <div class="card" style="padding: 1.5rem; text-align: center;">
-              <strong>Embassy of Japan in Ethiopia</strong>
-              <p style="font-size: 0.85rem; margin-top: 0.5rem;">Funded Komame High School, Girls Dormitory &amp; Primary Schools</p>
-            </div>
-            <div class="card" style="padding: 1.5rem; text-align: center;">
-              <strong>Embassy of Finland in Ethiopia</strong>
-              <p style="font-size: 0.85rem; margin-top: 0.5rem;">Supported Girls Boarding Dormitory operational running</p>
-            </div>
-            <div class="card" style="padding: 1.5rem; text-align: center;">
-              <strong>Christian Partners in Africa (CPA-UK)</strong>
-              <p style="font-size: 0.85rem; margin-top: 0.5rem;">Abayatir School, Girls Dormitory &amp; Seed distribution</p>
-            </div>
-            <div class="card" style="padding: 1.5rem; text-align: center;">
-              <strong>Go-Design Inc. (USA)</strong>
-              <p style="font-size: 0.85rem; margin-top: 0.5rem;">3 Additional Classroom blocks &amp; Hope Center Phase 1</p>
-            </div>
-            <div class="card" style="padding: 1.5rem; text-align: center;">
-              <strong>IDRB-Ethiopia (USA)</strong>
-              <p style="font-size: 0.85rem; margin-top: 0.5rem;">Supported Asgefen Primary School &amp; student feeding</p>
-            </div>
-            <div class="card" style="padding: 1.5rem; text-align: center;">
-              <strong>British Council (CSSP)</strong>
-              <p style="font-size: 0.85rem; margin-top: 0.5rem;">Gender-sensitive girls' education in 4 primary schools</p>
-            </div>
-            <div class="card" style="padding: 1.5rem; text-align: center;">
-              <strong>Reach Unreached People (RURP Korea)</strong>
-              <p style="font-size: 0.85rem; margin-top: 0.5rem;">Financed the Daletiy Community Clean Water Project</p>
-            </div>
-            <div class="card" style="padding: 1.5rem; text-align: center;">
-              <strong>Redeemer Church St. Louis (USA)</strong>
-              <p style="font-size: 0.85rem; margin-top: 0.5rem;">Educational materials support for 150 needy students</p>
-            </div>
-          </div>
+          <ul id="vwdo-donors-grid" class="vw-donors-grid"></ul>
         </div>
       </div>
     </section>
@@ -530,6 +459,7 @@
     </div>
   </div>
 
+  <script src="assets/js/partners.js"></script>
   <script src="assets/js/global-shell.js"></script>
   <script src="assets/js/main.js"></script>
 </body>

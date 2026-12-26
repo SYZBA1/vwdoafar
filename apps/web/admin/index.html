@@ -215,6 +215,7 @@
     <ul class="admin-menu">
       <li><a href="#" class="active" onclick="switchAdminTab('tab-overview', this)">📊 Dashboard Overview</a></li>
       <li><a href="#" onclick="switchAdminTab('tab-projects', this)">📁 Projects Manager (16)</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-news', this)">📰 News Manager</a></li>
       <li><a href="#" onclick="switchAdminTab('tab-inquiries', this)">📩 Inquiries &amp; Pledges (24)</a></li>
       <li><a href="#" onclick="switchAdminTab('tab-resources', this)">📄 Publications &amp; PDFs</a></li>
       <li><a href="#" onclick="switchAdminTab('tab-tenders', this)">📢 Vacancies &amp; Tenders</a></li>
@@ -509,6 +510,11 @@
         </div>
       </section>
 
+      <!-- TAB: NEWS MANAGER -->
+      <section id="tab-news" class="admin-tab">
+        <div id="admin-news-manager"></div>
+      </section>
+
       <!-- TAB 7: SETTINGS -->
       <section id="tab-settings" class="admin-tab">
         <div class="admin-card" style="max-width: 640px;">
@@ -537,6 +543,7 @@
     </div>
   </main>
 
+  <script src="../assets/js/news-manager.js"></script>
   <script>
     function switchAdminTab(tabId, el) {
       document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
@@ -546,6 +553,7 @@
       if (target) target.classList.add('active');
       if (el) el.classList.add('active');
     }
+    if (window.mountNewsManager) window.mountNewsManager('admin-news-manager');
   </script>
 </body>
 <script>

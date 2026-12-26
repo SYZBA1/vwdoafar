@@ -314,7 +314,33 @@
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; margin-bottom: 3rem;">
           <div>
-            <img src="assets/svg/venn-approach.svg" alt="VWDO Three-Pillar Approach Venn Diagram" style="max-width: 480px; margin: 0 auto;">
+            <svg class="vw-venn-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 480" width="100%" height="100%" style="max-width: 480px; margin: 0 auto; display: block; overflow: visible;" role="img" aria-label="VWDO Three-Pillar Approach Venn Diagram">
+              <defs>
+                <filter id="vennShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1B1F1D" flood-opacity="0.08"/>
+                </filter>
+              </defs>
+              <g class="vw-venn-part vw-venn-community" filter="url(#vennShadow)">
+                <circle cx="210" cy="180" r="140" fill="#2E7D3A" fill-opacity="0.22" stroke="#2E7D3A" stroke-width="3"/>
+                <text x="145" y="150" font-family="'Fraunces', serif" font-size="20" font-weight="700" fill="#1B1F1D">Community</text>
+                <text x="130" y="175" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#2E7D3A">Ownership &amp; Needs</text>
+              </g>
+              <g class="vw-venn-part vw-venn-education" filter="url(#vennShadow)">
+                <circle cx="330" cy="180" r="140" fill="#E7A41C" fill-opacity="0.22" stroke="#E7A41C" stroke-width="3"/>
+                <text x="345" y="150" font-family="'Fraunces', serif" font-size="20" font-weight="700" fill="#1B1F1D">Education</text>
+                <text x="340" y="175" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#B5412B">Knowledge &amp; Growth</text>
+              </g>
+              <g class="vw-venn-part vw-venn-partnerships" filter="url(#vennShadow)">
+                <circle cx="270" cy="285" r="140" fill="#B5412B" fill-opacity="0.18" stroke="#B5412B" stroke-width="3"/>
+                <text x="270" y="380" font-family="'Fraunces', serif" font-size="20" font-weight="700" fill="#1B1F1D" text-anchor="middle">Partnerships</text>
+                <text x="270" y="405" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#1B1F1D" text-anchor="middle">Government, NGOs &amp; Donors</text>
+              </g>
+              <g class="vw-venn-part vw-venn-center">
+                <circle cx="270" cy="215" r="48" fill="#FFFFFF" stroke="#2E7D3A" stroke-width="3" filter="url(#vennShadow)"/>
+                <text x="270" y="212" font-family="'Fraunces', serif" font-size="15" font-weight="800" fill="#2E7D3A" text-anchor="middle">VWDO</text>
+                <text x="270" y="228" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#E7A41C" text-anchor="middle">IMPACT</text>
+              </g>
+            </svg>
           </div>
           <div style="display: flex; flex-direction: column; gap: 1.5rem;">
             <!-- Pillar 1 -->
@@ -400,39 +426,56 @@
       </div>
     </section>
 
-    <!-- SECTION H: Education Mosaic (Mesa Floating Collage) -->
+    <!-- SECTION H: Foundational Work Project Showcase -->
     <section class="bg-cloud" style="padding: var(--section-pad-y) 0;">
       <div class="container">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; gap: 1.5rem;">
-          <div style="max-width: 650px;">
-            <span class="eyebrow eyebrow-green">Foundational Work</span>
-            <h2>Building Schools. Building Futures.</h2>
-            <p style="font-size: var(--text-body-lg); color: var(--vw-ink-light);">
-              VWDO has built 5 schools and 2 additional school buildings, constructed the first-ever model girls' boarding dormitory in Sumu Robi Woreda, and provided daily school feeding and educational supplies.
-            </p>
-          </div>
-          <div>
-            <a href="projects.html?category=education" class="btn btn-green">See All Education Projects &rarr;</a>
-          </div>
+        <div style="max-width: 680px; margin-bottom: 2.25rem;">
+          <span class="eyebrow eyebrow-green">Foundational Work</span>
+          <h2>Building Schools. Building Futures.</h2>
+          <p style="font-size: var(--text-body-lg); color: var(--vw-ink-light);">
+            VWDO has built 5 schools and 2 additional school buildings, constructed the first-ever model girls' boarding dormitory in Sumu Robi Woreda, and provided daily school feeding and educational supplies.
+          </p>
         </div>
 
-        <!-- Authentic Photo Mosaic -->
-        <div class="photo-mosaic">
-          <div class="mosaic-item mosaic-1">
-            <img src="assets/img/projects/asgefen-school-exterior.jpg" alt="Asgefen First Primary School exterior built by VWDO">
+        <div class="vw-showcase-wrap">
+          <button type="button" class="vw-showcase-arrow vw-showcase-prev" aria-label="Previous projects">&larr;</button>
+          <div class="vw-showcase-grid">
+            <a href="projects.html?category=education" class="vw-showcase-card">
+              <div class="vw-showcase-media">
+                <img src="assets/img/projects/asgefen-school-exterior.jpg" alt="Asgefen First Primary School exterior built by VWDO">
+              </div>
+              <div class="vw-showcase-title">Asgefen Primary School</div>
+            </a>
+            <a href="projects.html?category=education" class="vw-showcase-card">
+              <div class="vw-showcase-media">
+                <img src="assets/img/projects/komame-highschool-main.jpg" alt="Komame High School built with Japan Embassy assistance">
+              </div>
+              <div class="vw-showcase-title">Komame High School</div>
+            </a>
+            <a href="projects.html?category=education" class="vw-showcase-card">
+              <div class="vw-showcase-media">
+                <img src="assets/img/projects/girls-dormitory-exterior.jpg" alt="Model Girls Boarding Dormitory in Komame town">
+              </div>
+              <div class="vw-showcase-title">Model Girls' Boarding Dormitory</div>
+            </a>
+            <a href="projects.html?category=education" class="vw-showcase-card" hidden>
+              <div class="vw-showcase-media">
+                <img src="assets/img/projects/asgefen-classroom.jpg" alt="Pupils learning in Asgefen primary school classroom">
+              </div>
+              <div class="vw-showcase-title">Asgefen Classroom Block</div>
+            </a>
+            <a href="projects.html?category=education" class="vw-showcase-card" hidden>
+              <div class="vw-showcase-media">
+                <img src="assets/img/projects/komame-kg-building.jpg" alt="Komame Kindergarten compound in Afar region">
+              </div>
+              <div class="vw-showcase-title">Komame Kindergarten</div>
+            </a>
           </div>
-          <div class="mosaic-item mosaic-2">
-            <img src="assets/img/projects/komame-highschool-main.jpg" alt="Komame High School built with Japan Embassy assistance">
-          </div>
-          <div class="mosaic-item mosaic-3">
-            <img src="assets/img/projects/girls-dormitory-exterior.jpg" alt="Model Girls Boarding Dormitory in Komame town">
-          </div>
-          <div class="mosaic-item mosaic-4">
-            <img src="assets/img/projects/asgefen-classroom.jpg" alt="Pupils learning in Asgefen primary school classroom">
-          </div>
-          <div class="mosaic-item mosaic-5">
-            <img src="assets/img/projects/komame-kg-building.jpg" alt="Komame Kindergarten compound in Afar region">
-          </div>
+          <button type="button" class="vw-showcase-arrow vw-showcase-next" aria-label="Next projects">&rarr;</button>
+        </div>
+
+        <div class="vw-showcase-cta-wrap">
+          <a href="projects.html?category=education" class="vw-showcase-cta">See All Education Projects &rarr;</a>
         </div>
       </div>
     </section>
@@ -521,18 +564,6 @@
             </div>
           </div>
 
-          <!-- Location 4: Abayatir & Sefi Beret -->
-          <div class="location-card">
-            <div class="location-image">
-              <img src="assets/img/projects/compassion-amhara-school.jpg" alt="Abayatir community school in Amhara">
-            </div>
-            <div class="location-content">
-              <span class="badge badge-gold" style="align-self: flex-start; margin-bottom: 0.5rem;">Amhara Regional State</span>
-              <h4>Abayatir &amp; Sefi Beret</h4>
-              <p style="font-size: 0.9rem; color: var(--vw-ink-muted);">North Shewa Zone. Community-based Compassion School (500+ children), drought relief seed distribution to 700 farmers, and peace dialogues.</p>
-              <a href="where-we-work.html#amhara" style="font-weight: 700; font-size: 0.85rem; margin-top: auto; color: var(--vw-green);">Learn More &rarr;</a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -577,6 +608,9 @@
         </div>
       </div>
     </section>
+
+    <!-- SECTION K2: Our Partners -->
+    <section id="vwdo-partners-section" class="vw-partners-section" aria-labelledby="vwdo-partners-heading"></section>
 
   </main>
 
@@ -685,6 +719,7 @@
   </div>
 
   <!-- JavaScript -->
+  <script src="assets/js/partners.js"></script>
   <script src="assets/js/global-shell.js"></script>
   <script src="assets/js/main.js"></script>
 </body>

@@ -1,0 +1,541 @@
+[
+  {
+    "slug": "global-action-week-afar-schools",
+    "placement": "hero",
+    "isPressRelease": false,
+    "status": "published",
+    "category": { "en": "Education & Advocacy", "am": "ትምህርት እና ቅስቀሳ" },
+    "date": { "en": "December 24, 2026", "am": "ታህሳስ 15, 2019" },
+    "title": {
+      "en": "Global Action Week (GAW) Celebrated Across Afar Schools",
+      "am": "ዓለም አቀፍ የትምህርት ሳምንት (GAW) በአፋር ትምህርት ቤቶች ተከበረ"
+    },
+    "excerpt": {
+      "en": "Hundreds of pastoralist school children, community elders, teachers, and regional officials gathered in Sumu Robi to champion universal access to schooling for boys and girls.",
+      "am": "በመቶዎች የሚቆጠሩ አርብቶ አደር ተማሪዎች፣ የአገር ሽማግሌዎች፣ መምህራን እና የክልል ኃላፊዎች በሱሙ ሮቢ ተሰብስበው የሁሉም ህፃናት የትምህርት ተደራሽነትን አከበሩ።"
+    },
+    "coverImage": "assets/img/projects/global-action-week-gaw-1.jpg",
+    "galleryImage": "assets/img/projects/asgefen-students-yard.jpg",
+    "galleryCaption": {
+      "en": "Students, parents, and elders marching together for inclusive Education for All in Sumu Robi Woreda.",
+      "am": "ተማሪዎች፣ ወላጆች እና የአገር ሽማግሌዎች በሱሙ ሮቢ ወረዳ ለሁሉም ትምህርት በጋራ ሲዘምቱ።"
+    },
+    "galleryCredit": {
+      "en": "Photo: VWDO Field Office / Afar Region",
+      "am": "ፎቶ: የVWDO መስክ ጽ/ቤት / አፋር ክልል"
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Mobilizing pastoralist communities for universal schooling",
+          "am": "አርብቶ አደር ማህበረሰቦችን ለሁሉም ትምህርት ማነሳሳት"
+        },
+        "paragraphs": {
+          "en": [
+            "Across Sumu Robi Woreda in the Afar National Regional State, VWDO convened students, parents, clan leaders, and Woreda Education Bureau representatives for Global Action Week (GAW).",
+            "Speakers emphasized that sustained investment in primary classrooms, girls' boarding facilities, and daily school feeding has transformed attendance rates across Komame, Asgefen, Daletiy, and Fentigera."
+          ],
+          "am": [
+            "በአፋር ብሔራዊ ክልላዊ መንግስት በሱሙ ሮቢ ወረዳ VWDO ተማሪዎችን፣ ወላጆችን፣ የጎሳ መሪዎችን እና የወረዳ ትምህርት ቢሮ ተወካዮችን ለዓለም አቀፍ የትምህርት ሳምንት (GAW) አሰባስቧል።",
+            "ተናጋሪዎች በአንደኛ ደረጃ መማሪያ ክፍሎች፣ በሴቶች አዳሪ ማደሪያዎች እና በዕለታዊ የትምህርት ቤት ምገባ ላይ የተደረገው ቀጣይነት ያለው ኢንቨስትመንት በኮማሜ፣ አስገፈን፣ ዳሌቲ እና ፈንቲገራ የተማሪዎችን ተሳትፎ እንዳሳደገ ገልጸዋል።"
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "Building a model that keeps girls in school",
+          "am": "ሴት ተማሪዎችን በትምህርት ገበታ ላይ የሚያቆይ ሞዴል መገንባት"
+        },
+        "paragraphs": {
+          "en": [
+            "Through partnerships with the Embassy of Japan, Embassy of Finland, British Council (CSSP), and local PTAs, VWDO continues to remove financial and distance barriers for pastoralist girls.",
+            "Community elders pledged continued support for enrollment drives ahead of the upcoming academic calendar."
+          ],
+          "am": [
+            "VWDO ከጃፓን ኤምባሲ፣ ከፊንላንድ ኤምባሲ፣ ከብሪቲሽ ካውንስል (CSSP) እና ከአካባቢው ወላጅ-መምህር ኮሚቴዎች ጋር በመተባበር ለአርብቶ አደር ልጃገረዶች የትምህርት እንቅፋቶችን ማስወገዱን ቀጥሏል።",
+            "የማህበረሰብ መሪዎች ለመጪው የትምህርት ዘመን የተማሪዎች ምዝገባ ቀጣይነት ያለው ድጋፍ ለማድረግ ቃል ገብተዋል።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "great-running-in-afar",
+    "placement": "feature",
+    "isPressRelease": false,
+    "status": "published",
+    "category": { "en": "Community Outreach", "am": "የማህበረሰብ ተሳትፎ" },
+    "date": { "en": "December 10, 2026", "am": "ታህሳስ 1, 2019" },
+    "title": {
+      "en": "Great Running in Afar Hosted with International Partners",
+      "am": "ታላቁ የአፋር ሩጫ ከዓለም አቀፍ አጋሮች ጋር ተካሄደ"
+    },
+    "excerpt": {
+      "en": "Visiting donors, regional youth, and local clans joined forces in the annual Great Running in Afar to celebrate education and community solidarity.",
+      "am": "ዓለም አቀፍ አጋሮች፣ የአካባቢው ወጣቶች እና ነዋሪዎች ለትምህርት እና ለማህበረሰብ አንድነት በዓመታዊው ታላቁ የአፋር ሩጫ ላይ ተሳተፉ።"
+    },
+    "coverImage": "assets/img/projects/great-running-afar-donors-1.jpg",
+    "galleryImage": "assets/img/projects/great-running-afar-donors-2.jpg",
+    "galleryCaption": {
+      "en": "Afar youth and international partners celebrating together at the finish line.",
+      "am": "የአፋር ወጣቶች እና ዓለም አቀፍ አጋሮች በሩጫው መጨረሻ ላይ ደስታቸውን ሲገልጹ።"
+    },
+    "galleryCredit": {
+      "en": "Photo: VWDO Community Events",
+      "am": "ፎቶ: የVWDO ማህበረሰብ ዝግጅቶች"
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Sport as a bridge for education and unity",
+          "am": "ስፖርት ለትምህርት እና ለአንድነት ድልድይ"
+        },
+        "paragraphs": {
+          "en": [
+            "The annual Great Running in Afar brought hundreds of students, elders, and visiting international partners together across Komame town.",
+            "Proceeds and pledges from the event directly support school uniforms, exercise books, and girls' boarding dormitory supplies."
+          ],
+          "am": [
+            "ዓመታዊው ታላቁ የአፋር ሩጫ በመቶዎች የሚቆጠሩ ተማሪዎችን፣ ሽማግሌዎችን እና ዓለም አቀፍ አጋሮችን በኮማሜ ከተማ አሰባስቧል።",
+            "ከዝግጅቱ የተገኘው ድጋፍ ለተማሪዎች ዩኒፎርም፣ ደብተር እና ለሴቶች አዳሪ ማደሪያ ቁሳቁስ ይውላል።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "emergency-drought-response-komame-sefi-beret",
+    "placement": "feature",
+    "isPressRelease": false,
+    "status": "published",
+    "category": { "en": "Emergency Relief", "am": "የአደጋ ጊዜ እርዳታ" },
+    "date": { "en": "December 4, 2026", "am": "ህዳር 25, 2019" },
+    "title": {
+      "en": "Food & Biscuit Distribution in Komame & Sefi Beret",
+      "am": "በኮማሜ እና ሰፊ በረት የምግብ እና ብስኩት እርዳታ ስርጭት"
+    },
+    "excerpt": {
+      "en": "VWDO teamed up with Go-Design Inc. and Christian Partners in Africa (CPA) to deliver school feeding, fortified biscuits, and cooking oil to vulnerable families.",
+      "am": "VWDO ከGo-Design Inc. እና ከCPA ጋር በመተባበር ለተጎዱ ቤተሰቦች እና ተማሪዎች የምግብ፣ ብስኩት እና ዘይት ድጋፍ አደረሰ።"
+    },
+    "coverImage": "assets/img/projects/relief-food-komame-kg-1.jpg",
+    "galleryImage": "assets/img/projects/relief-school-feeding-sefi-beret.jpg",
+    "galleryCaption": {
+      "en": "Daily school feeding ensures children stay healthy and remain enrolled during severe dry seasons.",
+      "am": "ዕለታዊ የትምህርት ቤት ምገባ በድርቅ ወቅት ተማሪዎች ጤናማ ሆነው በትምህርታቸው እንዲቀጥሉ ያደርጋል።"
+    },
+    "galleryCredit": {
+      "en": "Photo: VWDO Relief & School Feeding Team",
+      "am": "ፎቶ: የVWDO የእርዳታ እና የምገባ ቡድን"
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Protecting children from drought-driven school dropouts",
+          "am": "ልጆችን በድርቅ ምክንያት ከትምህርት ከመቋረጥ መጠበቅ"
+        },
+        "paragraphs": {
+          "en": [
+            "When seasonal rains fail across Afar and North Shewa, families face acute food insecurity that forces children out of classrooms.",
+            "Through rapid coordination with Go-Design Inc. and CPA-UK, VWDO distributed nutritious food rations and high-energy biscuits directly at Komame Kindergarten and Sefi Beret schools."
+          ],
+          "am": [
+            "በአፋር እና በሰሜን ሸዋ ወቅታዊ ዝናብ ሲጠፋ ቤተሰቦች ለምግብ እጥረት ይጋለጣሉ፤ ይህም ልጆች ትምህርት እንዲያቋርጡ ያደርጋል።",
+            "VWDO ከGo-Design Inc. እና ከCPA-UK ጋር በመተባበር በኮማሜ ኪንደርጋርተን እና በሰፊ በረት ት/ቤቶች የተመጣጠነ ምግብ እና ብስኩት አሰራጭቷል።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "cssp-gender-sensitive-pedagogy",
+    "placement": "feature",
+    "isPressRelease": false,
+    "status": "published",
+    "category": { "en": "Women & Girls", "am": "ሴቶች እና ልጃገረዶች" },
+    "date": { "en": "November 28, 2026", "am": "ህዳር 19, 2019" },
+    "title": {
+      "en": "CSSP Gender-Sensitive Pedagogy & Capacity Building Workshops",
+      "am": "የCSSP የስርዓተ-ፆታ ትምህርት እና የአቅም ግንባታ ስልጠናዎች"
+    },
+    "excerpt": {
+      "en": "Supported by British Council CSSP, teachers, women's associations, and elders completed workshops to build safe, inclusive classrooms for girls.",
+      "am": "በብሪቲሽ ካውንስል CSSP ድጋፍ መምህራን፣ የሴቶች ማህበራት እና ሽማግሌዎች ለሴት ተማሪዎች ምቹ ትምህርት ቤት ለመፍጠር ስልጠና ወሰዱ።"
+    },
+    "coverImage": "assets/img/projects/cssp-capacity-building.jpg",
+    "galleryImage": "assets/img/projects/cssp-girls-education-british-council.jpg",
+    "galleryCaption": {
+      "en": "Educators and community leaders collaborating on gender-inclusive classroom practices.",
+      "am": "መምህራን እና የማህበረሰብ መሪዎች ለሴቶች ምቹ የሆነ የመማር ማስተማር ሂደት ላይ ሲወያዩ።"
+    },
+    "galleryCredit": {
+      "en": "Photo: VWDO / British Council CSSP",
+      "am": "ፎቶ: VWDO / ብሪቲሽ ካውንስል CSSP"
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Empowering teachers and women's associations",
+          "am": "መምህራንን እና የሴቶች ማህበራትን ማብቃት"
+        },
+        "paragraphs": {
+          "en": [
+            "Across four primary schools in Sumu Robi Woreda, VWDO facilitated intensive training on child-friendly and gender-sensitive pedagogy.",
+            "Women's associations also led community dialogues addressing early marriage and supporting girls' transition to secondary school."
+          ],
+          "am": [
+            "በሱሙ ሮቢ ወረዳ በአራት አንደኛ ደረጃ ት/ቤቶች VWDO ለልጆች እና ለሴት ተማሪዎች ምቹ የሆነ የማስተማር ዘዴ ላይ ስልጠና ሰጥቷል።",
+            "የሴቶች ማህበራትም ያለዕድሜ ጋብቻን በመከላከል እና ሴት ተማሪዎች ወደ ሁለተኛ ደረጃ እንዲሸጋገሩ በማገዝ የማህበረሰብ ውይይቶችን መርተዋል።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "seed-provision-kewet-woreda",
+    "placement": "feature",
+    "isPressRelease": false,
+    "status": "published",
+    "category": { "en": "Food Security", "am": "የምግብ ዋስትና" },
+    "date": { "en": "November 20, 2026", "am": "ህዳር 11, 2019" },
+    "title": {
+      "en": "Seed Provision Empowers 700 Farming Households in Kewet Woreda",
+      "am": "የምርጥ ዘር ስርጭት 700 አርሶ አደር ቤተሰቦችን በቀወት ወረዳ አበረታታ"
+    },
+    "excerpt": {
+      "en": "Over 700 vulnerable farmers received certified agricultural seeds to restore croplands and strengthen household food security.",
+      "am": "ከ700 በላይ አርሶ አደሮች ከድርቅ በኋላ እርሻቸውን መልሰው ለማልማት የተረጋገጠ ምርጥ ዘር ተረከቡ።"
+    },
+    "coverImage": "assets/img/projects/seed-distribution-700-farmers-1.jpg",
+    "galleryImage": "assets/img/projects/seed-distribution-700-farmers-2.jpg",
+    "galleryCaption": {
+      "en": "Farmers receiving drought-resilient seeds in Kewet Woreda, North Shewa.",
+      "am": "በሰሜን ሸዋ ቀወት ወረዳ አርሶ አደሮች ድርቅን የሚቋቋም ምርጥ ዘር ሲረከቡ።"
+    },
+    "galleryCredit": {
+      "en": "Photo: VWDO Livelihoods Program",
+      "am": "ፎቶ: የVWDO የኑሮ ማሻሻያ ፕሮግራም"
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Restoring harvests after prolonged drought",
+          "am": "ከረጅም ድርቅ በኋላ ምርትን መመለስ"
+        },
+        "paragraphs": {
+          "en": [
+            "Following consecutive dry seasons in North Shewa Zone, many smallholder households lacked seed reserves for planting.",
+            "In partnership with local agricultural offices, VWDO delivered certified drought-tolerant seeds to 700 households to rebuild sustainable livelihoods."
+          ],
+          "am": [
+            "በሰሜን ሸዋ ዞን ተከታታይ ድርቅ ከተከሰተ በኋላ ብዙ አርሶ አደሮች የዘር እጥረት ገጥሟቸው ነበር።",
+            "VWDO ከአካባቢው ግብርና ጽ/ቤቶች ጋር በመተባበር ለ700 አባወራዎች ድርቅን የሚቋቋም ምርጥ ዘር አሰራጭቷል።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "district-football-club-sumu-robi",
+    "placement": "compact",
+    "isPressRelease": false,
+    "status": "published",
+    "category": { "en": "Youth & Sports", "am": "ወጣቶች እና ስፖርት" },
+    "date": { "en": "November 23, 2026", "am": "ህዳር 14, 2019" },
+    "title": {
+      "en": "District Football Club Kit & Sports Mentorship in Sumu Robi",
+      "am": "በሱሙ ሮቢ ወረዳ ለወጣቶች እግር ኳስ ክለብ የትጥቅ እና የስፖርት ድጋፍ"
+    },
+    "excerpt": {
+      "en": "VWDO supplied complete uniforms, footballs, and sports equipment to empower pastoralist youth through teamwork.",
+      "am": "VWDO የአፋር ወጣቶችን በስፖርት ለማበረታታት ሙሉ የእግር ኳስ ትጥቅ እና ኳሶችን አበረከተ።"
+    },
+    "coverImage": "assets/img/projects/district-football-club-1.jpg",
+    "galleryImage": "assets/img/projects/district-football-club-2.jpg",
+    "galleryCaption": {
+      "en": "Sumu Robi district youth team wearing their new VWDO-sponsored kits.",
+      "am": "የሱሙ ሮቢ ወረዳ የወጣቶች እግር ኳስ ቡድን አዲሱን የስፖርት ትጥቅ ለብሶ።"
+    },
+    "galleryCredit": {
+      "en": "Photo: VWDO Youth Outreach",
+      "am": "ፎቶ: የVWDO ወጣቶች ክፍል"
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Healthy recreation and youth leadership",
+          "am": "ጤናማ መዝናኛ እና የወጣቶች አመራር"
+        },
+        "paragraphs": {
+          "en": [
+            "Youth engagement is central to peaceful, resilient communities. VWDO equipped the Sumu Robi district football club with full kits and training balls."
+          ],
+          "am": [
+            "የወጣቶች ተሳትፎ ለሰላማዊ እና ጠንካራ ማህበረሰብ መሠረት ነው። VWDO ለሱሙ ሮቢ ወረዳ እግር ኳስ ክለብ ሙሉ ትጥቅ እና ኳሶችን አቅርቧል።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "hope-center-phase-1-progress",
+    "placement": "compact",
+    "isPressRelease": false,
+    "status": "published",
+    "category": { "en": "Disability Inclusion", "am": "የአካል ጉዳተኞች ተሳትፎ" },
+    "date": { "en": "October 25, 2026", "am": "ጥቅምት 15, 2019" },
+    "title": {
+      "en": "Hope Center for Disabilities Phase 1 Construction Progresses in Afar",
+      "am": "በአፋር የተስፋ ማዕከል ምዕራፍ 1 ግንባታ በጥሩ ሁኔታ እየተከናወነ ነው"
+    },
+    "excerpt": {
+      "en": "Foundation and structural works for the Hope Center for Persons with Disabilities are advancing in Sumu Robi Woreda.",
+      "am": "ለአካል ጉዳተኞች የተስፋ ማዕከል ምዕራፍ 1 የመሠረት እና የግንባታ ሥራ በሱሙ ሮቢ ወረዳ እየተከናወነ ይገኛል።"
+    },
+    "coverImage": "assets/img/projects/hope-center-foundation.jpg",
+    "galleryImage": "assets/img/projects/hope-center-architectural-3d.jpg",
+    "galleryCaption": {
+      "en": "Architectural vision for the completed Hope Center serving up to 150 children and youth with disabilities.",
+      "am": "እስከ 150 አካል ጉዳተኛ ህፃናት እና ወጣቶችን የሚያገለግለው የተስፋ ማዕከል ዲዛይን።"
+    },
+    "galleryCredit": {
+      "en": "Photo: VWDO / Go-Design Inc.",
+      "am": "ፎቶ: VWDO / Go-Design Inc."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "A dedicated sanctuary for dignity and learning",
+          "am": "ለክብር እና ለትምህርት የተዘጋጀ ማዕከል"
+        },
+        "paragraphs": {
+          "en": [
+            "With Phase 1 construction underway alongside Go-Design Inc., VWDO is preparing to launch Phase 2 furnishing, mobility aids, and vocational workshops."
+          ],
+          "am": [
+            "ምዕራፍ 1 ግንባታ ከGo-Design Inc. ጋር በመቀጠል ላይ ሲሆን VWDO ለምዕራፍ 2 የቁሳቁስ ማሟላት እና የሙያ ስልጠና ዝግጅት እያደረገ ነው።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "japan-embassy-komame-high-school",
+    "placement": "press",
+    "isPressRelease": true,
+    "status": "published",
+    "category": { "en": "Press Release", "am": "ጋዜጣዊ መግለጫ" },
+    "date": { "en": "December 23, 2026", "am": "ታህሳስ 14, 2019" },
+    "title": {
+      "en": "VWDO & Embassy of Japan Inaugurate Komame High School Expansion",
+      "am": "VWDO እና የጃፓን ኤምባሲ የኮማሜ ሁለተኛ ደረጃ ት/ቤት ማስፋፊያን መረቁ"
+    },
+    "excerpt": {
+      "en": "New secondary classrooms and library facilities constructed with Embassy of Japan support open doors for pastoralist youth.",
+      "am": "በጃፓን ኤምባሲ ድጋፍ የተገነቡ አዳዲስ የመማሪያ ክፍሎች እና ቤተ-መጻሕፍት ለአፋር ወጣቶች ተከፈቱ።"
+    },
+    "coverImage": "assets/img/projects/komame-highschool-main.jpg",
+    "galleryImage": "assets/img/projects/komame-highschool-library.jpg",
+    "galleryCaption": {
+      "en": "Komame High School library and classroom block serving Sumu Robi Woreda.",
+      "am": "የኮማሜ ሁለተኛ ደረጃ ት/ቤት ቤተ-መጻሕፍት እና የመማሪያ ክፍሎች።"
+    },
+    "galleryCredit": {
+      "en": "Photo: VWDO / Embassy of Japan",
+      "am": "ፎቶ: VWDO / የጃፓን ኤምባሲ"
+    },
+    "sections": [
+      {
+        "heading": { "en": "Expanding secondary education in Afar", "am": "በአፋር ሁለተኛ ደረጃ ትምህርትን ማስፋፋት" },
+        "paragraphs": {
+          "en": [
+            "For years, students graduating from primary school in Sumu Robi had to travel long distances to continue secondary education. The Komame High School expansion bridges this critical gap."
+          ],
+          "am": [
+            "ለዓመታት በሱሙ ሮቢ አንደኛ ደረጃ ት/ቤት የጨረሱ ተማሪዎች ሁለተኛ ደረጃ ለመማር ረጅም ርቀት ይጓዙ ነበር። የኮማሜ ሁለተኛ ደረጃ ት/ቤት ማስፋፊያ ይህን ክፍተት ሞልቷል።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "daletiy-clean-water-pipeline",
+    "placement": "press",
+    "isPressRelease": true,
+    "status": "published",
+    "category": { "en": "Press Release", "am": "ጋዜጣዊ መግለጫ" },
+    "date": { "en": "December 22, 2026", "am": "ታህሳስ 13, 2019" },
+    "title": {
+      "en": "Daletiy Clean Water Pipeline Reaches Over 4,000 Pastoralist Residents",
+      "am": "የዳሌቲ ንጹህ ውሃ መስመር ከ4,000 በላይ አርብቶ አደር ነዋሪዎችን ተጠቃሚ አደረገ"
+    },
+    "excerpt": {
+      "en": "Financed with RURP Korea, the Daletiy clean water supply system reduces waterborne illness and saves hours of daily walking for women and girls.",
+      "am": "ከRURP ኮሪያ ጋር የተገነባው የዳሌቲ ንጹህ ውሃ ፕሮጀክት ለሴቶች እና ለልጆች እፎይታን አምጥቷል።"
+    },
+    "coverImage": "assets/img/projects/daletiy-water-tap-clean-water.jpg",
+    "galleryImage": "assets/img/projects/daletiy-water-pipes.jpg",
+    "galleryCaption": {
+      "en": "Safe drinking water taps operating at Daletiy community center and primary school.",
+      "am": "በዳሌቲ ማህበረሰብ ማዕከል እና አንደኛ ደረጃ ት/ቤት የሚገኙ የንጹህ ውሃ ቧንቧዎች።"
+    },
+    "galleryCredit": { "en": "Photo: VWDO WASH Team", "am": "ፎቶ: የVWDO ንጹህ ውሃ ቡድን" },
+    "sections": [
+      {
+        "heading": { "en": "Clean water transforms school attendance", "am": "ንጹህ ውሃ የትምህርት ተሳትፎን ይለውጣል" },
+        "paragraphs": {
+          "en": [
+            "Access to clean water right inside Daletiy has dramatically cut water-fetching time, enabling girls to attend morning classes on time."
+          ],
+          "am": [
+            "በዳሌቲ ውስጥ የንጹህ ውሃ መገኘቱ ውሃ ፍለጋ የሚጠፋውን ጊዜ በመቀነስ ሴት ተማሪዎች በወቅቱ ወደ ትምህርት ቤት እንዲገቡ አስችሏል።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "girls-boarding-dormitory-retention",
+    "placement": "press",
+    "isPressRelease": true,
+    "status": "published",
+    "category": { "en": "Press Release", "am": "ጋዜጣዊ መግለጫ" },
+    "date": { "en": "December 18, 2026", "am": "ታህሳስ 9, 2019" },
+    "title": {
+      "en": "Model Girls' Boarding Dormitory Achieves 96% Retention in Sumu Robi",
+      "am": "የሞዴል ሴቶች አዳሪ ማደሪያ በሱሙ ሮቢ 96% የተማሪዎች ማቆየት አስመዘገበ"
+    },
+    "excerpt": {
+      "en": "Safe housing, meals, and mentorship at the Komame Model Girls' Boarding Dormitory keep pastoralist girls advancing through high school.",
+      "am": "በኮማሜ የሚገኘው የሴቶች አዳሪ ማደሪያ ደህንነቱ የተጠበቀ መኖሪያ እና ምግብ በማቅረብ 96% ተማሪዎችን በትምህርት አቆይቷል።"
+    },
+    "coverImage": "assets/img/projects/girls-dormitory-students.jpg",
+    "galleryImage": "assets/img/projects/girls-dormitory-exterior.jpg",
+    "galleryCaption": {
+      "en": "Students residing at the Model Girls' Boarding Dormitory in Komame town.",
+      "am": "በኮማሜ ከተማ በሚገኘው የሴቶች አዳሪ ማደሪያ የሚኖሩ ተማሪዎች።"
+    },
+    "galleryCredit": { "en": "Photo: VWDO Education Program", "am": "ፎቶ: የVWDO የትምህርት ፕሮግራም" },
+    "sections": [
+      {
+        "heading": { "en": "A safe haven for young women scholars", "am": "ለሴት ተማሪዎች ደህንነቱ የተጠበቀ ማረፊያ" },
+        "paragraphs": {
+          "en": [
+            "Established with support from the Embassy of Japan, Embassy of Finland, and CPA, the dormitory provides safe accommodation and academic tutorials."
+          ],
+          "am": [
+            "በጃፓን ኤምባሲ፣ በፊንላንድ ኤምባሲ እና በCPA ድጋፍ የተቋቋመው ማደሪያ ደህንነቱ የተጠበቀ መኖሪያ እና የትምህርት ድጋፍ ይሰጣል።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "vwdo-2026-annual-report",
+    "placement": "press",
+    "isPressRelease": true,
+    "status": "published",
+    "category": { "en": "Press Release", "am": "ጋዜጣዊ መግለጫ" },
+    "date": { "en": "December 16, 2026", "am": "ታህሳስ 7, 2019" },
+    "title": {
+      "en": "VWDO Publishes 2026 Organizational Profile & Annual Impact Report",
+      "am": "VWDO የ2026 ዓመታዊ የድርጅት መገለጫ እና የተጽዕኖ ሪፖርት አሳተመ"
+    },
+    "excerpt": {
+      "en": "Celebrating 20 years of grassroots service in Afar and Amhara with transparent program efficiency and audited impact metrics.",
+      "am": "በአፋር እና በአማራ የ20 ዓመታት የማህበረሰብ አገልግሎትን እና የፋይናንስ ግልጽነትን የሚያሳይ ሪፖርት ታተመ።"
+    },
+    "coverImage": "assets/img/projects/asgefen-school-exterior.jpg",
+    "galleryImage": "assets/img/projects/komame-kg-children.jpg",
+    "galleryCaption": {
+      "en": "86% of VWDO resources go directly to community program services.",
+      "am": "86% የVWDO ሀብት በቀጥታ ለማህበረሰብ ፕሮግራሞች ይውላል።"
+    },
+    "galleryCredit": { "en": "Photo: VWDO Secretariat", "am": "ፎቶ: የVWDO ሴክሬታሪያት" },
+    "sections": [
+      {
+        "heading": { "en": "Accountable stewardship since 2006", "am": "ከ2006 ጀምሮ ግልጽ እና ተጠያቂ አስተዳደር" },
+        "paragraphs": {
+          "en": [
+            "The 2026 Organizational Profile highlights 5+ constructed schools, 1,600+ kindergarten graduates, and 4,000+ clean water beneficiaries."
+          ],
+          "am": [
+            "የ2026 ሪፖርት ከ5 በላይ የተገነቡ ት/ቤቶችን፣ ከ1,600 በላይ የኪንደርጋርተን ተመራቂዎችን እና ከ4,000 በላይ የንጹህ ውሃ ተጠቃሚዎችን ያሳያል።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "emergency-school-feeding-1600",
+    "placement": "press",
+    "isPressRelease": true,
+    "status": "published",
+    "category": { "en": "Press Release", "am": "ጋዜጣዊ መግለጫ" },
+    "date": { "en": "December 15, 2026", "am": "ታህሳስ 6, 2019" },
+    "title": {
+      "en": "Emergency School Feeding Sustains 1,600+ Kindergarten & Primary Pupils",
+      "am": "የአደጋ ጊዜ የትምህርት ቤት ምገባ ከ1,600 በላይ ተማሪዎችን ደገፈ"
+    },
+    "excerpt": {
+      "en": "Nutritious daily meals keep vulnerable children nourished and attending classes across Afar and North Shewa.",
+      "am": "ዕለታዊ የተመጣጠነ ምግብ በአፋር እና በሰሜን ሸዋ የሚገኙ ተማሪዎችን በትምህርት ገበታ ላይ አቆይቷል።"
+    },
+    "coverImage": "assets/img/projects/komame-kg-children.jpg",
+    "galleryImage": "assets/img/projects/relief-food-distribution-3.jpg",
+    "galleryCaption": {
+      "en": "Kindergarten pupils receiving daily school meals in Komame town.",
+      "am": "በኮማሜ ከተማ የኪንደርጋርተን ተማሪዎች ዕለታዊ ምግብ ሲያገኙ።"
+    },
+    "galleryCredit": { "en": "Photo: VWDO Komame Office", "am": "ፎቶ: የVWDO ኮማሜ ጽ/ቤት" },
+    "sections": [
+      {
+        "heading": { "en": "Nutrition and learning hand in hand", "am": "ስነ-ምግብ እና ትምህርት በጋራ" },
+        "paragraphs": {
+          "en": [
+            "Daily school meals ensure young learners have the energy to focus and thrive."
+          ],
+          "am": [
+            "ዕለታዊ የትምህርት ቤት ምገባ ታዳጊ ተማሪዎች በትምህርታቸው ላይ እንዲያተኩሩ እና ውጤታማ እንዲሆኑ ያግዛል።"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "hope-center-phase-2-call",
+    "placement": "press",
+    "isPressRelease": true,
+    "status": "published",
+    "category": { "en": "Press Release", "am": "ጋዜጣዊ መግለጫ" },
+    "date": { "en": "December 12, 2026", "am": "ታህሳስ 3, 2019" },
+    "title": {
+      "en": "Call for Partnership: Phase 2 Furnishing for Hope Center for Disabilities",
+      "am": "የአጋርነት ጥሪ፡ ለአካል ጉዳተኞች ተስፋ ማዕከል ምዕራፍ 2 ቁሳቁስ ማሟላት"
+    },
+    "excerpt": {
+      "en": "VWDO invites donors and partners to equip the Hope Center with wheelchairs, physiotherapy gear, and vocational tools.",
+      "am": "VWDO ለጋሾችን እና አጋሮችን የተስፋ ማዕከልን በዊልቸር፣ በፊዚዮቴራፒ እና በሙያ ስልጠና ቁሳቁስ እንዲደግፉ ይጋብዛል።"
+    },
+    "coverImage": "assets/img/projects/hope-center-architectural-3d.jpg",
+    "galleryImage": "assets/img/projects/hope-center-child-afar.jpg",
+    "galleryCaption": {
+      "en": "Supporting children with disabilities in Afar with dignity and inclusive care.",
+      "am": "በአፋር የሚገኙ አካል ጉዳተኛ ህፃናትን በክብር እና በፍቅር መደገፍ።"
+    },
+    "galleryCredit": { "en": "Photo: VWDO Hope Center Initiative", "am": "ፎቶ: የVWDO ተስፋ ማዕከል" },
+    "sections": [
+      {
+        "heading": { "en": "Partner with us for Phase 2", "am": "ለምዕራፍ 2 ከእኛ ጋር ይተባበሩ" },
+        "paragraphs": {
+          "en": [
+            "Every contribution toward mobility aids and classroom furnishings brings the Hope Center closer to opening its doors."
+          ],
+          "am": [
+            "ለመንቀሳቀሻ ቁሳቁሶች እና ለመማሪያ ክፍል ዕቃዎች የሚደረግ እያንዳንዱ ድጋፍ የተስፋ ማዕከልን በር ለመክፈት ያቀርበናል።"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,5 +1,27 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VWDO Staff Workspace</title></head>
-<body style="margin:0;font-family:Arial,sans-serif;background:#f4f6f5">
-<main style="max-width:1000px;margin:3rem auto;background:white;padding:2.5rem"><h1>Staff workspace</h1><p>Sign-in role: Staff</p><a href="/api/logout">Log out</a></main>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VWDO Staff Workspace — News Manager</title>
+</head>
+<body style="margin:0;font-family:Arial,sans-serif;background:#f4f6f5;color:#111827;">
+  <main style="max-width:1100px;margin:2.5rem auto;padding:0 1.25rem;display:grid;gap:1.5rem;">
+    <header style="background:#fff;padding:1.5rem 2rem;border-radius:12px;border:1px solid #e2e8e5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <h1 style="margin:0 0 .25rem;font-size:1.4rem;">VWDO Staff Workspace</h1>
+        <p style="margin:0;font-size:.88rem;color:#4b5563;">Sign-in role: Staff · News &amp; Press Release Publishing</p>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:center;">
+        <a href="/news.html" target="_blank" style="padding:.5rem .9rem;border:1px solid #145924;color:#145924;text-decoration:none;border-radius:6px;font-weight:700;font-size:.85rem;">View News Page ↗</a>
+        <a href="/api/logout" style="padding:.5rem .9rem;background:#145924;color:#fff;text-decoration:none;border-radius:6px;font-weight:700;font-size:.85rem;">Log out</a>
+      </div>
+    </header>
+    <div id="staff-news-manager"></div>
+  </main>
+  <script src="/assets/js/news-manager.js"></script>
+  <script>
+    if (window.mountNewsManager) window.mountNewsManager("staff-news-manager");
+  </script>
+</body>
+</html>

@@ -108,6 +108,43 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
+  const articlesFile = path.join(root, "assets", "data", "articles.json");
+  if (requestUrl.pathname === "/api/articles") {
+    if (request.method === "GET") {
+      try {
+        const raw = await fs.promises.readFile(articlesFile, "utf8");
+        response.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+        response.end(raw);
+      } catch {
+        sendJson(response, 500, { error: "Unable to read articles." });
+      }
+      return;
+    }
+    const session = sessionFor(request);
+    if (!session || !["admin", "staff"].includes(session.role)) {
+      sendJson(response, 401, { error: "Authentication required." });
+      return;
+    }
+    if (request.method === "PUT") {
+      try {
+        const chunks = [];
+        for await (const chunk of request) chunks.push(chunk);
+        const list = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+        if (!Array.isArray(list)) throw new Error("Expected array");
+        const formatted = JSON.stringify(list, null, 2);
+        await fs.promises.writeFile(articlesFile, formatted, "utf8");
+        const distFile = path.join(root, "dist", "assets", "data", "articles.json");
+        if (fs.existsSync(path.dirname(distFile))) {
+          await fs.promises.writeFile(distFile, formatted, "utf8");
+        }
+        sendJson(response, 200, list);
+      } catch {
+        sendJson(response, 400, { error: "Invalid articles payload." });
+      }
+      return;
+    }
+  }
+
   let pathname;
   try {
     pathname = decodeURIComponent(requestUrl.pathname);
@@ -116,7 +153,11 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
-  const filePath = path.resolve(root, "." + pathname);
+  const filePath = pathname.startsWith("/news/") && pathname !== "/news/"
+    ? path.join(root, "article.html")
+    : pathname.startsWith("/outcome/") && pathname !== "/outcome/"
+    ? path.join(root, "outcome.html")
+    : path.resolve(root, "." + pathname);
   if (!insideRoot(filePath)) {
     response.writeHead(403).end("Forbidden");
     return;
@@ -144,7 +185,8 @@ const server = http.createServer(async (request, response) => {
     if (!targetStats.isFile()) throw new Error("Not a file");
 
     response.writeHead(200, {
-      "Content-Type": mimeTypes[path.extname(target).toLowerCase()] || "application/octet-stream"
+      "Content-Type": mimeTypes[path.extname(target).toLowerCase()] || "application/octet-stream",
+      "Cache-Control": "no-cache"
     });
     fs.createReadStream(target).pipe(response);
   } catch {
