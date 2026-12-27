@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node build.js",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/news/:slug", "destination": "/article.html" },
+    { "source": "/outcome/:slug", "destination": "/outcome.html" }
+  ]
+}
