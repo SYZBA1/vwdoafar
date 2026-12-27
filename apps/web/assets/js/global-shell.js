@@ -221,29 +221,130 @@
             </div>
           </nav>
           <button class="global-search" type="button" aria-label="${text("search")}">⌕</button>
-          <a class="global-donate" href="donate.html">${text("donate")} ♡</a>
-          <button class="global-menu-toggle" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
+          <a class="global-donate" href="donate.html">${text("donate")} <span class="global-donate-heart" aria-hidden="true">♡</span></a>
+          <button class="global-menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
         </div>
       </div>
-      <nav class="global-mobile-panel" aria-label="Mobile navigation">
-        <a href="index.html">${text("home")}</a>
-        <a href="about.html">${text("who")}</a>
-        <a href="programs.html">${text("what")}</a>
-        <a href="where-we-work.html">${text("where")}</a>
-        <a href="projects.html">Projects</a>
-        <a href="resources.html">Report</a>
-        <a href="news.html">${text("news")}</a>
-        <a href="resources.html">${text("resources")}</a>
-        <a href="contact.html">${text("contact")}</a>
-        <a href="donate.html">${text("donate")}</a>
-      </nav>`;
+      <div class="global-mobile-drawer" aria-label="Mobile navigation" hidden>
+        <div class="global-mobile-drawer-head">
+          <a class="global-mobile-brand" href="index.html" aria-label="VWDO home">
+            <img src="assets/img/logo.svg" alt="VWDO">
+            <span>VWDO</span>
+          </a>
+          <button class="global-mobile-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="global-mobile-accordions">
+          <div class="global-mobile-acc">
+            <div class="global-mobile-acc-row">
+              <a href="about.html">${text("who")}</a>
+              <button type="button" class="global-mobile-acc-btn" aria-expanded="false" aria-label="${text("who")}">⌄</button>
+            </div>
+            <div class="global-mobile-acc-panel" hidden>
+              <a href="about.html">About VWDO</a>
+              <a href="about.html#leadership">Leadership &amp; Governance</a>
+              <a href="about.html#strategic-objectives">Our Strategy</a>
+              <a href="resources.html">Annual Report</a>
+              <a href="get-involved.html">Careers</a>
+            </div>
+          </div>
+          <div class="global-mobile-acc">
+            <div class="global-mobile-acc-row">
+              <a href="where-we-work.html">${text("where")}</a>
+              <button type="button" class="global-mobile-acc-btn" aria-expanded="false" aria-label="${text("where")}">⌄</button>
+            </div>
+            <div class="global-mobile-acc-panel" hidden>
+              <a href="where-we-work.html">Field locations</a>
+              <a href="where-we-work.html#komame">Komame Town</a>
+              <a href="where-we-work.html#asgefen">Asgefen Kebele</a>
+              <a href="where-we-work.html#daletiy">Daletiy &amp; Fentigera</a>
+              <a href="projects.html">Projects portfolio</a>
+            </div>
+          </div>
+          <div class="global-mobile-acc">
+            <div class="global-mobile-acc-row">
+              <a href="programs.html">${text("what")}</a>
+              <button type="button" class="global-mobile-acc-btn" aria-expanded="false" aria-label="${text("what")}">⌄</button>
+            </div>
+            <div class="global-mobile-acc-panel" hidden>
+              <a href="/outcome/education">Education</a>
+              <a href="/outcome/disability">Hope Center for Disability</a>
+              <a href="/outcome/women-empowerment">Women Empowerment</a>
+              <a href="/outcome/wash">Clean Water</a>
+              <a href="/outcome/food-security">Food Security</a>
+            </div>
+          </div>
+          <div class="global-mobile-acc">
+            <div class="global-mobile-acc-row">
+              <a href="get-involved.html">How to Help</a>
+              <button type="button" class="global-mobile-acc-btn" aria-expanded="false" aria-label="How to Help">⌄</button>
+            </div>
+            <div class="global-mobile-acc-panel" hidden>
+              <a href="get-involved.html#volunteer">Volunteer</a>
+              <a href="get-involved.html#vacancies">Careers &amp; Vacancies</a>
+              <a href="get-involved.html#tenders">Tenders &amp; Bids</a>
+              <a href="donate.html">Ways to Give</a>
+              <a href="sponsor.html">Sponsor a Child</a>
+            </div>
+          </div>
+          <div class="global-mobile-acc">
+            <div class="global-mobile-acc-row">
+              <a href="news.html">${text("news")}</a>
+              <button type="button" class="global-mobile-acc-btn" aria-expanded="false" aria-label="${text("news")}">⌄</button>
+            </div>
+            <div class="global-mobile-acc-panel" hidden>
+              <a href="news.html">Latest news</a>
+              <a href="gallery.html">Photo Gallery</a>
+              <a href="resources.html">Publications &amp; Reports</a>
+              <a href="resources.html">Annual Profile</a>
+              <a href="projects.html">Field Impact</a>
+            </div>
+          </div>
+        </div>
+        <div class="global-mobile-utility">
+          <a class="global-mobile-alert" href="projects.html"><span aria-hidden="true">△</span> <span>Projects</span></a>
+          <a href="resources.html"><span aria-hidden="true">📄</span> <span>Report</span></a>
+          <button type="button" class="global-mobile-search"><span aria-hidden="true">⌕</span> <span>${text("search")}</span></button>
+          <a href="login.html"><span aria-hidden="true">♙</span> <span>Log in</span></a>
+          <a href="get-involved.html"><span aria-hidden="true">💼</span> <span>Careers</span></a>
+          <a href="get-involved.html#volunteer"><span aria-hidden="true">✋</span> <span>Volunteer</span></a>
+          <button type="button" class="global-utility-language"><span aria-hidden="true">🌐</span> <span>${text("switch")}</span></button>
+          <div class="global-mobile-socials">
+            <a href="https://facebook.com" aria-label="Facebook">f</a>
+            <a href="https://instagram.com" aria-label="Instagram">ig</a>
+            <a href="https://youtube.com" aria-label="YouTube">yt</a>
+            <a href="https://linkedin.com" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>`;
     document.body.prepend(header);
 
-    header.querySelector(".global-menu-toggle").addEventListener("click", function () {
-      const panel = header.querySelector(".global-mobile-panel");
-      const open = panel.classList.toggle("open");
-      this.setAttribute("aria-expanded", String(open));
+    const drawer = header.querySelector(".global-mobile-drawer");
+    const openBtn = header.querySelector(".global-menu-toggle");
+    const closeBtn = header.querySelector(".global-mobile-close");
+    function setDrawer(open) {
+      drawer.hidden = !open;
+      drawer.classList.toggle("open", open);
+      openBtn.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    openBtn.addEventListener("click", () => setDrawer(true));
+    if (closeBtn) closeBtn.addEventListener("click", () => setDrawer(false));
+    header.querySelectorAll(".global-mobile-acc-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const panel = btn.closest(".global-mobile-acc").querySelector(".global-mobile-acc-panel");
+        const isOpen = panel.hidden;
+        panel.hidden = !isOpen;
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.textContent = isOpen ? "⌃" : "⌄";
+      });
     });
+    const mobileSearch = header.querySelector(".global-mobile-search");
+    if (mobileSearch) {
+      mobileSearch.addEventListener("click", () => {
+        setDrawer(false);
+        openSearchModal();
+      });
+    }
     header.querySelectorAll(".global-utility-language").forEach(button => button.addEventListener("click", function () {
       localStorage.setItem("vwdo-language", language() === "en" ? "am" : "en");
       window.location.reload();
