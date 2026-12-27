@@ -2797,6 +2797,181 @@ img[src*="venn-approach.svg"]:hover {
   }
 }
 
+/* Home Page Reference Sections */
+.vw-home-impact {
+  background: #ffffff;
+  padding: 4.5rem 0;
+}
+
+.vw-home-impact-lead {
+  max-width: 680px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #374151;
+  margin: 0 0 2.75rem;
+}
+
+.vw-home-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.vw-home-stat {
+  display: grid;
+  gap: .55rem;
+  align-content: start;
+}
+
+.vw-home-stat-circle {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #29A84A;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  margin-bottom: .5rem;
+  transition: transform .25s ease, background .25s ease;
+}
+
+.vw-home-stat:hover .vw-home-stat-circle {
+  transform: scale(1.06);
+  background: #145924;
+}
+
+.vw-home-stat strong {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.1;
+}
+
+.vw-home-stat span {
+  font-size: .92rem;
+  line-height: 1.5;
+  color: #374151;
+}
+
+.vw-home-efficiency {
+  background: #f8f9fa;
+  padding: 4.5rem 0;
+}
+
+.vw-home-eff-card {
+  background: #ffffff;
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .05);
+}
+
+.vw-home-eff-chart-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.vw-home-eff-donut {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: conic-gradient(#29A84A 0 86%, #111111 86% 94%, #d6d6d6 94% 100%);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.vw-home-eff-donut::after {
+  content: "";
+  position: absolute;
+  inset: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.vw-home-eff-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .85rem;
+  font-size: .95rem;
+  color: #1f2937;
+}
+
+.vw-home-eff-legend li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.vw-home-eff-legend .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.vw-home-eff-legend .dot-program { background: #29A84A; }
+.vw-home-eff-legend .dot-admin { background: #111111; }
+.vw-home-eff-legend .dot-fund { background: #d6d6d6; }
+
+.vw-home-eff-copy h3 {
+  margin: 0 0 1rem;
+  font-size: 1.85rem;
+  color: #111827;
+}
+
+.vw-home-eff-copy p {
+  margin: 0 0 1.75rem;
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: #374151;
+}
+
+.vw-home-eff-btn {
+  display: inline-block;
+  background: #29A84A;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: .92rem;
+  padding: .85rem 1.85rem;
+  text-decoration: none;
+}
+
+.vw-home-eff-btn:hover {
+  background: #145924;
+}
+
+.vw-home-news {
+  background: #f8f9fa;
+  padding: 4.5rem 0;
+}
+
+.vw-home-involved {
+  background: #ffffff;
+  padding: 4.5rem 0;
+}
+
+@media (max-width: 960px) {
+  .vw-home-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vw-home-eff-card {
+    grid-template-columns: 1fr;
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .vw-home-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Reference-aligned typography and homepage hero */
 body,
 button,
