@@ -3047,6 +3047,10 @@ img[src*="venn-approach.svg"]:hover {
   z-index: 1;
 }
 
+.vw-real-map .leaflet-tile-pane {
+  filter: grayscale(100%) invert(92%) contrast(1.08) brightness(0.9);
+}
+
 .vw-map-svg {
   width: 100%;
   height: 100%;
