@@ -10,10 +10,13 @@ body {
   margin-top: 0 !important;
 }
 
-html,
+html {
+  margin: 0;
+}
+
 body {
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .global-site-header {
@@ -82,6 +85,10 @@ body {
   height: 0;
   overflow: hidden;
   transition: height .18s ease;
+}
+
+.global-site-header.scrolled {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .09);
 }
 
 .global-profile-bar {
@@ -543,32 +550,42 @@ body {
   color: #f5c430;
 }
 
-.global-footer-badges {
+.global-footer-search {
   display: flex;
-  align-items: center;
-  gap: .85rem;
-  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  max-width: 340px;
+  width: 100%;
 }
 
-.global-badge {
-  border: 1px solid rgba(255,255,255,.45);
-  padding: .55rem .75rem;
-  min-width: 82px;
-  text-align: center;
-  display: grid;
-  gap: .15rem;
-  background: #0a0a0a;
+.global-footer-search input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: #141414;
+  color: #ffffff;
+  padding: .6rem .85rem;
+  font: inherit;
+  font-size: .85rem;
 }
 
-.global-badge strong {
-  color: #fff;
-  font-size: .78rem;
-  letter-spacing: .04em;
+.global-footer-search input::placeholder {
+  color: #9ca3af;
 }
 
-.global-badge span {
-  color: #cfcfcf;
-  font-size: .62rem;
+.global-footer-search button {
+  border: 0;
+  background: #29A84A;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: .84rem;
+  padding: .6rem 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.global-footer-search button:hover {
+  background: #145924;
 }
 
 html[lang="am"] body,
@@ -1284,13 +1301,7 @@ img[src*="venn-approach.svg"]:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .vw-partners-track {
-    animation: none !important;
-    flex-wrap: wrap;
-    width: auto;
-    justify-content: center;
-  }
-  .vw-partners-track .vw-partner-item[aria-hidden="true"] {
-    display: none;
+    animation: vw-partners-scroll 48s linear infinite;
   }
 }
 
@@ -3025,9 +3036,15 @@ img[src*="venn-approach.svg"]:hover {
 
 .vw-map-stage {
   position: relative;
-  max-width: 1200px;
+  max-width: 100%;
   height: 500px;
   margin: 0 auto;
+}
+
+.vw-real-map {
+  width: 100%;
+  height: 500px;
+  z-index: 1;
 }
 
 .vw-map-svg {
