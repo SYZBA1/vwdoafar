@@ -572,6 +572,162 @@
       .catch(() => {});
   }
 
+  function buildExploreMap() {
+    const root = document.getElementById("vwdo-explore-map");
+    if (!root) return;
+    const lang = language();
+    const copy = {
+      en: {
+        kicker: "2 regions, 6+ active field sites",
+        heading: "Explore our work",
+        viewList: "View as list ☰",
+        viewMap: "View as map 🗺",
+        legendActive: "VWDO program locations with projects",
+        legendOffice: "VWDO headquarters & regional outreach",
+        exploreSite: "Explore location →"
+      },
+      am: {
+        kicker: "2 ክልሎች፣ 6+ የመስክ ጣቢያዎች",
+        heading: "ሥራዎቻችንን ይመልከቱ",
+        viewList: "በዝርዝር ይመልከቱ ☰",
+        viewMap: "በካርታ ይመልከቱ 🗺",
+        legendActive: "የVWDO ፕሮጀክቶች የሚገኙባቸው ቦታዎች",
+        legendOffice: "የVWDO ዋና ጽ/ቤት እና ቅርንጫፎች",
+        exploreSite: "ቦታውን ይመልከቱ →"
+      }
+    }[lang];
+
+    const sites = [
+      {
+        id: "komame",
+        x: 56, y: 34, type: "active",
+        name: { en: "Komame Town", am: "ኮማሜ ከተማ" },
+        region: { en: "Afar Region · Sumu Robi Woreda", am: "አፋር ክልል · ሱሙ ሮቢ ወረዳ" },
+        desc: { en: "VWDO Field Project Office, Komame Kindergarten, Komame High School, Model Girls' Boarding Dormitory, and Hope Center.", am: "የVWDO የመስክ ጽ/ቤት፣ ኪንደርጋርተን፣ ሁለተኛ ደረጃ ት/ቤት፣ የሴቶች ማደሪያ እና የተስፋ ማዕከል።" },
+        url: "where-we-work.html#komame"
+      },
+      {
+        id: "asgefen",
+        x: 49, y: 42, type: "active",
+        name: { en: "Asgefen Kebele", am: "አስገፈን ቀበሌ" },
+        region: { en: "Afar Region · Sumu Robi Woreda", am: "አፋር ክልል · ሱሙ ሮቢ ወረዳ" },
+        desc: { en: "Asgefen Primary School (Grades 1–8) serving ~650 pastoralist students with daily school feeding.", am: "ለ650 አርብቶ አደር ተማሪዎች ትምህርት እና ምገባ የሚሰጥ አንደኛ ደረጃ ት/ቤት።" },
+        url: "where-we-work.html#asgefen"
+      },
+      {
+        id: "daletiy",
+        x: 61, y: 28, type: "active",
+        name: { en: "Daletiy", am: "ዳሌቲ" },
+        region: { en: "Afar Region · WASH & Education", am: "አፋር ክልል · ንጹህ ውሃ እና ትምህርት" },
+        desc: { en: "Clean water pipeline supplying 4,000+ residents and Daletiy first-cycle primary school.", am: "ከ4,000 በላይ ነዋሪዎችን ተጠቃሚ ያደረገ የንጹህ ውሃ መስመር እና አንደኛ ደረጃ ት/ቤት።" },
+        url: "where-we-work.html#daletiy"
+      },
+      {
+        id: "fentigera",
+        x: 65, y: 38, type: "active",
+        name: { en: "Fentigera", am: "ፈንቲገራ" },
+        region: { en: "Afar Region · Education", am: "አፋር ክልል · ትምህርት" },
+        desc: { en: "First-cycle primary school constructed in partnership with the Embassy of Japan.", am: "ከጃፓን ኤምባሲ ጋር በመተባበር የተገነባ አንደኛ ደረጃ ት/ቤት።" },
+        url: "where-we-work.html#daletiy"
+      },
+      {
+        id: "abayatir",
+        x: 41, y: 51, type: "active",
+        name: { en: "Abayatir & Sefi Beret", am: "አባያቲር እና ሰፊ በረት" },
+        region: { en: "Amhara Region · North Shewa", am: "አማራ ክልል · ሰሜን ሸዋ" },
+        desc: { en: "Compassion Community School (500+ pupils), school feeding, and peace dialogues.", am: "የማህበረሰብ ት/ቤት (500+ ተማሪዎች)፣ የት/ቤት ምገባ እና የሰላም ውይይቶች።" },
+        url: "where-we-work.html#amhara"
+      },
+      {
+        id: "kewet",
+        x: 44, y: 57, type: "active",
+        name: { en: "Kewet Woreda", am: "ቀወት ወረዳ" },
+        region: { en: "Amhara Region · Food Security", am: "አማራ ክልል · የምግብ ዋስትና" },
+        desc: { en: "Drought-tolerant seed distribution empowering 700 smallholder farming households.", am: "700 አርሶ አደር ቤተሰቦችን ያበረታታ የምርጥ ዘር ስርጭት።" },
+        url: "where-we-work.html#amhara"
+      },
+      {
+        id: "addis",
+        x: 38, y: 66, type: "office",
+        name: { en: "Addis Ababa", am: "አዲስ አበባ" },
+        region: { en: "VWDO Headquarters", am: "የVWDO ዋና ጽ/ቤት" },
+        desc: { en: "Executive Secretariat, donor coordination, and Ethiopian Resident Charity Reg. No. 2177 hub.", am: "ዋና ሴክሬታሪያት፣ የለጋሾች ማስተባበሪያ እና የምዝገባ ቁጥር 2177 ጽ/ቤት።" },
+        url: "contact.html"
+      }
+    ];
+
+    let viewMode = "map";
+    let selectedId = sites[0].id;
+
+    function render() {
+      const active = sites.find(s => s.id === selectedId) || sites[0];
+      root.innerHTML = `
+        <div class="vw-map-top">
+          <div class="container">
+            <span class="vw-map-kicker">${escapeHtml(copy.kicker)}</span>
+            <h2>${escapeHtml(copy.heading)}</h2>
+          </div>
+        </div>
+        <div class="vw-map-canvas">
+          <button type="button" class="vw-map-toggle">${escapeHtml(viewMode === "map" ? copy.viewList : copy.viewMap)}</button>
+          ${viewMode === "map" ? `
+            <div class="vw-map-stage">
+              <svg class="vw-map-svg" viewBox="0 0 1000 520" aria-hidden="true">
+                <path d="M210,120 L340,75 L480,60 L635,95 L775,180 L840,260 L795,355 L680,435 L535,465 L395,455 L265,405 L185,315 L165,215 Z" fill="#23272a" stroke="#3f4448" stroke-width="2"/>
+                <path d="M475,90 L615,115 L710,210 L650,310 L525,295 L465,195 Z" fill="#181b1d" stroke="#29A84A" stroke-opacity=".45" stroke-width="2"/>
+                <path d="M310,165 L465,155 L495,275 L420,355 L290,315 Z" fill="#1c2023" stroke="#52585c" stroke-width="1.5"/>
+                <circle cx="520" cy="240" r="185" fill="none" stroke="rgba(255,255,255,.07)" stroke-dasharray="4 6"/>
+                <circle cx="520" cy="240" r="285" fill="none" stroke="rgba(255,255,255,.05)" stroke-dasharray="4 6"/>
+              </svg>
+              ${sites.map(s => `
+                <button type="button" class="vw-map-pin vw-pin-${s.type}${s.id === selectedId ? " active" : ""}" style="left:${s.x}%;top:${s.y}%;" data-pin="${s.id}" aria-label="${escapeHtml(s.name[lang])}">
+                  <span class="vw-pin-dot"></span>
+                  <span class="vw-pin-label">${escapeHtml(s.name[lang])}</span>
+                </button>
+              `).join("")}
+              <div class="vw-map-card">
+                <span class="vw-map-card-region">${escapeHtml(active.region[lang])}</span>
+                <h3>${escapeHtml(active.name[lang])}</h3>
+                <p>${escapeHtml(active.desc[lang])}</p>
+                <a href="${active.url}">${escapeHtml(copy.exploreSite)}</a>
+              </div>
+              <div class="vw-map-legend">
+                <div><span class="vw-leg-dot is-active"></span>${escapeHtml(copy.legendActive)}</div>
+                <div><span class="vw-leg-dot is-office"></span>${escapeHtml(copy.legendOffice)}</div>
+              </div>
+            </div>
+          ` : `
+            <div class="container vw-map-list-wrap">
+              <div class="vw-map-list">
+                ${sites.map(s => `
+                  <a class="vw-map-list-item" href="${s.url}">
+                    <span class="vw-map-card-region">${escapeHtml(s.region[lang])}</span>
+                    <h3>${escapeHtml(s.name[lang])}</h3>
+                    <p>${escapeHtml(s.desc[lang])}</p>
+                    <span class="vw-map-list-go">${escapeHtml(copy.exploreSite)}</span>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+          `}
+        </div>`;
+
+      root.querySelector(".vw-map-toggle").onclick = () => {
+        viewMode = viewMode === "map" ? "list" : "map";
+        render();
+      };
+      root.querySelectorAll("[data-pin]").forEach(btn => {
+        btn.onclick = () => {
+          selectedId = btn.dataset.pin;
+          render();
+        };
+      });
+      observeReveals(root);
+    }
+
+    render();
+  }
+
   function buildProgramsPage() {
     const root = document.getElementById("vwdo-programs-root");
     const i18n = window.VWDO_PROGRAMS_I18N;
@@ -1644,6 +1800,7 @@
   buildFounderQuote();
   buildNewsEditorial();
   buildArticlePage();
+  buildExploreMap();
   buildProgramsPage();
   buildOutcomePage();
   buildFooter();

@@ -2972,6 +2972,251 @@ img[src*="venn-approach.svg"]:hover {
   }
 }
 
+/* Explore Our Work Interactive Map Section */
+.vw-map-section {
+  background: #ffffff;
+}
+
+.vw-map-top {
+  padding: 2.5rem 0 1.75rem;
+  background: #ffffff;
+}
+
+.vw-map-kicker {
+  display: block;
+  font-size: .88rem;
+  color: #4b5563;
+  margin-bottom: .35rem;
+}
+
+.vw-map-top h2 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  color: #111827;
+}
+
+.vw-map-canvas {
+  position: relative;
+  background: radial-gradient(circle at 55% 45%, #5b6064 0%, #3d4144 65%, #2f3336 100%);
+  min-height: 500px;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.vw-map-toggle {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  z-index: 5;
+  background: rgba(17, 24, 39, .7);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, .28);
+  padding: .45rem .85rem;
+  border-radius: 4px;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vw-map-toggle:hover {
+  background: #29A84A;
+  border-color: #29A84A;
+}
+
+.vw-map-stage {
+  position: relative;
+  max-width: 1200px;
+  height: 500px;
+  margin: 0 auto;
+}
+
+.vw-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vw-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem;
+  z-index: 3;
+}
+
+.vw-pin-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f5c430;
+  box-shadow: 0 0 0 4px rgba(245, 196, 48, .25);
+  transition: transform .2s ease, background .2s ease;
+}
+
+.vw-pin-office .vw-pin-dot {
+  background: #d1d5db;
+  box-shadow: 0 0 0 4px rgba(209, 213, 219, .22);
+}
+
+.vw-map-pin.active .vw-pin-dot,
+.vw-map-pin:hover .vw-pin-dot {
+  transform: scale(1.45);
+  background: #29A84A;
+  box-shadow: 0 0 0 6px rgba(41, 168, 74, .35);
+}
+
+.vw-pin-label {
+  background: rgba(17, 24, 39, .82);
+  color: #ffffff;
+  font-size: .74rem;
+  font-weight: 700;
+  padding: .18rem .45rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.vw-map-card {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: min(330px, calc(100% - 3rem));
+  background: rgba(17, 24, 39, .92);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-left: 4px solid #29A84A;
+  padding: 1.15rem 1.25rem;
+  border-radius: 6px;
+  z-index: 4;
+}
+
+.vw-map-card-region {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #86efac;
+  margin-bottom: .3rem;
+}
+
+.vw-map-card h3 {
+  margin: 0 0 .4rem;
+  font-size: 1.12rem;
+  color: #ffffff;
+}
+
+.vw-map-card p {
+  margin: 0 0 .75rem;
+  font-size: .84rem;
+  line-height: 1.48;
+  color: #e5e7eb;
+}
+
+.vw-map-card a {
+  color: #f5c430;
+  font-weight: 800;
+  font-size: .84rem;
+  text-decoration: none;
+}
+
+.vw-map-card a:hover {
+  text-decoration: underline;
+}
+
+.vw-map-legend {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  padding-top: .75rem;
+  border-top: 1px solid rgba(255, 255, 255, .35);
+  display: grid;
+  gap: .4rem;
+  font-size: .78rem;
+  color: #e5e7eb;
+  z-index: 3;
+}
+
+.vw-map-legend div {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.vw-leg-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.vw-leg-dot.is-active { background: #f5c430; }
+.vw-leg-dot.is-office { background: #d1d5db; }
+
+.vw-map-list-wrap {
+  padding: 4rem 1.5rem 2.5rem;
+}
+
+.vw-map-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.vw-map-list-item {
+  background: rgba(17, 24, 39, .85);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-left: 4px solid #29A84A;
+  border-radius: 8px;
+  padding: 1.25rem;
+  text-decoration: none;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+
+.vw-map-list-item h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.08rem;
+}
+
+.vw-map-list-item p {
+  margin: 0;
+  font-size: .85rem;
+  color: #d1d5db;
+  line-height: 1.5;
+}
+
+.vw-map-list-go {
+  margin-top: auto;
+  color: #f5c430;
+  font-weight: 800;
+  font-size: .82rem;
+}
+
+@media (max-width: 760px) {
+  .vw-map-stage {
+    height: 440px;
+  }
+  .vw-pin-label {
+    display: none;
+  }
+  .vw-map-legend {
+    display: none;
+  }
+  .vw-map-card {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    width: auto;
+  }
+}
+
 /* Reference-aligned typography and homepage hero */
 body,
 button,
