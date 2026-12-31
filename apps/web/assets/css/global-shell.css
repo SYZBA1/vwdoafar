@@ -3637,6 +3637,247 @@ img[src*="venn-approach.svg"]:hover {
   }
 }
 
+/* Volunteers & Partners Dedicated Page */
+.vw-vp-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.vw-vp-thumb {
+  width: 96px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .14);
+}
+
+.vw-vp-btn {
+  display: inline-block;
+  background: #29A84A;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: .92rem;
+  padding: .85rem 1.5rem;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.vw-vp-btn:hover {
+  background: #145924;
+}
+
+.vw-vp-plan-sec {
+  background: #f8f9fa;
+  padding: 4rem 0;
+}
+
+.vw-vp-plan-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.vw-vp-plan-grid h2 {
+  margin: 0 0 1rem;
+  font-size: 1.65rem;
+  color: #111827;
+}
+
+.vw-vp-plan-grid p {
+  color: #374151;
+  line-height: 1.65;
+  margin: 0 0 1.25rem;
+}
+
+.vw-vp-form {
+  display: grid;
+  gap: .85rem;
+}
+
+.vw-vp-check {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  font-size: .92rem;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.vw-vp-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .85rem;
+}
+
+.vw-vp-form label:not(.vw-vp-check) {
+  display: grid;
+  gap: .35rem;
+  font-size: .86rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.vw-vp-form input[type="text"],
+.vw-vp-form input[type="email"],
+.vw-vp-form input[type="tel"],
+.vw-vp-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .68rem .85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font: inherit;
+  background: #ffffff;
+}
+
+.vw-vp-start-sec {
+  background: #ffffff;
+  padding: 4rem 0;
+}
+
+.vw-vp-start-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.vw-vp-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #29A84A;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  margin-bottom: 1.15rem;
+}
+
+.vw-vp-start-col h3 {
+  margin: 0 0 .85rem;
+  font-size: 1.25rem;
+  color: #111827;
+}
+
+.vw-vp-start-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .65rem;
+}
+
+.vw-vp-start-col a {
+  color: #111827;
+  font-weight: 700;
+  font-size: .92rem;
+  text-decoration: underline;
+  text-decoration-color: #29A84A;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.vw-vp-cards-sec {
+  background: #f8f9fa;
+  padding: 3.5rem 0;
+}
+
+.vw-vp-resource-sec {
+  background: #ffffff;
+  padding: 4rem 0;
+}
+
+.vw-vp-resource-grid {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.vw-vp-resource-img img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+}
+
+.vw-vp-split-sec {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.vw-vp-split-dark,
+.vw-vp-split-light {
+  padding: 3.5rem 3rem;
+  display: grid;
+  gap: .85rem;
+  justify-items: start;
+}
+
+.vw-vp-split-dark {
+  background: #0b0d0c;
+  color: #ffffff;
+}
+
+.vw-vp-split-dark h2 {
+  margin: 0;
+  color: #ffffff;
+}
+
+.vw-vp-split-dark p {
+  margin: 0;
+  color: #d1d5db;
+}
+
+.vw-vp-split-light {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.vw-vp-split-light h2 {
+  margin: 0;
+  color: #111827;
+}
+
+.vw-vp-split-light p {
+  margin: 0;
+  color: #374151;
+}
+
+.vw-vp-question-sec {
+  background: #ffffff;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.vw-vp-question-sec h2 {
+  margin: 0 0 .75rem;
+}
+
+.vw-vp-question-sec p {
+  margin: 0 0 .5rem;
+  color: #374151;
+}
+
+@media (max-width: 820px) {
+  .vw-vp-plan-grid,
+  .vw-vp-start-grid,
+  .vw-vp-resource-grid,
+  .vw-vp-split-sec,
+  .vw-vp-row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Reference-aligned typography and homepage hero */
 body,
 button,
