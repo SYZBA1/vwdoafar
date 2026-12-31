@@ -3911,6 +3911,143 @@ img[src*="venn-approach.svg"]:hover {
   line-height: 1.65;
 }
 
+/* ═══ WHO WE ARE (about.html) IRC-STYLE EDITORIAL LAYOUT ═══════════════════════════════════ */
+.vw-about-intro-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 0.75fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.vw-about-intro-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.vw-about-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  background: var(--vw-green, #29A84A);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: .95rem;
+  padding: .95rem 1.75rem;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+  min-width: 210px;
+}
+.vw-about-cta-btn:hover {
+  background: var(--vw-green-dark, #145924);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+.vw-about-cta-link {
+  color: #111827;
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  transition: color .2s ease;
+}
+.vw-about-cta-link:hover {
+  color: var(--vw-green-dark, #145924);
+}
+.vw-about-what {
+  padding: 2.5rem 0 3.25rem;
+  background: #ffffff;
+}
+.vw-about-narrative {
+  max-width: 820px;
+  margin-bottom: 2.25rem;
+}
+.vw-about-narrative p {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #1f2937;
+  margin: 0 0 1.1rem;
+}
+.vw-about-u {
+  font-weight: 700;
+  color: #111827;
+  text-decoration: none;
+  border-bottom: 2.5px solid var(--vw-green, #29A84A);
+  padding-bottom: 1px;
+  transition: color .2s ease, background .2s ease;
+}
+.vw-about-u:hover {
+  color: var(--vw-green-dark, #145924);
+  background: rgba(41, 168, 74, 0.08);
+}
+.vw-glance-sec {
+  padding: 2.5rem 0 4rem;
+  background: #ffffff;
+}
+.vw-glance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3rem;
+  row-gap: 0;
+  margin-top: 1.5rem;
+}
+.vw-glance-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem .35rem;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  margin-top: -1px;
+  text-decoration: none;
+  color: #111827;
+  transition: background .2s ease, padding-left .2s ease;
+}
+.vw-glance-item:hover {
+  background: #f9fafb;
+  padding-left: .7rem;
+}
+.vw-glance-left {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+}
+.vw-glance-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 5px solid var(--vw-green, #29A84A);
+  flex-shrink: 0;
+  background: #ffffff;
+}
+.vw-glance-label {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #111827;
+}
+.vw-glance-chevron {
+  font-size: 1.45rem;
+  line-height: 1;
+  font-weight: 700;
+  color: #111827;
+  transition: transform .2s ease, color .2s ease;
+}
+.vw-glance-item:hover .vw-glance-chevron {
+  transform: translateX(3px);
+  color: var(--vw-green-dark, #145924);
+}
+@media (max-width: 760px) {
+  .vw-about-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .vw-glance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 820px) {
   .vw-vp-plan-grid,
   .vw-vp-start-grid,
