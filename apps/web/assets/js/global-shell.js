@@ -174,7 +174,7 @@
               <a class="${activePage === "who" ? "active" : ""}" href="about.html">${text("who")}</a>
               <div class="global-mega-menu">
                 <a href="about.html">About VWDO</a>
-                <a href="about.html#leadership">Leadership &amp; Governance</a>
+                <a href="leadership.html">Leadership &amp; Governance</a>
                 <a href="strategy.html">Our Strategy</a>
                 <a href="resources.html">Annual Report</a>
                 <a href="volunteer-partner.html">Careers</a>
