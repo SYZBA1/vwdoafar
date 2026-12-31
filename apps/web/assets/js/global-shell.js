@@ -432,19 +432,22 @@
     const donorsGrid = document.getElementById("vwdo-donors-grid");
     if (donorsGrid && partners.length) {
       const lang = language();
-      donorsGrid.innerHTML = partners.map(p => {
+      const renderDonorLogoItems = (isClone) => partners.map(p => {
         const label = p.name[lang] || p.name.en;
-        const impact = (p.impact && (p.impact[lang] || p.impact.en)) || "";
-        const inner = `
-          <div class="vw-partner-logo" aria-hidden="true">${renderPartnerLogo(p)}</div>
-          <strong class="vw-donor-name">${escapeHtml(label)}</strong>
-          <p class="vw-donor-impact">${escapeHtml(impact)}</p>`;
-        return `<li class="vw-partner-item">
+        const inner = `<div class="vw-partner-logo" aria-hidden="true">${renderPartnerLogo(p)}</div>`;
+        return `<li class="vw-partner-item"${isClone ? ' aria-hidden="true"' : ""}>
           ${p.url
-            ? `<a class="vw-partner-card vw-donor-card" href="${p.url}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(label)}">${inner}</a>`
-            : `<div class="vw-partner-card vw-donor-card" aria-label="${escapeHtml(label)}">${inner}</div>`}
+            ? `<a class="vw-partner-card" href="${p.url}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(label)}"${isClone ? ' tabindex="-1"' : ""}>${inner}</a>`
+            : `<div class="vw-partner-card" aria-label="${escapeHtml(label)}">${inner}</div>`}
         </li>`;
       }).join("");
+
+      donorsGrid.className = "vw-partners-marquee";
+      donorsGrid.innerHTML = `
+        <ul class="vw-partners-track">
+          ${renderDonorLogoItems(false)}
+          ${renderDonorLogoItems(true)}
+        </ul>`;
     }
   }
 
