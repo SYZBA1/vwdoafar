@@ -604,7 +604,7 @@
         name: { en: "Komame Town", am: "ኮማሜ ከተማ" },
         region: { en: "Afar Region · Sumu Robi Woreda", am: "አፋር ክልል · ሱሙ ሮቢ ወረዳ" },
         desc: { en: "VWDO Field Project Office, Komame Kindergarten, Komame High School, Model Girls' Boarding Dormitory, and Hope Center.", am: "የVWDO የመስክ ጽ/ቤት፣ ኪንደርጋርተን፣ ሁለተኛ ደረጃ ት/ቤት፣ የሴቶች ማደሪያ እና የተስፋ ማዕከል።" },
-        url: "where-we-work.html#komame"
+        url: "/location/komame"
       },
       {
         id: "asgefen",
@@ -612,7 +612,7 @@
         name: { en: "Asgefen Kebele", am: "አስገፈን ቀበሌ" },
         region: { en: "Afar Region · Sumu Robi Woreda", am: "አፋር ክልል · ሱሙ ሮቢ ወረዳ" },
         desc: { en: "Asgefen Primary School (Grades 1–8) serving ~650 pastoralist students with daily school feeding.", am: "ለ650 አርብቶ አደር ተማሪዎች ትምህርት እና ምገባ የሚሰጥ አንደኛ ደረጃ ት/ቤት።" },
-        url: "where-we-work.html#asgefen"
+        url: "/location/asgefen"
       },
       {
         id: "daletiy",
@@ -620,7 +620,7 @@
         name: { en: "Daletiy", am: "ዳሌቲ" },
         region: { en: "Afar Region · WASH & Education", am: "አፋር ክልል · ንጹህ ውሃ እና ትምህርት" },
         desc: { en: "Clean water pipeline supplying 4,000+ residents and Daletiy first-cycle primary school.", am: "ከ4,000 በላይ ነዋሪዎችን ተጠቃሚ ያደረገ የንጹህ ውሃ መስመር እና አንደኛ ደረጃ ት/ቤት።" },
-        url: "where-we-work.html#daletiy"
+        url: "/location/daletiy"
       },
       {
         id: "fentigera",
@@ -628,7 +628,7 @@
         name: { en: "Fentigera", am: "ፈንቲገራ" },
         region: { en: "Afar Region · Education", am: "አፋር ክልል · ትምህርት" },
         desc: { en: "First-cycle primary school constructed in partnership with the Embassy of Japan.", am: "ከጃፓን ኤምባሲ ጋር በመተባበር የተገነባ አንደኛ ደረጃ ት/ቤት።" },
-        url: "where-we-work.html#daletiy"
+        url: "/location/fentigera"
       },
       {
         id: "abayatir",
@@ -636,7 +636,7 @@
         name: { en: "Abayatir & Sefi Beret", am: "አባያቲር እና ሰፊ በረት" },
         region: { en: "Amhara Region · North Shewa", am: "አማራ ክልል · ሰሜን ሸዋ" },
         desc: { en: "Compassion Community School (500+ pupils), school feeding, and peace dialogues.", am: "የማህበረሰብ ት/ቤት (500+ ተማሪዎች)፣ የት/ቤት ምገባ እና የሰላም ውይይቶች።" },
-        url: "where-we-work.html#amhara"
+        url: "/location/abayatir"
       },
       {
         id: "kewet",
@@ -644,7 +644,7 @@
         name: { en: "Kewet Woreda", am: "ቀወት ወረዳ" },
         region: { en: "Amhara Region · Food Security", am: "አማራ ክልል · የምግብ ዋስትና" },
         desc: { en: "Drought-tolerant seed distribution empowering 700 smallholder farming households.", am: "700 አርሶ አደር ቤተሰቦችን ያበረታታ የምርጥ ዘር ስርጭት።" },
-        url: "where-we-work.html#amhara"
+        url: "/location/kewet"
       },
       {
         id: "addis",
@@ -771,6 +771,290 @@
     }
 
     render();
+  }
+
+  function buildWhereWeWorkPage() {
+    const root = document.getElementById("vwdo-where-root");
+    const i18n = window.VWDO_LOCATIONS_I18N;
+    const locations = window.VWDO_LOCATIONS_DATA;
+    if (!root || !i18n || !locations) return;
+    const lang = language();
+    const t = i18n[lang] || i18n.en;
+
+    const topStories = [
+      { kicker: { en: "Education & Advocacy", am: "ትምህርት እና ቅስቀሳ" }, title: { en: "Global Action Week Celebrated Across Afar Schools", am: "ዓለም አቀፍ የትምህርት ሳምንት በአፋር ት/ቤቶች ተከበረ" }, url: "/news/global-action-week-afar-schools" },
+      { kicker: { en: "Clean Water", am: "ንጹህ ውሃ" }, title: { en: "Daletiy Clean Water Pipeline Reaches Over 4,000 Residents", am: "የዳሌቲ ንጹህ ውሃ መስመር ከ4,000 በላይ ነዋሪዎችን ደረሰ" }, url: "/news/daletiy-clean-water-pipeline" },
+      { kicker: { en: "Women & Girls", am: "ሴቶች እና ልጃገረዶች" }, title: { en: "Model Girls' Boarding Dormitory Achieves 96% Retention", am: "የሞዴል ሴቶች አዳሪ ማደሪያ 96% ማቆየት አስመዘገበ" }, url: "/news/girls-boarding-dormitory-retention" },
+      { kicker: { en: "Emergency Relief", am: "የአደጋ ጊዜ እርዳታ" }, title: { en: "Food & Biscuit Distribution in Komame & Sefi Beret", am: "በኮማሜ እና ሰፊ በረት የምግብ እና ብስኩት ስርጭት" }, url: "/news/emergency-drought-response-komame-sefi-beret" },
+      { kicker: { en: "Food Security", am: "የምግብ ዋስትና" }, title: { en: "Seed Provision Empowers 700 Farming Households in Kewet", am: "የምርጥ ዘር ስርጭት 700 ቤተሰቦችን በቀወት አበረታታ" }, url: "/news/seed-provision-kewet-woreda" },
+      { kicker: { en: "Disability Inclusion", am: "የአካል ጉዳተኞች ተሳትፎ" }, title: { en: "Hope Center Phase 1 Construction Progresses in Afar", am: "በአፋር የተስፋ ማዕከል ምዕራፍ 1 ግንባታ እየተከናወነ ነው" }, url: "/news/hope-center-phase-1-progress" }
+    ];
+
+    root.innerHTML = `
+      <section class="vw-loc-watch">
+        <div class="container">
+          <div class="vw-ed-header">
+            <span class="vw-ed-bar vw-ed-bar-alert" aria-hidden="true"></span>
+            <h2>${escapeHtml(t.fieldWatchTitle)}</h2>
+          </div>
+          <p class="vw-prog-focus-copy">
+            ${escapeHtml(t.fieldWatchIntro)}
+            <span class="vw-prog-focus-mark">${escapeHtml(t.fieldWatchHighlight)}</span>
+          </p>
+          <div class="vw-prog-grid">
+            ${locations.map(loc => `
+              <a class="vw-prog-card vw-loc-card" href="/location/${loc.slug}">
+                <div class="vw-prog-card-media">
+                  <img src="${loc.img}" alt="${escapeHtml(loc.name[lang] || loc.name.en)}" loading="lazy">
+                </div>
+                <div class="vw-prog-card-body vw-loc-card-body">
+                  <div class="vw-prog-card-head">
+                    <h3>${escapeHtml(loc.name[lang] || loc.name.en)}</h3>
+                    <span aria-hidden="true">&rsaquo;</span>
+                  </div>
+                  <p>${escapeHtml(loc.cardSummary[lang] || loc.cardSummary.en)}</p>
+                </div>
+              </a>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="vw-loc-stories">
+        <div class="container">
+          <div class="vw-ed-header">
+            <span class="vw-ed-bar" aria-hidden="true"></span>
+            <h2>${escapeHtml(t.topStoriesTitle)}</h2>
+          </div>
+          <ul class="vw-ed-press-grid">
+            ${topStories.map(s => `
+              <li>
+                <a href="${s.url}">
+                  <span class="vw-ed-card-kicker">${escapeHtml(s.kicker[lang] || s.kicker.en)}</span>
+                  <strong>${escapeHtml(s.title[lang] || s.title.en)}</strong>
+                </a>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      </section>`;
+
+    observeReveals(root);
+  }
+
+  function buildLocationDetailPage() {
+    const root = document.getElementById("vwdo-location-root");
+    const i18n = window.VWDO_LOCATIONS_I18N;
+    const locations = window.VWDO_LOCATIONS_DATA;
+    if (!root || !i18n || !locations) return;
+    const lang = language();
+    const t = i18n[lang] || i18n.en;
+    const parts = window.location.pathname.split("/").filter(Boolean);
+    const slug = new URLSearchParams(window.location.search).get("slug") || (parts[0] === "location" ? parts[1] : "");
+    const loc = locations.find(l => l.slug === slug) || locations[0];
+    const name = loc.name[lang] || loc.name.en;
+    const shareUrl = encodeURIComponent(window.location.href);
+    const shareTitle = encodeURIComponent(name);
+
+    document.title = `${name} — VWDO`;
+    root.innerHTML = `
+      <div class="vw-out-hero">
+        <img src="${loc.img}" alt="${escapeHtml(name)}">
+      </div>
+      <section class="vw-out-band">
+        <div class="container vw-out-band-grid">
+          <div>
+            <span class="vw-out-kicker">${escapeHtml(loc.kicker[lang] || loc.kicker.en)}</span>
+            <h1>${escapeHtml(name)}</h1>
+            <div class="vw-loc-band-meta">
+              <span class="vw-loc-alert-tag">△ ${escapeHtml(t.alertTag)}</span>
+              <div class="vw-loc-share">
+                <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                <a href="mailto:?subject=${shareTitle}&body=${shareUrl}" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </div>
+          <p>${escapeHtml(loc.overview[lang] || loc.overview.en)}</p>
+        </div>
+      </section>
+
+      <section class="vw-loc-alert-band">
+        <div class="container vw-loc-alert-grid">
+          <div>
+            <div class="vw-loc-alert-head">
+              <span aria-hidden="true">△</span>
+              <h2>${escapeHtml(loc.alertTitle[lang] || loc.alertTitle.en)}</h2>
+            </div>
+            <ul>
+              ${(loc.alertBullets[lang] || loc.alertBullets.en).map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+            </ul>
+            <a class="vw-loc-alert-link" href="hope-center.html">${escapeHtml(t.learnMore)}</a>
+          </div>
+          <div class="vw-loc-alert-cta">
+            <a href="donate.html" class="vw-loc-donate-white">${escapeHtml(t.donateBtn)} &rsaquo;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="vw-loc-facts-sec">
+        <div class="container vw-loc-facts-grid">
+          <div class="vw-loc-facts-col">
+            <div class="vw-ed-header">
+              <span class="vw-ed-bar" aria-hidden="true"></span>
+              <h2>${escapeHtml(t.siteFactsTitle)}</h2>
+            </div>
+            <ul>
+              ${(loc.facts[lang] || loc.facts.en).map(f => `<li>${escapeHtml(f)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="vw-loc-facts-col">
+            <div class="vw-ed-header">
+              <span class="vw-ed-bar" aria-hidden="true"></span>
+              <h2>${escapeHtml(t.vwdoResponseTitle)}</h2>
+            </div>
+            <ul>
+              ${(loc.response[lang] || loc.response.en).map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="vw-loc-briefing">
+        <div class="container">
+          <div class="vw-ed-header">
+            <span class="vw-ed-bar" aria-hidden="true"></span>
+            <h2>${escapeHtml(t.briefingTitle)}</h2>
+          </div>
+          <p class="vw-loc-brief-intro">${escapeHtml(loc.briefingIntro[lang] || loc.briefingIntro.en)}</p>
+          <div class="vw-loc-accordions">
+            ${(loc.accordions[lang] || loc.accordions.en).map(item => `
+              <details class="vw-loc-acc">
+                <summary>${escapeHtml(item.q)}</summary>
+                <p>${escapeHtml(item.a)}</p>
+              </details>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="vw-out-stories">
+        <div class="container">
+          <div class="vw-ed-header">
+            <span class="vw-ed-bar" aria-hidden="true"></span>
+            <h2>${escapeHtml(t.newsTitle)}</h2>
+          </div>
+          <div class="vw-ed-grid">
+            <article class="vw-ed-card">
+              <div class="vw-ed-card-media">
+                <img src="assets/img/projects/global-action-week-gaw-1.jpg" alt="Global Action Week" loading="lazy">
+              </div>
+              <div class="vw-ed-card-body">
+                <span class="vw-ed-card-kicker">${escapeHtml(loc.kicker[lang] || loc.kicker.en)}</span>
+                <h3>Global Action Week (GAW) Celebrated Across Afar Schools</h3>
+                <a class="vw-ed-card-cta" href="/news/global-action-week-afar-schools">${escapeHtml(t.learnMore)}</a>
+              </div>
+            </article>
+            <article class="vw-ed-card">
+              <div class="vw-ed-card-media">
+                <img src="assets/img/projects/relief-food-komame-kg-1.jpg" alt="Emergency Drought Response" loading="lazy">
+              </div>
+              <div class="vw-ed-card-body">
+                <span class="vw-ed-card-kicker">${escapeHtml(t.alertTag)}</span>
+                <h3>Emergency Drought Response &amp; School Feeding</h3>
+                <a class="vw-out-story-pill" href="donate.html">${escapeHtml(t.supportWork)}</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="vw-out-reports">
+        <div class="container">
+          <div class="vw-ed-header">
+            <span class="vw-ed-bar" aria-hidden="true"></span>
+            <h2>${escapeHtml(t.reportsTitle)}</h2>
+          </div>
+          <ul class="vw-out-report-list">
+            <li>
+              <a class="vw-out-report-row" href="/news/vwdo-2026-annual-report">
+                <span class="vw-out-report-badge">${escapeHtml(t.reportBadge)}</span>
+                <div class="vw-out-report-meta">
+                  <strong>VWDO 2026 Organizational Profile &amp; Annual Impact Report</strong>
+                  <time>December 16, 2026</time>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="vw-out-report-row" href="resources.html">
+                <span class="vw-out-report-badge">${escapeHtml(t.reportBadge)}</span>
+                <div class="vw-out-report-meta">
+                  <strong>${escapeHtml(name)} Field Assessment &amp; Beneficiary Summary</strong>
+                  <time>November 20, 2026</time>
+                </div>
+              </a>
+            </li>
+          </ul>
+
+          <div class="vw-ed-press" style="margin-top:3rem;">
+            <div class="vw-ed-header">
+              <span class="vw-ed-bar" aria-hidden="true"></span>
+              <h2>${escapeHtml(t.pressTitle)}</h2>
+            </div>
+            <ul class="vw-ed-press-grid">
+              <li><a href="/news/japan-embassy-komame-high-school"><strong>VWDO &amp; Embassy of Japan Inaugurate Komame High School Expansion</strong><time>December 23, 2026</time></a></li>
+              <li><a href="/news/daletiy-clean-water-pipeline"><strong>Daletiy Clean Water Pipeline Reaches Over 4,000 Pastoralist Residents</strong><time>December 22, 2026</time></a></li>
+            </ul>
+            <div class="vw-ed-media-wrap">
+              <a class="vw-ed-media-link" href="news.html">${escapeHtml(t.loadMore)}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vw-loc-quote-band">
+        <div class="container">
+          <div class="vw-ed-header">
+            <span class="vw-ed-bar" style="background:#fff;" aria-hidden="true"></span>
+            <h2 style="color:#fff;">${escapeHtml(t.storiesTitle)}</h2>
+          </div>
+          <div class="vw-loc-quote-stage">
+            <div class="vw-loc-quote-photo">
+              <img src="${loc.quoteImg}" alt="${escapeHtml(name)}">
+            </div>
+            <blockquote class="vw-loc-quote-card">
+              <span class="vw-loc-quote-mark" aria-hidden="true">“</span>
+              <p>${escapeHtml(lang === "am" ? loc.quote.amText : loc.quote.text)}</p>
+              <a href="news.html">${escapeHtml(t.learnMore)}</a>
+            </blockquote>
+          </div>
+          <div class="vw-loc-quote-attr">
+            <strong>${escapeHtml(lang === "am" ? loc.quote.amAuthor : loc.quote.author)}</strong>
+            <span>${escapeHtml(loc.quote.place)}</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vw-loc-donate-sec">
+        <div class="container">
+          <div class="vw-loc-donate-box">
+            <div>
+              <h2>${escapeHtml(t.donateNowTitle)}</h2>
+              <p>${escapeHtml(t.donateNowDesc)}</p>
+            </div>
+            <a href="donate.html" class="vw-loc-give-btn">${escapeHtml(t.giveToday)} ♡</a>
+          </div>
+        </div>
+      </section>`;
+
+    root.querySelectorAll('a[href="donate.html"]').forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const modalBtn = document.querySelector(".global-donate");
+        if (modalBtn) modalBtn.click();
+      });
+    });
+    observeReveals(root);
   }
 
   function buildProgramsPage() {
@@ -1856,6 +2140,8 @@
   buildNewsEditorial();
   buildArticlePage();
   buildExploreMap();
+  buildWhereWeWorkPage();
+  buildLocationDetailPage();
   buildProgramsPage();
   buildOutcomePage();
   buildFooter();

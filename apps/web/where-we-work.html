@@ -179,98 +179,8 @@
   </aside>
 
   <main id="main-content">
-    <section class="page-hero" style="background-image: url('assets/img/projects/girls-dormitory-exterior.jpg');">
-      <div class="container text-center" style="text-align: center;">
-        <span class="eyebrow">Geographic Footprint</span>
-        <h1>Where We Work</h1>
-        <p style="max-width: 780px; margin: 0 auto;">
-          Explore our field network across the rugged pastoralist terrain of Afar Regional State and the agro-pastoralist zones of Amhara Regional State, anchored by our Addis Ababa secretariat.
-        </p>
-      </div>
-    </section>
-
-    <!-- Real Interactive Map Section -->
-    <section class="bg-cloud" style="padding: var(--section-pad-y) 0;">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow eyebrow-green">Interactive Field Map</span>
-          <h2>Field Operations Map</h2>
-          <p>Click on any marker below to view our active schools, water pipelines, project offices, and field centers.</p>
-        </div>
-
-        <!-- Real Leaflet Map Container -->
-        <div id="vwdo-real-map" aria-label="Interactive map of VWDO project sites in Ethiopia"></div>
-
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem; font-size: 0.9rem; color: var(--vw-ink-muted);">
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #2E7D3A;"></span>
-            <span><strong>Afar Hub:</strong> Komame, Asgefen, Daletiy &amp; Fentigera</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #E7A41C;"></span>
-            <span><strong>Amhara Hub:</strong> Abayatir &amp; Sefi Beret</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #B5412B;"></span>
-            <span><strong>National HQ:</strong> Addis Ababa</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Deep Dive Facility Cards -->
-    <section class="bg-sand" style="padding: var(--section-pad-y) 0;">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow eyebrow-terracotta">Field Facilities</span>
-          <h2>Detailed Project Centers</h2>
-        </div>
-
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
-          
-          <div id="komame" class="card">
-            <span class="badge badge-green" style="align-self: flex-start; margin-bottom: 0.75rem;">Afar Regional State</span>
-            <h3>Komame Town (District Capital)</h3>
-            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
-              Capital city of Sumu Robi Woreda. Base of the <strong>VWDO Field Project Office</strong>. Coordinates five distinct infrastructure facilities: Komame Kindergarten, Komame High School (built by Japan Embassy), Model Girls' Boarding Dormitory, and the upcoming Hope Center for Disabilities.
-            </p>
-          </div>
-
-          <div id="asgefen" class="card">
-            <span class="badge badge-green" style="align-self: flex-start; margin-bottom: 0.75rem;">Afar Regional State</span>
-            <h3>Asgefen Kebele</h3>
-            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
-              Location of <strong>Asgefen Primary School</strong>, established in 2006 to provide education following traditional regional clashes. Successfully expanded to Grade 8 level with Go-Design classroom blocks, benefiting ~650 students before government handover.
-            </p>
-          </div>
-
-          <div id="daletiy" class="card">
-            <span class="badge badge-green" style="align-self: flex-start; margin-bottom: 0.75rem;">Afar Regional State</span>
-            <h3>Daletiy &amp; Fentigera Kebeles</h3>
-            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
-              Home to two lower-primary schools constructed with Embassy of Japan grants in 2013, and the landmark <strong>Daletiy Water Project</strong> funded by RURP South Korea, which supplies clean potable water to over 4,000 community members.
-            </p>
-          </div>
-
-          <div id="amhara" class="card">
-            <span class="badge badge-gold" style="align-self: flex-start; margin-bottom: 0.75rem;">Amhara Regional State</span>
-            <h3>Abayatir &amp; Sefi Beret (North Shewa)</h3>
-            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
-              Location of the church-based Compassion School (500+ pupils) built with Christian Partners in Africa (CPA), relief biscuit distribution at Sefi Beret Primary, and certified seed distribution to 700 drought-affected farmers in Kewet Woreda.
-            </p>
-          </div>
-
-          <div id="addis" class="card">
-            <span class="badge badge-terracotta" style="align-self: flex-start; margin-bottom: 0.75rem;">National Headquarters</span>
-            <h3>Addis Ababa (Head Office)</h3>
-            <p style="font-size: 0.95rem; color: var(--vw-ink-muted);">
-              Houses executive secretariat, donor compliance, finance, and consortia liaisons (CRDA, BEN-E, UEWCA, PELUM). Also hosted the targeted educational materials distribution for 150 needy students in Goro Kebele supported by Redeemer Church of St. Louis.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
+    <section id="vwdo-explore-map" class="vw-map-section"></section>
+    <div id="vwdo-where-root"></div>
   </main>
 
   <footer class="site-footer">
@@ -371,6 +281,7 @@
   </div>
 
   <script src="assets/js/partners.js"></script>
+  <script src="assets/js/locations-data.js"></script>
   <script src="assets/js/global-shell.js"></script>
   <script src="assets/js/main.js"></script>
 

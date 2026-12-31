@@ -157,6 +157,8 @@ const server = http.createServer(async (request, response) => {
     ? path.join(root, "article.html")
     : pathname.startsWith("/outcome/") && pathname !== "/outcome/"
     ? path.join(root, "outcome.html")
+    : pathname.startsWith("/location/") && pathname !== "/location/"
+    ? path.join(root, "location.html")
     : path.resolve(root, "." + pathname);
   if (!insideRoot(filePath)) {
     response.writeHead(403).end("Forbidden");
