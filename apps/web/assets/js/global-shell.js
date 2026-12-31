@@ -132,6 +132,7 @@
     const currentPage = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
     const activeFor = {
       "about.html": "who",
+      "strategy.html": "who",
       "where-we-work.html": "where",
       "programs.html": "what",
       "hope-center.html": "what",
@@ -174,9 +175,9 @@
               <div class="global-mega-menu">
                 <a href="about.html">About VWDO</a>
                 <a href="about.html#leadership">Leadership &amp; Governance</a>
-                <a href="about.html#strategic-objectives">Our Strategy</a>
+                <a href="strategy.html">Our Strategy</a>
                 <a href="resources.html">Annual Report</a>
-                <a href="get-involved.html">Careers</a>
+                <a href="volunteer-partner.html">Careers</a>
               </div>
             </div>
             <div class="global-nav-item">
@@ -242,9 +243,9 @@
             <div class="global-mobile-acc-panel" hidden>
               <a href="about.html">About VWDO</a>
               <a href="about.html#leadership">Leadership &amp; Governance</a>
-              <a href="about.html#strategic-objectives">Our Strategy</a>
+              <a href="strategy.html">Our Strategy</a>
               <a href="resources.html">Annual Report</a>
-              <a href="get-involved.html">Careers</a>
+              <a href="volunteer-partner.html">Careers</a>
             </div>
           </div>
           <div class="global-mobile-acc">
