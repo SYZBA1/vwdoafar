@@ -198,6 +198,17 @@
     /* Tab panels */
     .admin-tab { display: none; }
     .admin-tab.active { display: block; }
+    .admin-icon { width: 17px; height: 17px; flex-shrink: 0; }
+    .admin-btn-icon { display: inline-flex; align-items: center; gap: .45rem; }
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      .admin-sidebar { position: static; width: 100%; height: auto; }
+      .admin-menu { flex-direction: row; flex-wrap: wrap; padding: .75rem; }
+      .admin-main { margin-left: 0; }
+      .admin-topbar { flex-wrap: wrap; height: auto; padding: 1rem; gap: .75rem; }
+      .admin-body { padding: 1.25rem; }
+      .admin-table { display: block; overflow-x: auto; }
+    }
   </style>
 </head>
 <body>
@@ -213,14 +224,15 @@
     </div>
 
     <ul class="admin-menu">
-      <li><a href="#" class="active" onclick="switchAdminTab('tab-overview', this)">📊 Dashboard Overview</a></li>
-      <li><a href="#" onclick="switchAdminTab('tab-projects', this)">📁 Projects Manager (16)</a></li>
-      <li><a href="#" onclick="switchAdminTab('tab-news', this)">📰 News Manager</a></li>
-      <li><a href="#" onclick="switchAdminTab('tab-inquiries', this)">📩 Inquiries &amp; Pledges (24)</a></li>
-      <li><a href="#" onclick="switchAdminTab('tab-resources', this)">📄 Publications &amp; PDFs</a></li>
-      <li><a href="#" onclick="switchAdminTab('tab-tenders', this)">📢 Vacancies &amp; Tenders</a></li>
-      <li><a href="#" onclick="switchAdminTab('tab-counters', this)">🔢 Impact Stat Counters</a></li>
-      <li><a href="#" onclick="switchAdminTab('tab-settings', this)">⚙️ Settings &amp; Roles</a></li>
+      <li><a href="#" class="active" onclick="switchAdminTab('tab-overview', this)"><svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg> Dashboard Overview</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-projects', this)"><svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Projects Manager (16)</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-news', this)"><svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg> News Manager</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-pages', this)"><svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Pages &amp; Governance</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-inquiries', this)"><svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Inquiries &amp; Pledges (24)</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-resources', this)"><svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Publications &amp; PDFs</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-tenders', this)"><svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> Vacancies &amp; Tenders</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-counters', this)"><svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Impact Stat Counters</a></li>
+      <li><a href="#" onclick="switchAdminTab('tab-settings', this)"><svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Settings &amp; Roles</a></li>
     </ul>
 
     <div class="admin-footer-user">
@@ -242,11 +254,13 @@
         <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Voice of Wilderness Developmental Organization · Reg. #2177</span>
       </div>
       <div style="display: flex; align-items: center; gap: 1rem;">
-        <a href="../index.html" class="btn btn-outline btn-sm" target="_blank" style="padding: 0.45rem 1rem;">
-          🌐 View Live Site &rarr;
+        <a href="../index.html" class="btn btn-outline btn-sm admin-btn-icon" target="_blank" style="padding: 0.45rem 1rem;">
+          <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          View Live Site &rarr;
         </a>
-        <button class="btn btn-green btn-sm" onclick="alert('Joomla & Helix database sync is active and operational!')">
-          ⚡ Sync Changes
+        <button class="btn btn-green btn-sm admin-btn-icon" onclick="alert('Joomla & Helix database sync is active and operational!')">
+          <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Sync Changes
         </button>
       </div>
     </header>
@@ -290,7 +304,10 @@
               <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Real-time form submissions from website visitors</span>
             </div>
             <div>
-              <button class="btn-action" onclick="alert('Inquiry log exported to CSV')">📥 Export CSV</button>
+              <button class="btn-action admin-btn-icon" onclick="alert('Inquiry log exported to CSV')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
             </div>
           </div>
 
@@ -515,6 +532,87 @@
         <div id="admin-news-manager"></div>
       </section>
 
+      <!-- TAB: PAGES & GOVERNANCE -->
+      <section id="tab-pages" class="admin-tab">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Live Website Pages, Governance &amp; Portals</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Manage and preview newly launched VWDO editorial pages, child sponsorship, and donor flows</span>
+            </div>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Page / Module</th>
+                <th>Section</th>
+                <th>Key Features</th>
+                <th>Status</th>
+                <th>Preview</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Who We Are</strong></td>
+                <td>About VWDO</td>
+                <td>Hero, 4-slice collage, VWDO at a glance, Partners marquee</td>
+                <td><span class="badge badge-green">Live</span></td>
+                <td><a href="../about.html" target="_blank" class="btn-action">Open Page</a></td>
+              </tr>
+              <tr>
+                <td><strong>Leadership &amp; Governance</strong></td>
+                <td>Governance</td>
+                <td>Photo mosaic, 5-tier org tree, Founder's Message</td>
+                <td><span class="badge badge-green">Live</span></td>
+                <td><a href="../leadership.html" target="_blank" class="btn-action">Open Page</a></td>
+              </tr>
+              <tr>
+                <td><strong>Our Strategy</strong></td>
+                <td>Strategy 2026+</td>
+                <td>5 pastoralist challenges &amp; solutions</td>
+                <td><span class="badge badge-green">Live</span></td>
+                <td><a href="../strategy.html" target="_blank" class="btn-action">Open Page</a></td>
+              </tr>
+              <tr>
+                <td><strong>Sponsor a Child</strong></td>
+                <td>Child Sponsorship</td>
+                <td>Impact counters, 3-step responsive pledge wizard, reports</td>
+                <td><span class="badge badge-green">Live</span></td>
+                <td><a href="../sponsor.html" target="_blank" class="btn-action">Open Page</a></td>
+              </tr>
+              <tr>
+                <td><strong>Volunteers &amp; Partners</strong></td>
+                <td>How to Help</td>
+                <td>Impact grid, testimonials, media &amp; reports</td>
+                <td><span class="badge badge-green">Live</span></td>
+                <td><a href="../volunteer-partner.html" target="_blank" class="btn-action">Open Page</a></td>
+              </tr>
+              <tr>
+                <td><strong>Publications &amp; Reports</strong></td>
+                <td>Transparency</td>
+                <td>2-column annual report layout &amp; PDF downloads</td>
+                <td><span class="badge badge-green">Live</span></td>
+                <td><a href="../resources.html" target="_blank" class="btn-action">Open Page</a></td>
+              </tr>
+              <tr>
+                <td><strong>Where We Work</strong></td>
+                <td>Field Map</td>
+                <td>Interactive Afar &amp; Amhara map &amp; 16 project subpages</td>
+                <td><span class="badge badge-green">Live</span></td>
+                <td><a href="../where-we-work.html" target="_blank" class="btn-action">Open Page</a></td>
+              </tr>
+              <tr>
+                <td><strong>Donate</strong></td>
+                <td>Fundraising</td>
+                <td>Multi-step donation flow &amp; Ethiopian local payment options</td>
+                <td><span class="badge badge-green">Live</span></td>
+                <td><a href="../donate.html" target="_blank" class="btn-action">Open Page</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- TAB 7: SETTINGS -->
       <section id="tab-settings" class="admin-tab">
         <div class="admin-card" style="max-width: 640px;">
@@ -535,7 +633,10 @@
                 <span class="badge badge-gold">Technical Super User</span>
               </div>
             </div>
-            <button class="btn btn-outline btn-sm" onclick="alert('Backup snapshot downloaded')">💾 Download System Backup</button>
+            <button class="btn btn-outline btn-sm admin-btn-icon" onclick="alert('Backup snapshot downloaded')">
+              <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download System Backup
+            </button>
           </div>
         </div>
       </section>
@@ -557,11 +658,6 @@
   </script>
 </body>
 <script>
-fetch('/api/session').then(r=>r.ok?r.json():Promise.reject()).then(session=>{
-  const badge=document.createElement('div');
-  badge.style.cssText='position:fixed;right:1rem;top:1rem;background:#145924;color:white;padding:.55rem .8rem;z-index:9999';
-  badge.textContent=session.role==='admin'?'Administrator':'Staff';
-  document.body.appendChild(badge);
-}).catch(()=>location.href='/login.html');
+fetch('/api/session').then(r=>r.ok?r.json():Promise.reject()).catch(()=>location.href='/login.html');
 </script>
 </html>

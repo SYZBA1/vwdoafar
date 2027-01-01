@@ -297,7 +297,7 @@
     <!-- Sponsorship Pledge Form & Commitment Details -->
     <section id="sponsor-form" class="bg-cloud" style="padding: var(--section-pad-y) 0;">
       <div class="container">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: flex-start;">
+        <div class="vw-spon-form-grid">
           <div>
             <span class="eyebrow eyebrow-terracotta">Our Commitment</span>
             <h2>How Child Sponsorship Works</h2>
@@ -341,49 +341,143 @@
 
           <div>
             <div class="form-box">
-              <span class="badge badge-green" style="margin-bottom: 0.75rem;">Sponsorship Pledge</span>
-              <h3 style="margin-bottom: 0.5rem;">Sponsor a Child Today</h3>
-              <p style="font-size: 0.88rem; color: var(--vw-ink-muted); margin-bottom: 1.5rem;">
-                Fill out the pledge form below. Our sponsorship coordinator will contact you with child matching details and payment options.
+              <span class="badge badge-green" style="margin-bottom: 0.75rem;">3-Step Pledge</span>
+              <h3 style="margin-bottom: 0.35rem;">Sponsor a Child Today</h3>
+              <p style="font-size: 0.88rem; color: var(--vw-ink-muted); margin-bottom: 1.25rem;">
+                Complete 3 quick steps and our sponsorship coordinator will reach out with child matching details.
               </p>
 
-              <form>
-                <div class="form-group">
-                  <label class="form-label">Your Full Name *</label>
-                  <input type="text" class="form-control" required placeholder="Full Name">
+              <div class="vw-spon-steps" aria-label="Sponsorship steps">
+                <div class="vw-spon-step-pill active" data-step-pill="1">1. Support Plan</div>
+                <div class="vw-spon-step-pill" data-step-pill="2">2. Your Info</div>
+                <div class="vw-spon-step-pill" data-step-pill="3">3. Confirm</div>
+              </div>
+
+              <form id="vw-spon-wizard-form">
+                <input type="hidden" id="spon-plan-input" value="Monthly Sponsorship (1 Child)">
+
+                <!-- Step 1 -->
+                <div class="vw-spon-step-panel active" data-step-panel="1">
+                  <div class="vw-spon-choice-grid">
+                    <button type="button" class="vw-spon-choice selected" data-plan="Monthly Sponsorship (1 Child)">
+                      <strong>1 Child · Monthly</strong>
+                      <span>Uniforms, books &amp; feeding</span>
+                    </button>
+                    <button type="button" class="vw-spon-choice" data-plan="Monthly Sponsorship (2 Children)">
+                      <strong>2 Children · Monthly</strong>
+                      <span>Double classroom impact</span>
+                    </button>
+                    <button type="button" class="vw-spon-choice" data-plan="Annual Lump-Sum Sponsorship (1 Child)">
+                      <strong>1 Child · Annual</strong>
+                      <span>Full academic year support</span>
+                    </button>
+                    <button type="button" class="vw-spon-choice" data-plan="Classroom or Hope Center Sponsorship">
+                      <strong>Classroom / Hope Center</strong>
+                      <span>Support a full cohort</span>
+                    </button>
+                  </div>
+                  <div class="vw-spon-wizard-nav">
+                    <button type="button" class="btn btn-green" onclick="setSponStep(2)">Continue &rarr;</button>
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label class="form-label">Email Address *</label>
-                  <input type="email" class="form-control" required placeholder="your.email@example.com">
+
+                <!-- Step 2 -->
+                <div class="vw-spon-step-panel" data-step-panel="2">
+                  <div class="form-group">
+                    <label class="form-label" for="spon-name">Your Full Name *</label>
+                    <input id="spon-name" type="text" class="form-control" required placeholder="Full Name">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="spon-email">Email Address *</label>
+                    <input id="spon-email" type="email" class="form-control" required placeholder="your.email@example.com">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="spon-phone">Phone / WhatsApp *</label>
+                    <input id="spon-phone" type="tel" class="form-control" required placeholder="+251 ... or International">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="spon-country">Country of Residence *</label>
+                    <input id="spon-country" type="text" class="form-control" required placeholder="Country">
+                  </div>
+                  <div class="vw-spon-wizard-nav">
+                    <button type="button" class="btn btn-outline" onclick="setSponStep(1)">&larr; Back</button>
+                    <button type="button" class="btn btn-green" onclick="goSponStep3()">Review &rarr;</button>
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label class="form-label">Phone / WhatsApp *</label>
-                  <input type="tel" class="form-control" required placeholder="+251 ... or International">
+
+                <!-- Step 3 -->
+                <div class="vw-spon-step-panel" data-step-panel="3">
+                  <div class="vw-spon-summary-box" id="spon-summary-box"></div>
+                  <div class="form-group">
+                    <label class="form-label" for="spon-notes">Optional Message or Preference</label>
+                    <textarea id="spon-notes" class="form-control" rows="3" placeholder="Any specific questions or preferences..."></textarea>
+                  </div>
+                  <div class="vw-spon-wizard-nav">
+                    <button type="button" class="btn btn-outline" onclick="setSponStep(2)">&larr; Back</button>
+                    <button type="submit" class="btn btn-green">Submit Sponsorship Pledge</button>
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label class="form-label">Country of Residence *</label>
-                  <input type="text" class="form-control" required placeholder="Country">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Sponsorship Commitment Level</label>
-                  <select class="form-control">
-                    <option>Monthly Sponsorship (1 Child)</option>
-                    <option>Monthly Sponsorship (2 Children)</option>
-                    <option>Annual Lump-Sum Sponsorship (1 Child)</option>
-                    <option>Classroom Sponsorship (Multiple Children)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Special Inquiries or Message</label>
-                  <textarea class="form-control" placeholder="Any specific questions or preferences..."></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Sponsorship Pledge</button>
               </form>
+
+              <div id="spon-success-box" style="display:none;" class="vw-spon-summary-box">
+                <strong>Thank you! Your sponsorship pledge has been recorded.</strong><br>
+                Our VWDO sponsorship coordinator will contact you shortly with matching details and payment options.
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <script>
+      (function () {
+        const choices = document.querySelectorAll('.vw-spon-choice');
+        const planInput = document.getElementById('spon-plan-input');
+        choices.forEach(btn => {
+          btn.addEventListener('click', () => {
+            choices.forEach(c => c.classList.remove('selected'));
+            btn.classList.add('selected');
+            planInput.value = btn.getAttribute('data-plan') || '';
+          });
+        });
+
+        window.setSponStep = function (step) {
+          document.querySelectorAll('.vw-spon-step-panel').forEach(p => {
+            p.classList.toggle('active', Number(p.getAttribute('data-step-panel')) === step);
+          });
+          document.querySelectorAll('.vw-spon-step-pill').forEach(pill => {
+            const n = Number(pill.getAttribute('data-step-pill'));
+            pill.classList.toggle('active', n === step);
+            pill.classList.toggle('done', n < step);
+          });
+        };
+
+        window.goSponStep3 = function () {
+          const name = document.getElementById('spon-name');
+          const email = document.getElementById('spon-email');
+          const phone = document.getElementById('spon-phone');
+          const country = document.getElementById('spon-country');
+          if (!name.value.trim() || !email.value.trim() || !phone.value.trim() || !country.value.trim()) {
+            [name, email, phone, country].forEach(el => { if (!el.value.trim()) el.reportValidity(); });
+            return;
+          }
+          document.getElementById('spon-summary-box').innerHTML =
+            '<strong>Plan:</strong> ' + planInput.value + '<br>' +
+            '<strong>Name:</strong> ' + name.value + '<br>' +
+            '<strong>Email:</strong> ' + email.value + ' · <strong>Country:</strong> ' + country.value;
+          window.setSponStep(3);
+        };
+
+        const form = document.getElementById('vw-spon-wizard-form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            form.style.display = 'none';
+            document.getElementById('spon-success-box').style.display = 'block';
+          });
+        }
+      })();
+    </script>
 
     <!-- News and Features + Media + Reports & Resources (Partner Layout) -->
     <section class="vw-spon-sec">

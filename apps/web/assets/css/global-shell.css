@@ -4653,6 +4653,114 @@ img[src*="venn-approach.svg"]:hover {
   }
 }
 
+/* ═══ RESPONSIVE 3-STEP SPONSORSHIP FORM (sponsor.html) ══════════════════════════════════ */
+.vw-spon-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: flex-start;
+}
+.vw-spon-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  margin-bottom: 1.5rem;
+}
+.vw-spon-step-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .55rem .5rem;
+  font-size: .78rem;
+  font-weight: 700;
+  border-radius: 4px;
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+  text-align: center;
+}
+.vw-spon-step-pill.active {
+  background: var(--vw-green, #29A84A);
+  color: #ffffff;
+  border-color: var(--vw-green, #29A84A);
+}
+.vw-spon-step-pill.done {
+  background: #e8f5ec;
+  color: #145924;
+  border-color: #bbf7d0;
+}
+.vw-spon-step-panel {
+  display: none;
+}
+.vw-spon-step-panel.active {
+  display: block;
+}
+.vw-spon-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+}
+.vw-spon-choice {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .9rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .2s ease, background .2s ease;
+}
+.vw-spon-choice strong {
+  font-size: .92rem;
+  color: #111827;
+}
+.vw-spon-choice span {
+  font-size: .78rem;
+  color: #4b5563;
+}
+.vw-spon-choice.selected {
+  border-color: var(--vw-green, #29A84A);
+  background: #f0fdf4;
+}
+.vw-spon-wizard-nav {
+  display: flex;
+  gap: .75rem;
+  margin-top: 1.25rem;
+}
+.vw-spon-wizard-nav .btn {
+  flex: 1;
+}
+.vw-spon-summary-box {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid var(--vw-green, #29A84A);
+  border-radius: 4px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-size: .88rem;
+  color: #1f2937;
+  line-height: 1.6;
+}
+@media (max-width: 860px) {
+  .vw-spon-form-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+@media (max-width: 520px) {
+  .vw-spon-choice-grid,
+  .vw-spon-steps {
+    grid-template-columns: 1fr;
+  }
+  .vw-spon-wizard-nav {
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 820px) {
   .vw-vp-plan-grid,
   .vw-vp-start-grid,
@@ -4760,11 +4868,6 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .slider-arrow-btn { display: none; }
-
-.global-nav-item:first-child .global-mega-menu {
-  left: 0;
-  transform: none;
-}
 
 @media (max-width: 900px) {
   .hero-mesa {
