@@ -21,6 +21,24 @@ const defaultUsers = {
 const staffUsersFile = path.join(root, "assets", "data", "staff-users.json");
 const staffRequestsFile = path.join(root, "assets", "data", "staff-requests.json");
 const projectsFile = path.join(root, "assets", "data", "projects.json");
+const inquiriesFile = path.join(root, "assets", "data", "inquiries.json");
+const publicationsFile = path.join(root, "assets", "data", "publications.json");
+const noticesFile = path.join(root, "assets", "data", "notices.json");
+const eventsFile = path.join(root, "assets", "data", "events.json");
+const settingsFile = path.join(root, "assets", "data", "site-settings.json");
+
+function readJsonFile(filePath, fallback) {
+  try {
+    if (fs.existsSync(filePath)) return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch {}
+  return fallback;
+}
+function writeJsonFile(filePath, data) {
+  const formatted = JSON.stringify(data, null, 2);
+  fs.writeFileSync(filePath, formatted, "utf8");
+  const distPath = path.join(root, "dist", "assets", "data", path.basename(filePath));
+  if (fs.existsSync(path.dirname(distPath))) fs.writeFileSync(distPath, formatted, "utf8");
+}
 
 function loadStaffUsers() {
   try {
@@ -253,6 +271,129 @@ const server = http.createServer(async (request, response) => {
   } catch {
     response.writeHead(400).end("Bad request");
     return;
+  }
+
+  if (requestUrl.pathname === "/api/inquiries") {
+    const defaultInquiries = [
+      { id: "inq-1", name: "Dr. Maria Lindqvist", org: "Nordic Aid Foundation", category: "Hope Center Grant", source: "donate.html", contact: "maria.l@nordicaid.org", date: "Today, 07:15", status: "New", details: "Interested in funding Phase 2 solar & assistive devices at Hope Center." },
+      { id: "inq-2", name: "David & Sarah Jenkins", org: "Individual Sponsor", category: "Child Sponsorship", source: "sponsor.html", contact: "jenkins.family@gmail.com", date: "Yesterday", status: "Matched", details: "Monthly Sponsorship (2 Children) in Sumu Robi Woreda." },
+      { id: "inq-3", name: "Sumu Robi Youth Union", org: "Afar Regional State", category: "Volunteer & Partner", source: "volunteer-partner.html", contact: "sumurobi.youth@yahoo.com", date: "Nov 18, 2026", status: "Approved", details: "Joint youth mentorship & sports tournament request." },
+      { id: "inq-4", name: "Samuel Hailemariam", org: "Civil Engineer Volunteer", category: "Contact & Audit", source: "contact.html", contact: "shailemariam@gmail.com", date: "Nov 16, 2026", status: "Reviewed", details: "Offered pro-bono WASH pipeline engineering review." }
+    ];
+    if (request.method === "GET") {
+      const session = sessionFor(request);
+      if (!session || !["admin", "staff"].includes(session.role)) { sendJson(response, 401, { error: "Authentication required." }); return; }
+      sendJson(response, 200, readJsonFile(inquiriesFile, defaultInquiries));
+      return;
+    }
+    if (request.method === "POST") {
+      try {
+        const body = await readJson(request);
+        const list = readJsonFile(inquiriesFile, defaultInquiries);
+        list.unshift({
+          id: "inq-" + Date.now(),
+          name: String(body.name || "Website Visitor"),
+          org: String(body.org || body.country || "Supporter"),
+          category: String(body.category || "General Inquiry"),
+          source: String(body.source || "website"),
+          contact: String(body.contact || body.email || "-"),
+          date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+          status: "New",
+          details: String(body.details || "")
+        });
+        writeJsonFile(inquiriesFile, list);
+        sendJson(response, 201, { ok: true });
+      } catch { sendJson(response, 400, { error: "Invalid inquiry." }); }
+      return;
+    }
+    if (request.method === "PUT") {
+      const session = sessionFor(request);
+      if (!session || !["admin", "staff"].includes(session.role)) { sendJson(response, 401, { error: "Authentication required." }); return; }
+      try {
+        const list = await readJson(request);
+        if (!Array.isArray(list)) throw new Error("Expected array");
+        writeJsonFile(inquiriesFile, list);
+        sendJson(response, 200, list);
+      } catch { sendJson(response, 400, { error: "Invalid inquiries payload." }); }
+      return;
+    }
+  }
+
+  if (requestUrl.pathname === "/api/publications") {
+    const defaultPubs = [
+      { id: "pub-1", title: "VWDO Brief Organizational Profile.pdf", category: "Profile / Overview", size: "2.5 MB", date: "Nov 20, 2026", destination: "resources.html", filePath: "assets/pdf/VWDO-Profile-New.pdf", status: "Published Live" },
+      { id: "pub-2", title: "VWDO NGO Website Requirement Form.pdf", category: "Technical Spec", size: "400 KB", date: "Nov 20, 2026", destination: "resources.html", filePath: "assets/pdf/VWDO-Requirement-Form.pdf", status: "Published Live" },
+      { id: "pub-3", title: "VWDO Website Documentation v2.0.pdf", category: "Architecture", size: "12.8 MB", date: "Nov 20, 2026", destination: "sponsor.html", filePath: "assets/pdf/VWDO-Website-Documentation.pdf", status: "Published Live" }
+    ];
+    if (request.method === "GET") { sendJson(response, 200, readJsonFile(publicationsFile, defaultPubs)); return; }
+    const session = sessionFor(request);
+    if (!session || !["admin", "staff"].includes(session.role)) { sendJson(response, 401, { error: "Authentication required." }); return; }
+    if (request.method === "PUT") {
+      try {
+        const list = await readJson(request);
+        writeJsonFile(publicationsFile, list);
+        sendJson(response, 200, list);
+      } catch { sendJson(response, 400, { error: "Invalid publications payload." }); }
+      return;
+    }
+  }
+
+  if (requestUrl.pathname === "/api/notices") {
+    const defaultNotices = [
+      { id: "not-1", type: "Tender", ref: "VWDO-TND-2026/01", title: "Hope Center Phase 2 Assistive Devices & Solar Package", deadline: "Feb 28, 2027", status: "Active Notice", details: "Terms of Reference open for solar power and mobility equipment suppliers." },
+      { id: "not-2", type: "Vacancy", ref: "VWDO-HR-2027/02", title: "WASH Field Engineer — Sumu Robi Woreda", deadline: "Mar 15, 2027", status: "Open", details: "Full-time field engineering role overseeing solar and gravity-fed water pipelines." }
+    ];
+    if (request.method === "GET") { sendJson(response, 200, readJsonFile(noticesFile, defaultNotices)); return; }
+    const session = sessionFor(request);
+    if (!session || !["admin", "staff"].includes(session.role)) { sendJson(response, 401, { error: "Authentication required." }); return; }
+    if (request.method === "PUT") {
+      try {
+        const list = await readJson(request);
+        writeJsonFile(noticesFile, list);
+        sendJson(response, 200, list);
+      } catch { sendJson(response, 400, { error: "Invalid notices payload." }); }
+      return;
+    }
+  }
+
+  if (requestUrl.pathname === "/api/events") {
+    const defaultEvents = [
+      { id: "evt-1", title: "Afar Girls' Education & Dormitory Fundraising Gala", date: "2027-03-20", time: "14:00 EAT", location: "Addis Ababa & Online", category: "Fundraising", description: "Annual gathering of donors and partners supporting the Model Girls' Boarding Dormitory and Komame High School.", image: "assets/img/projects/girls-dormitory-graduates.jpg", showOnHome: true },
+      { id: "evt-2", title: "Hope Center Phase 2 Community Open Day", date: "2027-04-12", time: "09:30 EAT", location: "Sumu Robi Woreda, Afar", category: "Community", description: "Field visit and stakeholder briefing on disability inclusion, physiotherapy, and assistive devices.", image: "assets/img/projects/hope-center-child-afar.jpg", showOnHome: true }
+    ];
+    if (request.method === "GET") { sendJson(response, 200, readJsonFile(eventsFile, defaultEvents)); return; }
+    const session = sessionFor(request);
+    if (!session || !["admin", "staff"].includes(session.role)) { sendJson(response, 401, { error: "Authentication required." }); return; }
+    if (request.method === "PUT") {
+      try {
+        const list = await readJson(request);
+        writeJsonFile(eventsFile, list);
+        sendJson(response, 200, list);
+      } catch { sendJson(response, 400, { error: "Invalid events payload." }); }
+      return;
+    }
+  }
+
+  if (requestUrl.pathname === "/api/site-settings") {
+    const defaultSettings = {
+      counters: { years: "20", schools: "5+", water: "4000+", kg: "1600+" },
+      orgName: "Voice of Wilderness Developmental Organization (VWDO)",
+      regNumber: "2177",
+      contactEmail: "voicewdo@gmail.com",
+      contactPhone: "+251-911-69 55 75",
+      announcement: "Read our latest organizational profile and publications"
+    };
+    if (request.method === "GET") { sendJson(response, 200, readJsonFile(settingsFile, defaultSettings)); return; }
+    const session = sessionFor(request);
+    if (!session || session.role !== "admin") { sendJson(response, 401, { error: "Admin authentication required." }); return; }
+    if (request.method === "PUT") {
+      try {
+        const body = await readJson(request);
+        writeJsonFile(settingsFile, body);
+        sendJson(response, 200, body);
+      } catch { sendJson(response, 400, { error: "Invalid settings payload." }); }
+      return;
+    }
   }
 
   if (requestUrl.pathname === "/api/projects") {

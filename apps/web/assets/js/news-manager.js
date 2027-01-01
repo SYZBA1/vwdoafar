@@ -216,12 +216,24 @@
                       </button>
                     </td>
                     <td style="padding:.65rem;white-space:nowrap;">
-                      <button type="button" data-up="${idx}" ${idx === 0 ? "disabled" : ""} style="padding:.2rem .45rem;cursor:pointer;">↑</button>
-                      <button type="button" data-down="${idx}" ${idx === articles.length - 1 ? "disabled" : ""} style="padding:.2rem .45rem;cursor:pointer;">↓</button>
+                      <div class="admin-icon-actions">
+                        <button type="button" class="btn-icon-only" data-up="${idx}" ${idx === 0 ? "disabled" : ""} title="Move Up" aria-label="Move Up">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                        <button type="button" class="btn-icon-only" data-down="${idx}" ${idx === articles.length - 1 ? "disabled" : ""} title="Move Down" aria-label="Move Down">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                      </div>
                     </td>
                     <td style="padding:.65rem;white-space:nowrap;">
-                      <button type="button" data-edit="${a.slug}" style="padding:.3rem .65rem;cursor:pointer;margin-right:.35rem;">Edit</button>
-                      <button type="button" data-del="${a.slug}" style="padding:.3rem .65rem;cursor:pointer;color:#b91c1c;">Delete</button>
+                      <div class="admin-icon-actions">
+                        <button type="button" class="btn-icon-only" data-edit="${a.slug}" title="Edit Article" aria-label="Edit Article">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </button>
+                        <button type="button" class="btn-icon-only" data-del="${a.slug}" title="Delete Article" aria-label="Delete Article" style="color:#b91c1c;">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 `).join("")}

@@ -2136,9 +2136,51 @@
   `;
   document.head.appendChild(style);
 
+  async function buildHomeEventsSection() {
+    const p = location.pathname;
+    if (p !== "/" && !p.endsWith("/index.html") && p !== "/index.html") return;
+    try {
+      const res = await fetch("/api/events");
+      if (!res.ok) return;
+      const events = (await res.json()).filter(e => e.showOnHome);
+      if (!events.length) return;
+      const sec = document.createElement("section");
+      sec.id = "vwdo-home-events";
+      sec.style.cssText = "background:#f9fafb;padding:3.5rem 0;border-top:1px solid #e5e7eb;";
+      sec.innerHTML = `
+        <div class="container">
+          <div class="vw-ed-header">
+            <span class="vw-ed-bar"></span>
+            <h2 class="vw-ed-title">Upcoming Events</h2>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:1.5rem;">
+            ${events.map(ev => `
+              <article style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.05);display:flex;flex-direction:column;">
+                <img src="${escapeHtml(ev.image || 'assets/img/projects/global-action-week-gaw-1.jpg')}" alt="${escapeHtml(ev.title)}" style="width:100%;height:190px;object-fit:cover;display:block;">
+                <div style="padding:1.25rem;display:flex;flex-direction:column;gap:.45rem;flex:1;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#145924;font-weight:700;">
+                    <span>${escapeHtml(ev.category || 'Event')}</span>
+                    <span>${escapeHtml(ev.date)} · ${escapeHtml(ev.time || '')}</span>
+                  </div>
+                  <h3 style="margin:0;font-size:1.12rem;color:#111827;">${escapeHtml(ev.title)}</h3>
+                  <span style="font-size:.84rem;color:#4b5563;">${escapeHtml(ev.location)}</span>
+                  <p style="margin:.25rem 0 0;font-size:.9rem;color:#4b5563;line-height:1.55;">${escapeHtml(ev.description)}</p>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>`;
+      const partnersSec = document.getElementById("vwdo-partners-section");
+      const main = document.getElementById("main-content") || document.querySelector("main");
+      if (partnersSec && partnersSec.parentNode) partnersSec.parentNode.insertBefore(sec, partnersSec);
+      else if (main) main.appendChild(sec);
+    } catch {}
+  }
+
   replaceExistingShell();
   buildHeader();
   buildPartnersSection();
+  buildHomeEventsSection();
   buildOrgTree();
   buildFounderQuote();
   buildNewsEditorial();

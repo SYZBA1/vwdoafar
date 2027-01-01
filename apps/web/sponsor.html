@@ -470,8 +470,22 @@
 
         const form = document.getElementById('vw-spon-wizard-form');
         if (form) {
-          form.addEventListener('submit', function (e) {
+          form.addEventListener('submit', async function (e) {
             e.preventDefault();
+            try {
+              await fetch('/api/inquiries', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  name: document.getElementById('spon-name').value.trim(),
+                  org: document.getElementById('spon-country').value.trim(),
+                  category: 'Child Sponsorship',
+                  source: 'sponsor.html',
+                  contact: document.getElementById('spon-email').value.trim() + ' / ' + document.getElementById('spon-phone').value.trim(),
+                  details: planInput.value + (document.getElementById('spon-notes').value ? ' — ' + document.getElementById('spon-notes').value : '')
+                })
+              });
+            } catch {}
             form.style.display = 'none';
             document.getElementById('spon-success-box').style.display = 'block';
           });

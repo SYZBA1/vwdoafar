@@ -235,9 +235,93 @@
     .admin-modal-backdrop.open { display: flex; }
     .admin-modal {
       background: #ffffff;
-      width: min(640px, 100%);
+      width: min(680px, 100%);
       max-height: 90vh;
       overflow-y: auto;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      padding: 1.75rem;
+    }
+    .admin-modal .form-group,
+    .admin-card .form-group {
+      display: grid;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+    .admin-modal .form-label,
+    .admin-card .form-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #374151;
+    }
+    .admin-modal .form-control,
+    .admin-card .form-control {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+    .admin-modal .form-control:focus,
+    .admin-card .form-control:focus {
+      outline: none;
+      border-color: var(--vw-green);
+      box-shadow: 0 0 0 3px rgba(41, 168, 74, 0.14);
+    }
+    .admin-form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .admin-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--admin-border);
+      background: #f8faf9;
+    }
+    .admin-pill-btn {
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-pill-btn.active {
+      background: var(--vw-green);
+      color: #ffffff;
+      border-color: var(--vw-green);
+    }
+    .admin-events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+      padding: 1.5rem;
+    }
+    .admin-event-card {
+      border: 1px solid var(--admin-border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .admin-event-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .admin-form-2col { grid-template-columns: 1fr; }
+    }
       border-radius: 10px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
       padding: 1.5rem;
@@ -455,12 +539,35 @@
       <section id="tab-inquiries" class="admin-tab">
         <div class="admin-card">
           <div class="admin-card-header">
-            <h3 style="font-size: 1.1rem; margin: 0;">Full Inquiries &amp; Pledges Log</h3>
-            <button class="btn-action" onclick="alert('Exporting complete database...')">Export Complete Log</button>
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Full Inquiries, Pledges &amp; Activity Log</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">All submissions from contact, child sponsorship, donations, and volunteer/partner forms</span>
+            </div>
+            <button class="btn-action admin-btn-icon" onclick="exportInquiriesCsv()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
           </div>
-          <p style="padding: 1.5rem; color: var(--vw-ink-muted);">
-            All form submissions from <code>contact.html</code>, <code>sponsor.html</code>, and <code>donate.html</code> are synchronized in this verified administrative ledger.
-          </p>
+          <div class="admin-filter-pills" id="inq-filter-pills">
+            <button type="button" class="admin-pill-btn active" onclick="filterInquiries('all', this)">All Activity</button>
+            <button type="button" class="admin-pill-btn" onclick="filterInquiries('Child Sponsorship', this)">Child Sponsorship</button>
+            <button type="button" class="admin-pill-btn" onclick="filterInquiries('Hope Center Grant', this)">Grants &amp; Donations</button>
+            <button type="button" class="admin-pill-btn" onclick="filterInquiries('Volunteer & Partner', this)">Volunteers &amp; Partners</button>
+            <button type="button" class="admin-pill-btn" onclick="filterInquiries('Contact & Audit', this)">Contact &amp; Audit</button>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Applicant / Visitor</th>
+                <th>Category &amp; Source</th>
+                <th>Contact</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-inquiries-tbody"></tbody>
+          </table>
         </div>
       </section>
 
@@ -468,42 +575,24 @@
       <section id="tab-resources" class="admin-tab">
         <div class="admin-card">
           <div class="admin-card-header">
-            <h3 style="font-size: 1.1rem; margin: 0;">Publications &amp; Reports PDF Upload</h3>
-            <button class="btn btn-green btn-sm" onclick="alert('Select PDF file from device...')">+ Upload New Document</button>
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Publications &amp; Reports Manager</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Upload documents and assign their target website destination page</span>
+            </div>
+            <button class="btn btn-green btn-sm" onclick="openPubModal(-1)">+ Upload New Document</button>
           </div>
           <table class="admin-table">
             <thead>
               <tr>
                 <th>Document Name</th>
                 <th>Category</th>
-                <th>File Size</th>
-                <th>Upload Date</th>
+                <th>Destination Page</th>
+                <th>Size / Date</th>
                 <th>Status</th>
+                <th>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><strong>VWDO Brief Organizational Profile.pdf</strong></td>
-                <td>Profile / Overview</td>
-                <td>2.5 MB</td>
-                <td>Nov 20, 2026</td>
-                <td><span class="badge badge-green">Published Live</span></td>
-              </tr>
-              <tr>
-                <td><strong>VWDO NGO Website Requirement Form.pdf</strong></td>
-                <td>Technical Spec</td>
-                <td>400 KB</td>
-                <td>Nov 20, 2026</td>
-                <td><span class="badge badge-green">Published Live</span></td>
-              </tr>
-              <tr>
-                <td><strong>VWDO Website Documentation v2.0.pdf</strong></td>
-                <td>Architecture</td>
-                <td>12.8 MB</td>
-                <td>Nov 20, 2026</td>
-                <td><span class="badge badge-green">Published Live</span></td>
-              </tr>
-            </tbody>
+            <tbody id="admin-pubs-tbody"></tbody>
           </table>
         </div>
       </section>
@@ -512,47 +601,68 @@
       <section id="tab-tenders" class="admin-tab">
         <div class="admin-card">
           <div class="admin-card-header">
-            <h3 style="font-size: 1.1rem; margin: 0;">Procurement Bids &amp; Vacancy Announcements</h3>
-            <button class="btn btn-green btn-sm" onclick="alert('New announcement form...')">+ Announce New Tender/Job</button>
-          </div>
-          <div style="padding: 1.5rem;">
-            <div style="border: 1px solid var(--admin-border); padding: 1.25rem; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
-              <div>
-                <span class="badge badge-gold" style="margin-bottom: 0.5rem;">Active Notice</span>
-                <h4 style="margin: 0.25rem 0;">Hope Center Phase 2 Assistive Devices &amp; Solar Package</h4>
-                <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Ref: VWDO-TND-2026/01 · Status: Terms of Reference in preparation</span>
-              </div>
-              <button class="btn-action">Edit Notice</button>
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Procurement Bids &amp; Vacancy Announcements</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Add, edit, or delete active tenders and job openings</span>
             </div>
+            <button class="btn btn-green btn-sm" onclick="openNoticeModal(-1)">+ Announce New Tender/Job</button>
           </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Type &amp; Ref</th>
+                <th>Announcement Title</th>
+                <th>Deadline</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-notices-tbody"></tbody>
+          </table>
         </div>
       </section>
 
-      <!-- TAB 6: IMPACT COUNTERS -->
+      <!-- TAB 6: IMPACT COUNTERS & UPCOMING EVENTS -->
       <section id="tab-counters" class="admin-tab">
-        <div class="admin-card" style="max-width: 640px;">
+        <div class="admin-card" style="margin-bottom: 1.5rem;">
           <div class="admin-card-header">
-            <h3 style="font-size: 1.1rem; margin: 0;">Homepage Live Impact Counters</h3>
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Homepage Live Impact Counters</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Update verified numbers displayed across the main website</span>
+            </div>
           </div>
-          <div style="padding: 1.75rem;">
-            <div class="form-group">
-              <label class="form-label">Years of Community Service</label>
-              <input type="number" class="form-control" value="20">
+          <div style="padding: 1.5rem;">
+            <div class="admin-form-2col">
+              <div class="form-group">
+                <label class="form-label">Years of Community Service</label>
+                <input id="cnt-years" type="text" class="form-control" value="20">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Schools Constructed</label>
+                <input id="cnt-schools" type="text" class="form-control" value="5+">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Water Supply Beneficiaries</label>
+                <input id="cnt-water" type="text" class="form-control" value="4000+">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kindergarten Graduates</label>
+                <input id="cnt-kg" type="text" class="form-control" value="1600+">
+              </div>
             </div>
-            <div class="form-group">
-              <label class="form-label">Schools Constructed</label>
-              <input type="text" class="form-control" value="5+">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Water Supply Beneficiaries</label>
-              <input type="text" class="form-control" value="4000+">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Kindergarten Graduates</label>
-              <input type="text" class="form-control" value="1600+">
-            </div>
-            <button class="btn btn-green" onclick="alert('Counters successfully updated on live site!')">Save Updated Counters</button>
+            <button type="button" class="btn btn-green btn-sm" onclick="saveCounters()">Save Updated Counters</button>
           </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Upcoming Events Manager</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Create upcoming events and choose whether to feature them on the main website (index.html)</span>
+            </div>
+            <button class="btn btn-green btn-sm" onclick="openEventModal(-1)">+ Add Upcoming Event</button>
+          </div>
+          <div id="admin-events-grid" class="admin-events-grid"></div>
         </div>
       </section>
 
@@ -666,7 +776,7 @@
           </table>
         </div>
 
-        <div class="admin-card">
+        <div class="admin-card" style="margin-bottom: 1.5rem;">
           <div class="admin-card-header">
             <div>
               <h3 style="font-size: 1.1rem; margin: 0;">Active Staff Accounts &amp; Permissions</h3>
@@ -690,12 +800,46 @@
             <tbody id="admin-staff-users-tbody"></tbody>
           </table>
         </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Organization &amp; Admin Settings</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Manage official VWDO contact metadata, announcement bar, and admin credentials</span>
+            </div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <div class="admin-form-2col">
+              <div class="form-group">
+                <label class="form-label">Organization Name</label>
+                <input id="set-org-name" class="form-control" value="Voice of Wilderness Developmental Organization (VWDO)">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Charity Registration No.</label>
+                <input id="set-reg-no" class="form-control" value="2177">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Official Contact Email</label>
+                <input id="set-email" type="email" class="form-control" value="voicewdo@gmail.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Official Phone</label>
+                <input id="set-phone" class="form-control" value="+251-911-69 55 75">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Top Announcement Bar Message</label>
+              <input id="set-announcement" class="form-control" value="Read our latest organizational profile and publications">
+            </div>
+            <button type="button" class="btn btn-green btn-sm" onclick="saveAdminSettings()">Save Organization Settings</button>
+          </div>
+        </div>
       </section>
 
     </div>
   </main>
 
-  <!-- Project Edit Modal -->
+  <!-- Project Edit Modal (with Picture Editing) -->
   <div id="projEditModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Edit Project">
     <div class="admin-modal">
       <div class="admin-modal-head">
@@ -705,14 +849,120 @@
       <form id="projEditForm">
         <input type="hidden" id="pe-index">
         <div class="form-group"><label class="form-label">Project Title *</label><input id="pe-title" class="form-control" required></div>
-        <div class="form-group"><label class="form-label">Region / Location *</label><input id="pe-region" class="form-control" required></div>
-        <div class="form-group"><label class="form-label">Funder / Partner *</label><input id="pe-funder" class="form-control" required></div>
-        <div class="form-group"><label class="form-label">Timeline / Date</label><input id="pe-date" class="form-control"></div>
-        <div class="form-group"><label class="form-label">Status *</label><input id="pe-status" class="form-control" required></div>
+        <div class="admin-form-2col">
+          <div class="form-group"><label class="form-label">Region / Location *</label><input id="pe-region" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Funder / Partner *</label><input id="pe-funder" class="form-control" required></div>
+        </div>
+        <div class="admin-form-2col">
+          <div class="form-group"><label class="form-label">Timeline / Date</label><input id="pe-date" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Status *</label><input id="pe-status" class="form-control" required></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cover Picture (Path / URL or Upload Preview)</label>
+          <div style="display:flex;gap:.75rem;align-items:center;">
+            <img id="pe-cover-preview" src="../assets/img/projects/asgefen-school-exterior.jpg" alt="Cover preview" style="width:76px;height:56px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;flex-shrink:0;">
+            <div style="flex:1;display:grid;gap:.4rem;">
+              <input id="pe-cover" class="form-control" placeholder="assets/img/projects/...">
+              <input type="file" accept="image/*" onchange="previewEditCoverFile(this)" style="font-size:.78rem;">
+            </div>
+          </div>
+        </div>
         <div class="form-group"><label class="form-label">Summary *</label><textarea id="pe-summary" class="form-control" rows="3" required></textarea></div>
         <div style="display:flex;gap:.75rem;justify-content:flex-end;margin-top:1rem;">
           <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('projEditModal')">Cancel</button>
           <button type="submit" class="btn btn-green btn-sm">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Publication Upload Modal (with Destination) -->
+  <div id="pubModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Upload Document">
+    <div class="admin-modal">
+      <div class="admin-modal-head">
+        <h3 id="pubModalTitle" style="margin:0;">Upload Publication / PDF</h3>
+        <button type="button" class="btn-icon-only" onclick="closeModal('pubModal')" aria-label="Close">&times;</button>
+      </div>
+      <form id="pubForm">
+        <input type="hidden" id="pub-index">
+        <div class="form-group"><label class="form-label">Document Title *</label><input id="pub-title" class="form-control" required></div>
+        <div class="admin-form-2col">
+          <div class="form-group"><label class="form-label">Category *</label><input id="pub-cat" class="form-control" value="Annual Report" required></div>
+          <div class="form-group">
+            <label class="form-label">Destination Page *</label>
+            <select id="pub-dest" class="form-control">
+              <option value="resources.html">Publications &amp; Resource Center (resources.html)</option>
+              <option value="sponsor.html">Sponsor a Child Reports (sponsor.html)</option>
+              <option value="volunteer-partner.html">Volunteers &amp; Partners (volunteer-partner.html)</option>
+              <option value="about.html">Who We Are / Annual Report (about.html)</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-form-2col">
+          <div class="form-group"><label class="form-label">PDF File Path / URL *</label><input id="pub-path" class="form-control" value="assets/pdf/VWDO-Profile-New.pdf" required></div>
+          <div class="form-group"><label class="form-label">File Size</label><input id="pub-size" class="form-control" value="1.2 MB"></div>
+        </div>
+        <div style="display:flex;gap:.75rem;justify-content:flex-end;margin-top:1rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('pubModal')">Cancel</button>
+          <button type="submit" class="btn btn-green btn-sm">Save Document</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Vacancy / Tender Modal -->
+  <div id="noticeModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Manage Notice">
+    <div class="admin-modal">
+      <div class="admin-modal-head">
+        <h3 id="noticeModalTitle" style="margin:0;">Announce Tender / Vacancy</h3>
+        <button type="button" class="btn-icon-only" onclick="closeModal('noticeModal')" aria-label="Close">&times;</button>
+      </div>
+      <form id="noticeForm">
+        <input type="hidden" id="not-index">
+        <div class="admin-form-2col">
+          <div class="form-group"><label class="form-label">Type *</label><select id="not-type" class="form-control"><option value="Tender">Tender</option><option value="Vacancy">Vacancy</option></select></div>
+          <div class="form-group"><label class="form-label">Reference Code *</label><input id="not-ref" class="form-control" value="VWDO-2027/01" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Title *</label><input id="not-title" class="form-control" required></div>
+        <div class="admin-form-2col">
+          <div class="form-group"><label class="form-label">Deadline</label><input id="not-deadline" class="form-control" value="Mar 30, 2027"></div>
+          <div class="form-group"><label class="form-label">Status</label><input id="not-status" class="form-control" value="Active Notice"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Details</label><textarea id="not-details" class="form-control" rows="2"></textarea></div>
+        <div style="display:flex;gap:.75rem;justify-content:flex-end;margin-top:1rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('noticeModal')">Cancel</button>
+          <button type="submit" class="btn btn-green btn-sm">Save Announcement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upcoming Event Modal -->
+  <div id="eventModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Manage Event">
+    <div class="admin-modal">
+      <div class="admin-modal-head">
+        <h3 id="eventModalTitle" style="margin:0;">Add Upcoming Event</h3>
+        <button type="button" class="btn-icon-only" onclick="closeModal('eventModal')" aria-label="Close">&times;</button>
+      </div>
+      <form id="eventForm">
+        <input type="hidden" id="evt-index">
+        <div class="form-group"><label class="form-label">Event Title *</label><input id="evt-title" class="form-control" required></div>
+        <div class="admin-form-2col">
+          <div class="form-group"><label class="form-label">Date *</label><input id="evt-date" type="date" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Time</label><input id="evt-time" class="form-control" value="10:00 EAT"></div>
+        </div>
+        <div class="admin-form-2col">
+          <div class="form-group"><label class="form-label">Location *</label><input id="evt-location" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Category</label><input id="evt-category" class="form-control" value="Community Event"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Cover Image Path</label><input id="evt-image" class="form-control" value="assets/img/projects/global-action-week-gaw-1.jpg"></div>
+        <div class="form-group"><label class="form-label">Description *</label><textarea id="evt-desc" class="form-control" rows="2" required></textarea></div>
+        <label style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:700;cursor:pointer;margin-bottom:.75rem;">
+          <input id="evt-home" type="checkbox" checked> Place this event on the main website (index.html)
+        </label>
+        <div style="display:flex;gap:.75rem;justify-content:flex-end;margin-top:1rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('eventModal')">Cancel</button>
+          <button type="submit" class="btn btn-green btn-sm">Save Event</button>
         </div>
       </form>
     </div>
@@ -800,31 +1050,55 @@
       renderAdminProjects();
     }
 
+    window.previewEditCoverFile = function (input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        document.getElementById('pe-cover').value = ev.target.result;
+        document.getElementById('pe-cover-preview').src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
     window.openProjectModal = function (idx) {
       document.getElementById('pe-index').value = idx;
-      const p = idx >= 0 ? adminProjects[idx] : { title: '', region: '', funder: '', date: '2026–Present', status: 'Active', summary: '' };
+      const p = idx >= 0 ? adminProjects[idx] : { title: '', region: '', funder: '', date: '2026–Present', status: 'Active', coverPhoto: 'assets/img/projects/asgefen-school-exterior.jpg', summary: '' };
       document.getElementById('projModalTitle').textContent = idx >= 0 ? 'Edit Project: ' + p.title : 'Add New Project';
       document.getElementById('pe-title').value = p.title || '';
       document.getElementById('pe-region').value = p.region || '';
       document.getElementById('pe-funder').value = p.funder || '';
       document.getElementById('pe-date').value = p.date || '';
       document.getElementById('pe-status').value = p.status || '';
+      const cover = p.coverPhoto || (p.gallery && p.gallery[0]) || 'assets/img/projects/asgefen-school-exterior.jpg';
+      document.getElementById('pe-cover').value = cover;
+      document.getElementById('pe-cover-preview').src = cover.startsWith('data:') || cover.startsWith('http') ? cover : '../' + cover;
       document.getElementById('pe-summary').value = p.summary || '';
       document.getElementById('projEditModal').classList.add('open');
     };
+
+    document.getElementById('pe-cover').addEventListener('input', function () {
+      const val = this.value.trim();
+      if (val) document.getElementById('pe-cover-preview').src = val.startsWith('data:') || val.startsWith('http') ? val : '../' + val;
+    });
 
     document.getElementById('projEditForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       const idx = Number(document.getElementById('pe-index').value);
       const title = document.getElementById('pe-title').value.trim();
       const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const coverPhoto = document.getElementById('pe-cover').value.trim() || 'assets/img/projects/asgefen-school-exterior.jpg';
+      const existingGallery = idx >= 0 && Array.isArray(adminProjects[idx].gallery) ? [...adminProjects[idx].gallery] : [];
+      if (coverPhoto && !existingGallery.includes(coverPhoto)) existingGallery.unshift(coverPhoto);
       const updated = {
-        ...(idx >= 0 ? adminProjects[idx] : { slug, category: 'afar', badgeType: 'green', coverPhoto: 'assets/img/projects/asgefen-school-exterior.jpg', gallery: ['assets/img/projects/asgefen-school-exterior.jpg'] }),
+        ...(idx >= 0 ? adminProjects[idx] : { slug, category: 'afar', badgeType: 'green' }),
         title,
         region: document.getElementById('pe-region').value.trim(),
         funder: document.getElementById('pe-funder').value.trim(),
         date: document.getElementById('pe-date').value.trim(),
         status: document.getElementById('pe-status').value.trim(),
+        coverPhoto,
+        gallery: existingGallery,
         summary: document.getElementById('pe-summary').value.trim()
       };
       if (idx >= 0) adminProjects[idx] = updated; else adminProjects.unshift(updated);
@@ -950,8 +1224,306 @@
       loadStaffManagement();
     };
 
+    const ICONS = {
+      edit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+      del: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
+      view: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+      open: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+      check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>'
+    };
+
+    /* ── INQUIRIES & PLEDGES LOG ── */
+    let adminInquiries = [];
+    let inqFilter = 'all';
+    async function loadInquiries() {
+      try {
+        const r = await fetch('/api/inquiries');
+        if (r.ok) adminInquiries = await r.json();
+        renderInquiries();
+      } catch {}
+    }
+    window.filterInquiries = function (cat, btn) {
+      inqFilter = cat;
+      document.querySelectorAll('#inq-filter-pills .admin-pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderInquiries();
+    };
+    function renderInquiries() {
+      const tbody = document.getElementById('admin-inquiries-tbody');
+      if (!tbody) return;
+      const rows = inqFilter === 'all' ? adminInquiries : adminInquiries.filter(i => i.category === inqFilter);
+      tbody.innerHTML = rows.map((item, idx) => `
+        <tr>
+          <td><strong>${item.name}</strong><br><small>${item.org || ''}</small></td>
+          <td><span class="badge badge-green">${item.category}</span><br><small style="color:#6b7280;">via ${item.source}</small></td>
+          <td>${item.contact}</td>
+          <td>${item.date}</td>
+          <td><span class="badge ${item.status === 'New' ? 'badge-gold' : 'badge-green'}">${item.status}</span></td>
+          <td>
+            <div class="admin-icon-actions">
+              <button type="button" class="btn-icon-only" title="View Details" onclick="alert(${JSON.stringify((item.name + ' (' + item.category + '): ' + (item.details || 'No extra notes')))})">${ICONS.view}</button>
+              <button type="button" class="btn-icon-only" title="Mark Reviewed" onclick="markInquiryReviewed('${item.id}')">${ICONS.check}</button>
+              <button type="button" class="btn-icon-only" title="Delete Entry" style="color:#b91c1c;" onclick="deleteInquiry('${item.id}')">${ICONS.del}</button>
+            </div>
+          </td>
+        </tr>`).join('') || '<tr><td colspan="6" style="color:var(--vw-ink-muted);">No matching activity records found.</td></tr>';
+    }
+    window.markInquiryReviewed = async function (id) {
+      adminInquiries = adminInquiries.map(i => i.id === id ? { ...i, status: 'Reviewed' } : i);
+      await fetch('/api/inquiries', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(adminInquiries) });
+      renderInquiries();
+    };
+    window.deleteInquiry = async function (id) {
+      adminInquiries = adminInquiries.filter(i => i.id !== id);
+      await fetch('/api/inquiries', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(adminInquiries) });
+      renderInquiries();
+    };
+    window.exportInquiriesCsv = function () {
+      const csv = ['Name,Organization,Category,Source,Contact,Date,Status'].concat(adminInquiries.map(i => `"${i.name}","${i.org}","${i.category}","${i.source}","${i.contact}","${i.date}","${i.status}"`)).join('\n');
+      const a = document.createElement('a');
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      a.download = 'vwdo-inquiries-log.csv';
+      a.click();
+    };
+
+    /* ── PUBLICATIONS & DESTINATION ── */
+    let adminPubs = [];
+    async function loadPublications() {
+      try { const r = await fetch('/api/publications'); if (r.ok) { adminPubs = await r.json(); renderPublications(); } } catch {}
+    }
+    function renderPublications() {
+      const tbody = document.getElementById('admin-pubs-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = adminPubs.map((p, idx) => `
+        <tr>
+          <td><strong>${p.title}</strong></td>
+          <td>${p.category}</td>
+          <td><span class="badge badge-sand">${p.destination || 'resources.html'}</span></td>
+          <td>${p.size} · <small>${p.date}</small></td>
+          <td><span class="badge badge-green">${p.status}</span></td>
+          <td>
+            <div class="admin-icon-actions">
+              <button type="button" class="btn-icon-only" title="Edit Document" onclick="openPubModal(${idx})">${ICONS.edit}</button>
+              <a class="btn-icon-only" href="../${p.destination || 'resources.html'}" target="_blank" title="Open Destination Page">${ICONS.open}</a>
+              <button type="button" class="btn-icon-only" title="Delete Document" style="color:#b91c1c;" onclick="deletePub(${idx})">${ICONS.del}</button>
+            </div>
+          </td>
+        </tr>`).join('');
+    }
+    window.openPubModal = function (idx) {
+      document.getElementById('pub-index').value = idx;
+      const p = idx >= 0 ? adminPubs[idx] : { title: '', category: 'Annual Report', destination: 'resources.html', filePath: 'assets/pdf/VWDO-Profile-New.pdf', size: '1.2 MB' };
+      document.getElementById('pubModalTitle').textContent = idx >= 0 ? 'Edit Document' : 'Upload Publication / PDF';
+      document.getElementById('pub-title').value = p.title;
+      document.getElementById('pub-cat').value = p.category;
+      document.getElementById('pub-dest').value = p.destination || 'resources.html';
+      document.getElementById('pub-path').value = p.filePath || '';
+      document.getElementById('pub-size').value = p.size || '1.0 MB';
+      document.getElementById('pubModal').classList.add('open');
+    };
+    document.getElementById('pubForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById('pub-index').value);
+      const item = {
+        id: idx >= 0 ? adminPubs[idx].id : 'pub-' + Date.now(),
+        title: document.getElementById('pub-title').value.trim(),
+        category: document.getElementById('pub-cat').value.trim(),
+        destination: document.getElementById('pub-dest').value,
+        filePath: document.getElementById('pub-path').value.trim(),
+        size: document.getElementById('pub-size').value.trim(),
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        status: 'Published Live'
+      };
+      if (idx >= 0) adminPubs[idx] = item; else adminPubs.unshift(item);
+      await fetch('/api/publications', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(adminPubs) });
+      renderPublications();
+      closeModal('pubModal');
+    });
+    window.deletePub = async function (idx) {
+      adminPubs.splice(idx, 1);
+      await fetch('/api/publications', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(adminPubs) });
+      renderPublications();
+    };
+
+    /* ── VACANCIES & TENDERS ── */
+    let adminNotices = [];
+    async function loadNotices() {
+      try { const r = await fetch('/api/notices'); if (r.ok) { adminNotices = await r.json(); renderNotices(); } } catch {}
+    }
+    function renderNotices() {
+      const tbody = document.getElementById('admin-notices-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = adminNotices.map((n, idx) => `
+        <tr>
+          <td><span class="badge ${n.type === 'Tender' ? 'badge-gold' : 'badge-green'}">${n.type}</span><br><small>${n.ref}</small></td>
+          <td><strong>${n.title}</strong><br><small style="color:#6b7280;">${n.details || ''}</small></td>
+          <td>${n.deadline}</td>
+          <td><span class="badge badge-green">${n.status}</span></td>
+          <td>
+            <div class="admin-icon-actions">
+              <button type="button" class="btn-icon-only" title="Edit Notice" onclick="openNoticeModal(${idx})">${ICONS.edit}</button>
+              <button type="button" class="btn-icon-only" title="Delete Notice" style="color:#b91c1c;" onclick="deleteNotice(${idx})">${ICONS.del}</button>
+            </div>
+          </td>
+        </tr>`).join('');
+    }
+    window.openNoticeModal = function (idx) {
+      document.getElementById('not-index').value = idx;
+      const n = idx >= 0 ? adminNotices[idx] : { type: 'Tender', ref: 'VWDO-2027/01', title: '', deadline: 'Mar 30, 2027', status: 'Active Notice', details: '' };
+      document.getElementById('noticeModalTitle').textContent = idx >= 0 ? 'Edit Announcement' : 'Announce Tender / Vacancy';
+      document.getElementById('not-type').value = n.type;
+      document.getElementById('not-ref').value = n.ref;
+      document.getElementById('not-title').value = n.title;
+      document.getElementById('not-deadline').value = n.deadline;
+      document.getElementById('not-status').value = n.status;
+      document.getElementById('not-details').value = n.details || '';
+      document.getElementById('noticeModal').classList.add('open');
+    };
+    document.getElementById('noticeForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById('not-index').value);
+      const item = {
+        id: idx >= 0 ? adminNotices[idx].id : 'not-' + Date.now(),
+        type: document.getElementById('not-type').value,
+        ref: document.getElementById('not-ref').value.trim(),
+        title: document.getElementById('not-title').value.trim(),
+        deadline: document.getElementById('not-deadline').value.trim(),
+        status: document.getElementById('not-status').value.trim(),
+        details: document.getElementById('not-details').value.trim()
+      };
+      if (idx >= 0) adminNotices[idx] = item; else adminNotices.unshift(item);
+      await fetch('/api/notices', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(adminNotices) });
+      renderNotices();
+      closeModal('noticeModal');
+    });
+    window.deleteNotice = async function (idx) {
+      adminNotices.splice(idx, 1);
+      await fetch('/api/notices', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(adminNotices) });
+      renderNotices();
+    };
+
+    /* ── UPCOMING EVENTS & MAIN SITE PLACEMENT ── */
+    let adminEvents = [];
+    async function loadEvents() {
+      try { const r = await fetch('/api/events'); if (r.ok) { adminEvents = await r.json(); renderEvents(); } } catch {}
+    }
+    function renderEvents() {
+      const grid = document.getElementById('admin-events-grid');
+      if (!grid) return;
+      grid.innerHTML = adminEvents.map((ev, idx) => `
+        <div class="admin-event-card">
+          <img src="../${ev.image || 'assets/img/projects/global-action-week-gaw-1.jpg'}" alt="${ev.title}">
+          <div style="padding:1rem;display:flex;flex-direction:column;gap:.45rem;flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;">
+              <span class="badge badge-green">${ev.category}</span>
+              <span style="font-size:.78rem;color:#6b7280;font-weight:700;">${ev.date}</span>
+            </div>
+            <strong style="font-size:.98rem;color:#111827;">${ev.title}</strong>
+            <span style="font-size:.8rem;color:#4b5563;">${ev.location} · ${ev.time}</span>
+            <p style="font-size:.82rem;color:#6b7280;margin:.25rem 0;flex:1;">${ev.description}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:.65rem;border-top:1px solid #e5e7eb;">
+              <label style="display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;cursor:pointer;color:${ev.showOnHome ? '#145924' : '#6b7280'};">
+                <input type="checkbox" ${ev.showOnHome ? 'checked' : ''} onchange="toggleEventHome(${idx})"> On Main Site
+              </label>
+              <div class="admin-icon-actions">
+                <button type="button" class="btn-icon-only" title="Edit Event" onclick="openEventModal(${idx})">${ICONS.edit}</button>
+                <button type="button" class="btn-icon-only" title="Delete Event" style="color:#b91c1c;" onclick="deleteEvent(${idx})">${ICONS.del}</button>
+              </div>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+    window.openEventModal = function (idx) {
+      document.getElementById('evt-index').value = idx;
+      const ev = idx >= 0 ? adminEvents[idx] : { title: '', date: '2027-04-15', time: '10:00 EAT', location: 'Addis Ababa / Afar', category: 'Community Event', image: 'assets/img/projects/global-action-week-gaw-1.jpg', description: '', showOnHome: true };
+      document.getElementById('eventModalTitle').textContent = idx >= 0 ? 'Edit Event' : 'Add Upcoming Event';
+      document.getElementById('evt-title').value = ev.title;
+      document.getElementById('evt-date').value = ev.date;
+      document.getElementById('evt-time').value = ev.time;
+      document.getElementById('evt-location').value = ev.location;
+      document.getElementById('evt-category').value = ev.category;
+      document.getElementById('evt-image').value = ev.image;
+      document.getElementById('evt-desc').value = ev.description;
+      document.getElementById('evt-home').checked = Boolean(ev.showOnHome);
+      document.getElementById('eventModal').classList.add('open');
+    };
+    document.getElementById('eventForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById('evt-index').value);
+      const item = {
+        id: idx >= 0 ? adminEvents[idx].id : 'evt-' + Date.now(),
+        title: document.getElementById('evt-title').value.trim(),
+        date: document.getElementById('evt-date').value,
+        time: document.getElementById('evt-time').value.trim(),
+        location: document.getElementById('evt-location').value.trim(),
+        category: document.getElementById('evt-category').value.trim(),
+        image: document.getElementById('evt-image').value.trim(),
+        description: document.getElementById('evt-desc').value.trim(),
+        showOnHome: document.getElementById('evt-home').checked
+      };
+      if (idx >= 0) adminEvents[idx] = item; else adminEvents.unshift(item);
+      await fetch('/api/events', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(adminEvents) });
+      renderEvents();
+      closeModal('eventModal');
+    });
+    window.toggleEventHome = async function (idx) {
+      adminEvents[idx].showOnHome = !adminEvents[idx].showOnHome;
+      await fetch('/api/events', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(adminEvents) });
+      renderEvents();
+    };
+    window.deleteEvent = async function (idx) {
+      adminEvents.splice(idx, 1);
+      await fetch('/api/events', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(adminEvents) });
+      renderEvents();
+    };
+
+    /* ── COUNTERS & ORGANIZATION SETTINGS ── */
+    let siteSettings = {};
+    async function loadSiteSettings() {
+      try {
+        const r = await fetch('/api/site-settings');
+        if (!r.ok) return;
+        siteSettings = await r.json();
+        if (siteSettings.counters) {
+          document.getElementById('cnt-years').value = siteSettings.counters.years || '20';
+          document.getElementById('cnt-schools').value = siteSettings.counters.schools || '5+';
+          document.getElementById('cnt-water').value = siteSettings.counters.water || '4000+';
+          document.getElementById('cnt-kg').value = siteSettings.counters.kg || '1600+';
+        }
+        document.getElementById('set-org-name').value = siteSettings.orgName || '';
+        document.getElementById('set-reg-no').value = siteSettings.regNumber || '2177';
+        document.getElementById('set-email').value = siteSettings.contactEmail || 'voicewdo@gmail.com';
+        document.getElementById('set-phone').value = siteSettings.contactPhone || '+251-911-69 55 75';
+        document.getElementById('set-announcement').value = siteSettings.announcement || '';
+      } catch {}
+    }
+    window.saveCounters = async function () {
+      siteSettings.counters = {
+        years: document.getElementById('cnt-years').value.trim(),
+        schools: document.getElementById('cnt-schools').value.trim(),
+        water: document.getElementById('cnt-water').value.trim(),
+        kg: document.getElementById('cnt-kg').value.trim()
+      };
+      await fetch('/api/site-settings', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(siteSettings) });
+      alert('Impact counters saved!');
+    };
+    window.saveAdminSettings = async function () {
+      siteSettings.orgName = document.getElementById('set-org-name').value.trim();
+      siteSettings.regNumber = document.getElementById('set-reg-no').value.trim();
+      siteSettings.contactEmail = document.getElementById('set-email').value.trim();
+      siteSettings.contactPhone = document.getElementById('set-phone').value.trim();
+      siteSettings.announcement = document.getElementById('set-announcement').value.trim();
+      await fetch('/api/site-settings', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(siteSettings) });
+      alert('Organization & Admin settings saved!');
+    };
+
     loadAdminProjects();
     loadStaffManagement();
+    loadInquiries();
+    loadPublications();
+    loadNotices();
+    loadEvents();
+    loadSiteSettings();
   </script>
 </body>
 <script>
