@@ -1,0 +1,46 @@
+[
+  {
+    "id": "inq-1",
+    "name": "Dr. Maria Lindqvist",
+    "org": "Nordic Aid Foundation",
+    "category": "Hope Center Grant",
+    "source": "donate.html",
+    "contact": "maria.l@nordicaid.org",
+    "date": "Today, 07:15",
+    "status": "Reviewed",
+    "details": "Interested in funding Phase 2 solar & assistive devices at Hope Center."
+  },
+  {
+    "id": "inq-2",
+    "name": "David & Sarah Jenkins",
+    "org": "Individual Sponsor",
+    "category": "Child Sponsorship",
+    "source": "sponsor.html",
+    "contact": "jenkins.family@gmail.com",
+    "date": "Yesterday",
+    "status": "Matched",
+    "details": "Monthly Sponsorship (2 Children) in Sumu Robi Woreda."
+  },
+  {
+    "id": "inq-3",
+    "name": "Sumu Robi Youth Union",
+    "org": "Afar Regional State",
+    "category": "Volunteer & Partner",
+    "source": "volunteer-partner.html",
+    "contact": "sumurobi.youth@yahoo.com",
+    "date": "Nov 18, 2026",
+    "status": "Approved",
+    "details": "Joint youth mentorship & sports tournament request."
+  },
+  {
+    "id": "inq-4",
+    "name": "Samuel Hailemariam",
+    "org": "Civil Engineer Volunteer",
+    "category": "Contact & Audit",
+    "source": "contact.html",
+    "contact": "shailemariam@gmail.com",
+    "date": "Nov 16, 2026",
+    "status": "Reviewed",
+    "details": "Offered pro-bono WASH pipeline engineering review."
+  }
+]

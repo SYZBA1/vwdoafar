@@ -1,0 +1,24 @@
+[
+  {
+    "id": "evt-1",
+    "title": "Afar Girls' Education & Dormitory Fundraising Gala",
+    "date": "2027-03-20",
+    "time": "14:00 EAT",
+    "location": "Addis Ababa & Online",
+    "category": "Fundraising",
+    "description": "Annual gathering of donors and partners supporting the Model Girls' Boarding Dormitory and Komame High School.",
+    "image": "assets/img/projects/girls-dormitory-graduates.jpg",
+    "showOnHome": true
+  },
+  {
+    "id": "evt-2",
+    "title": "Hope Center Phase 2 Community Open Day",
+    "date": "2027-04-12",
+    "time": "09:30 EAT",
+    "location": "Sumu Robi Woreda, Afar",
+    "category": "Community",
+    "image": "assets/img/projects/hope-center-child-afar.jpg",
+    "description": "Field visit and stakeholder briefing on disability inclusion, physiotherapy, and assistive devices.",
+    "showOnHome": true
+  }
+]

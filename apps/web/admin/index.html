@@ -319,6 +319,44 @@
       object-fit: cover;
       display: block;
     }
+    .admin-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+    .admin-quick-card {
+      background: #ffffff;
+      border: 1px solid var(--admin-border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .admin-quick-card:hover {
+      border-color: var(--vw-green);
+      transform: translateY(-2px);
+    }
+    .admin-quick-card strong { font-size: 0.9rem; color: #111827; }
+    .admin-quick-card span { font-size: 0.76rem; color: #6b7280; }
+    .admin-sync-toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #145924;
+      color: #ffffff;
+      padding: 0.65rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 3000;
+      display: none;
+    }
     @media (max-width: 640px) {
       .admin-form-2col { grid-template-columns: 1fr; }
     }
@@ -399,17 +437,20 @@
     <!-- Topbar -->
     <header class="admin-topbar">
       <div>
-        <h2 style="font-size: 1.25rem; margin: 0;">Organization Management Hub</h2>
+        <h2 id="admin-hub-title" style="font-size: 1.25rem; margin: 0;">Organization Management Hub</h2>
         <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Voice of Wilderness Developmental Organization · Reg. #2177</span>
       </div>
-      <div style="display: flex; align-items: center; gap: 1rem;">
-        <a href="../index.html" class="btn btn-outline btn-sm admin-btn-icon" target="_blank" style="padding: 0.45rem 1rem;">
+      <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+        <button type="button" id="admin-lang-btn" class="btn btn-outline btn-sm" onclick="toggleAdminLang()" style="padding: 0.45rem 0.85rem; font-weight: 700;">
+          አማርኛ / EN
+        </button>
+        <a href="../index.html" class="btn btn-outline btn-sm admin-btn-icon" target="_blank" style="padding: 0.45rem 0.95rem;">
           <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          View Live Site &rarr;
+          <span data-i18n="liveSite">View Live Site</span> &rarr;
         </a>
-        <button class="btn btn-green btn-sm admin-btn-icon" onclick="alert('Joomla & Helix database sync is active and operational!')">
+        <button type="button" id="admin-sync-btn" class="btn btn-green btn-sm admin-btn-icon" onclick="syncAllChanges()">
           <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-          Sync Changes
+          <span data-i18n="syncBtn">Sync Changes</span>
         </button>
       </div>
     </header>
@@ -419,7 +460,7 @@
       <!-- TAB 1: OVERVIEW -->
       <section id="tab-overview" class="admin-tab active">
         <!-- Stat Grid -->
-        <div class="admin-stat-grid" style="margin-bottom: 2rem;">
+        <div class="admin-stat-grid" style="margin-bottom: 1.5rem;">
           <div class="admin-stat-card">
             <span style="font-size: 0.8rem; font-weight: 700; color: var(--vw-green); text-transform: uppercase;">Active Projects</span>
             <div class="stat-val">16</div>
@@ -443,6 +484,42 @@
             <div class="stat-val">20</div>
             <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Serving Afar &amp; Amhara since 2006</span>
           </div>
+        </div>
+
+        <!-- Compact Website Quick-Manage Grid -->
+        <div class="admin-quick-grid">
+          <button type="button" class="admin-quick-card" onclick="jumpToTab('tab-projects')">
+            <strong>Projects Portfolio</strong>
+            <span>16 Projects · Edit &amp; Photos</span>
+          </button>
+          <button type="button" class="admin-quick-card" onclick="jumpToTab('tab-news')">
+            <strong>News &amp; Press</strong>
+            <span>Articles &amp; Stories</span>
+          </button>
+          <button type="button" class="admin-quick-card" onclick="jumpToTab('tab-pages')">
+            <strong>Website Pages</strong>
+            <span>About, Strategy, Leadership</span>
+          </button>
+          <button type="button" class="admin-quick-card" onclick="jumpToTab('tab-inquiries')">
+            <strong>Inquiries &amp; Pledges</strong>
+            <span>Sponsors, Donors, Contact</span>
+          </button>
+          <button type="button" class="admin-quick-card" onclick="jumpToTab('tab-resources')">
+            <strong>Publications &amp; PDFs</strong>
+            <span>Reports &amp; Page Destinations</span>
+          </button>
+          <button type="button" class="admin-quick-card" onclick="jumpToTab('tab-tenders')">
+            <strong>Vacancies &amp; Tenders</strong>
+            <span>Bids &amp; Job Openings</span>
+          </button>
+          <button type="button" class="admin-quick-card" onclick="jumpToTab('tab-counters')">
+            <strong>Counters &amp; Events</strong>
+            <span>Stats &amp; Main Site Events</span>
+          </button>
+          <button type="button" class="admin-quick-card" onclick="jumpToTab('tab-settings')">
+            <strong>Roles &amp; Admin Settings</strong>
+            <span>Staff Access &amp; Password</span>
+          </button>
         </div>
 
         <!-- Recent Inquiries Table -->
@@ -834,10 +911,51 @@
             <button type="button" class="btn btn-green btn-sm" onclick="saveAdminSettings()">Save Organization Settings</button>
           </div>
         </div>
+
+        <div class="admin-card" style="margin-top: 1.5rem;">
+          <div class="admin-card-header">
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Change My Password</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Update your login password for this account</span>
+            </div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <form id="admin-change-pwd-form" class="admin-form-2col">
+              <div class="form-group">
+                <label class="form-label">Current Password *</label>
+                <input id="cp-current" type="password" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">New Password (min 6 chars) *</label>
+                <input id="cp-new" type="password" class="form-control" required minlength="6">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <button type="submit" class="btn btn-green btn-sm">Update Password</button>
+              </div>
+            </form>
+          </div>
+        </div>
       </section>
 
     </div>
   </main>
+
+  <div id="admin-sync-toast" class="admin-sync-toast"></div>
+
+  <!-- Staff Credentials Email Modal -->
+  <div id="staffMailModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Send Staff Credentials">
+    <div class="admin-modal">
+      <div class="admin-modal-head">
+        <h3 style="margin:0;">Staff Account Activated — Send Credentials</h3>
+        <button type="button" class="btn-icon-only" onclick="closeModal('staffMailModal')" aria-label="Close">&times;</button>
+      </div>
+      <div id="staff-mail-preview" style="background:#f8faf9;border:1px solid #dce4df;border-radius:8px;padding:1rem;font-size:.88rem;line-height:1.65;margin-bottom:1rem;"></div>
+      <div style="display:flex;gap:.75rem;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="copyStaffCreds()">Copy Credentials</button>
+        <a id="staff-mailto-link" href="#" class="btn btn-green btn-sm">Send Email via admin@vwdoafar.org</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Project Edit Modal (with Picture Editing) -->
   <div id="projEditModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Edit Project">
@@ -1149,6 +1267,52 @@
       renderPhotoList(idx);
     };
 
+    function showToast(msg) {
+      const t = document.getElementById('admin-sync-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    function jumpToTab(tabId) {
+      const link = Array.from(document.querySelectorAll('.admin-menu a')).find(a => (a.getAttribute('onclick') || '').includes(tabId));
+      switchAdminTab(tabId, link || null);
+    }
+
+    window.syncAllChanges = async function () {
+      try {
+        const r = await fetch('/api/sync', { method: 'POST' });
+        const d = await r.json();
+        await Promise.all([loadAdminProjects(), loadStaffManagement(), loadInquiries(), loadPublications(), loadNotices(), loadEvents(), loadSiteSettings()]);
+        showToast('All website data synced at ' + (d.syncedAt || new Date().toLocaleTimeString()));
+      } catch {
+        showToast('Sync completed locally.');
+      }
+    };
+
+    let adminLang = 'en';
+    const ADMIN_I18N = {
+      en: { hub: 'Organization Management Hub', liveSite: 'View Live Site', syncBtn: 'Sync Changes', nav: ['Dashboard Overview','Projects Manager (16)','News Manager','Pages & Governance','Inquiries & Pledges (24)','Publications & PDFs','Vacancies & Tenders','Impact Stat Counters','Settings & Roles'] },
+      am: { hub: 'የድርጅት አስተዳደር ማዕከል', liveSite: 'ዋናውን ድረ-ገጽ ይመልከቱ', syncBtn: 'ለውጦችን አስቀምጥ/አመሳስል', nav: ['ዋና ዳሽቦርድ','የፕሮጀክቶች አስተዳደር (16)','የዜና አስተዳደር','ገጾች እና አስተዳደር','ጥያቄዎች እና ቃል ኪዳኖች (24)','ህትመቶች እና PDF','ክፍት የስራ ቦታዎች እና ጨረታ','የውጤት ቆጣሪዎች እና ዝግጅቶች','ቅንብሮች እና ሚናዎች'] }
+    };
+    window.toggleAdminLang = function () {
+      adminLang = adminLang === 'en' ? 'am' : 'en';
+      const dict = ADMIN_I18N[adminLang];
+      document.documentElement.lang = adminLang;
+      document.getElementById('admin-hub-title').textContent = dict.hub;
+      document.querySelector('[data-i18n="liveSite"]').textContent = dict.liveSite;
+      document.querySelector('[data-i18n="syncBtn"]').textContent = dict.syncBtn;
+      document.querySelectorAll('.admin-menu a').forEach((a, i) => {
+        const svg = a.querySelector('svg');
+        if (dict.nav[i] && svg) {
+          a.innerHTML = '';
+          a.appendChild(svg);
+          a.append(' ' + dict.nav[i]);
+        }
+      });
+    };
+
     async function loadStaffManagement() {
       try {
         const r = await fetch('/api/staff-requests');
@@ -1156,9 +1320,11 @@
         const data = await r.json();
         const reqTbody = document.getElementById('admin-staff-requests-tbody');
         const usrTbody = document.getElementById('admin-staff-users-tbody');
+        const pendingReqs = (data.requests || []).filter(req => req.status === 'pending');
+        const allPerms = ['projects','news','pages','inquiries','publications','tenders','events','settings'];
         if (reqTbody) {
-          reqTbody.innerHTML = (data.requests || []).length
-            ? data.requests.map(req => `
+          reqTbody.innerHTML = pendingReqs.length
+            ? pendingReqs.map(req => `
               <tr>
                 <td><strong>${req.fullName}</strong><br><small>${req.email}</small></td>
                 <td>${req.requestType}</td>
@@ -1169,19 +1335,18 @@
                     <option value="admin" ${req.requestedRole==='admin'?'selected':''}>Admin</option>
                   </select>
                   <div class="admin-perm-row">
-                    <label><input type="checkbox" class="perm-${req.id}" value="projects" checked> Projects</label>
-                    <label><input type="checkbox" class="perm-${req.id}" value="news" checked> News</label>
-                    <label><input type="checkbox" class="perm-${req.id}" value="inquiries" checked> Inquiries</label>
+                    ${allPerms.map(pm => `<label><input type="checkbox" class="perm-${req.id}" value="${pm}" ${['projects','news','inquiries'].includes(pm)?'checked':''}> ${pm}</label>`).join('')}
                   </div>
                 </td>
                 <td><input id="pwd-${req.id}" class="form-control" value="VWDO@Staff2027!" style="height:32px;font-size:.8rem;min-width:130px;"></td>
                 <td>
-                  <span class="badge ${req.status==='approved'?'badge-green':req.status==='revoked'?'badge-terracotta':'badge-gold'}" style="margin-bottom:.35rem;display:inline-block;">${req.status}</span><br>
-                  <button type="button" class="btn-action" style="color:#145924;" onclick="approveStaffReq('${req.id}')">Activate</button>
-                  <button type="button" class="btn-action" style="color:#a12b25;" onclick="revokeStaffReq('${req.id}')">Revoke</button>
+                  <div class="admin-icon-actions">
+                    <button type="button" class="btn-icon-only" style="color:#145924;" title="Approve & Activate" aria-label="Approve and Activate" onclick="approveStaffReq('${req.id}')">${ICONS.check}</button>
+                    <button type="button" class="btn-icon-only" style="color:#a12b25;" title="Revoke & Remove" aria-label="Revoke and Remove" onclick="revokeStaffReq('${req.id}')">${ICONS.del}</button>
+                  </div>
                 </td>
               </tr>`).join('')
-            : '<tr><td colspan="5" style="color:var(--vw-ink-muted);">No pending staff or password requests. Requests from login.html appear here.</td></tr>';
+            : '<tr><td colspan="5" style="color:var(--vw-ink-muted);">No pending staff or password requests.</td></tr>';
         }
         if (usrTbody) {
           usrTbody.innerHTML = Object.entries(data.users || {}).map(([uname, u]) => `
@@ -1190,22 +1355,43 @@
               <td><span class="badge badge-green">${u.role}</span></td>
               <td>${(u.permissions || []).join(', ') || 'standard'}</td>
               <td><span class="badge ${u.active === false ? 'badge-terracotta' : 'badge-green'}">${u.active === false ? 'Deactivated' : 'Active'}</span></td>
-              <td><button type="button" class="btn-action" onclick="toggleStaffUser('${uname}')">${u.active === false ? 'Activate' : 'Deactivate'}</button></td>
+              <td>
+                <button type="button" class="btn-icon-only" title="${u.active === false ? 'Activate Account' : 'Deactivate Account'}" onclick="toggleStaffUser('${uname}')" style="color:${u.active === false ? '#145924' : '#a12b25'};">
+                  ${u.active === false ? ICONS.check : ICONS.del}
+                </button>
+              </td>
             </tr>`).join('');
         }
       } catch (e) { console.error(e); }
     }
 
+    let lastMailText = '';
     window.approveStaffReq = async function (reqId) {
       const role = document.getElementById('role-' + reqId).value;
       const password = document.getElementById('pwd-' + reqId).value;
       const permissions = Array.from(document.querySelectorAll('.perm-' + reqId + ':checked')).map(c => c.value);
-      await fetch('/api/staff-requests/action', {
+      const res = await fetch('/api/staff-requests/action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'approve', requestId: reqId, role, password, permissions })
       });
-      loadStaffManagement();
+      const data = await res.json();
+      await loadStaffManagement();
+      if (data.mailInfo) {
+        const m = data.mailInfo;
+        const subject = encodeURIComponent('VWDO Staff Portal Access Approved');
+        const body = encodeURIComponent(`Hello ${m.fullName},\n\nYour VWDO Staff Portal account is now active.\n\nLogin URL: ${location.origin}/login.html\nUsername/Email: ${m.username}\nTemporary Password: ${m.password}\nRole: ${m.role}\nPermissions: ${m.permissions.join(', ')}\n\nPlease log in and change your password in Settings.\n\nSent from ${m.from}`);
+        lastMailText = `From: ${m.from}\nTo: ${m.to}\nUsername: ${m.username}\nPassword: ${m.password}\nPermissions: ${m.permissions.join(', ')}`;
+        document.getElementById('staff-mail-preview').innerHTML = `<strong>From:</strong> ${m.from}<br><strong>To:</strong> ${m.to}<br><strong>Username:</strong> ${m.username}<br><strong>Temporary Password:</strong> <code>${m.password}</code><br><strong>Permissions:</strong> ${m.permissions.join(', ')}`;
+        document.getElementById('staff-mailto-link').href = `mailto:${encodeURIComponent(m.to)}?subject=${subject}&body=${body}`;
+        document.getElementById('staffMailModal').classList.add('open');
+      }
+    };
+    window.copyStaffCreds = function () {
+      if (navigator.clipboard && lastMailText) {
+        navigator.clipboard.writeText(lastMailText);
+        showToast('Credentials copied to clipboard!');
+      }
     };
     window.revokeStaffReq = async function (reqId) {
       await fetch('/api/staff-requests/action', {
@@ -1214,6 +1400,7 @@
         body: JSON.stringify({ action: 'revoke', requestId: reqId })
       });
       loadStaffManagement();
+      showToast('Request removed.');
     };
     window.toggleStaffUser = async function (username) {
       await fetch('/api/staff-requests/action', {
@@ -1223,6 +1410,18 @@
       });
       loadStaffManagement();
     };
+    document.getElementById('admin-change-pwd-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const r = await fetch('/api/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword: document.getElementById('cp-current').value, newPassword: document.getElementById('cp-new').value })
+      });
+      const d = await r.json();
+      if (!r.ok) { showToast(d.error || 'Failed to update password'); return; }
+      this.reset();
+      showToast('Password updated successfully!');
+    });
 
     const ICONS = {
       edit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',

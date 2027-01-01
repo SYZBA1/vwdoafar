@@ -1,0 +1,20 @@
+[
+  {
+    "id": "req-1798813587408",
+    "fullName": "Samuel Yosef",
+    "email": "samuelyosefakalu@gmail.com",
+    "requestType": "New Staff Access",
+    "requestedRole": "staff",
+    "status": "approved",
+    "createdAt": "2027-01-01T14:26:27.408Z"
+  },
+  {
+    "id": "req-1798813564584",
+    "fullName": "Samuel Yosef",
+    "email": "samuelyosefakalu@gmail.com",
+    "requestType": "New Staff Access",
+    "requestedRole": "staff",
+    "status": "revoked",
+    "createdAt": "2027-01-01T14:26:04.584Z"
+  }
+]

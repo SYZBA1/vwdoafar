@@ -3,25 +3,223 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VWDO Staff Workspace — News Manager</title>
+  <title>VWDO Staff Portal</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <style>
+    body { margin:0; background:#f4f6f5; display:flex; min-height:100vh; padding-top:0!important; }
+    .staff-sidebar { width:250px; background:#152219; color:#fff; display:flex; flex-direction:column; position:fixed; top:0; bottom:0; left:0; z-index:100; }
+    .staff-brand { padding:1.35rem; border-bottom:1px solid rgba(255,255,255,.1); display:flex; align-items:center; gap:.75rem; }
+    .staff-brand img { width:38px; height:38px; }
+    .staff-menu { list-style:none; padding:.85rem .75rem; margin:0; display:flex; flex-direction:column; gap:.25rem; flex:1; overflow-y:auto; }
+    .staff-menu a { display:flex; align-items:center; gap:.65rem; padding:.7rem .95rem; color:#B2C2B8; font-size:.9rem; font-weight:500; border-radius:6px; text-decoration:none; }
+    .staff-menu a:hover, .staff-menu a.active { background:var(--vw-green); color:#fff; }
+    .staff-footer { padding:1rem 1.15rem; border-top:1px solid rgba(255,255,255,.1); font-size:.82rem; }
+    .staff-main { margin-left:250px; flex:1; display:flex; flex-direction:column; min-width:0; }
+    .staff-topbar { height:70px; background:#fff; border-bottom:1px solid #e2e8e5; display:flex; align-items:center; justify-content:space-between; padding:0 1.75rem; gap:1rem; }
+    .staff-body { padding:2rem; }
+    .staff-tab { display:none; }
+    .staff-tab.active { display:block; }
+    .staff-card { background:#fff; border:1px solid #e2e8e5; border-radius:10px; overflow:hidden; margin-bottom:1.5rem; }
+    .staff-card-head { padding:1.15rem 1.5rem; border-bottom:1px solid #e2e8e5; display:flex; justify-content:space-between; align-items:center; }
+    .staff-table { width:100%; border-collapse:collapse; font-size:.88rem; text-align:left; }
+    .staff-table th { background:#f8faf9; padding:.8rem 1.25rem; border-bottom:1px solid #e2e8e5; }
+    .staff-table td { padding:.9rem 1.25rem; border-bottom:1px solid #e2e8e5; }
+    .form-group { display:grid; gap:.35rem; margin-bottom:1rem; }
+    .form-label { font-size:.82rem; font-weight:700; color:#374151; }
+    .form-control { width:100%; box-sizing:border-box; padding:.6rem .8rem; border:1px solid #cbd5e1; border-radius:6px; font:inherit; }
+    @media (max-width:900px) {
+      body { flex-direction:column; }
+      .staff-sidebar { position:static; width:100%; }
+      .staff-menu { flex-direction:row; flex-wrap:wrap; }
+      .staff-main { margin-left:0; }
+      .staff-topbar { height:auto; padding:1rem; flex-wrap:wrap; }
+    }
+  </style>
 </head>
-<body style="margin:0;font-family:Arial,sans-serif;background:#f4f6f5;color:#111827;">
-  <main style="max-width:1100px;margin:2.5rem auto;padding:0 1.25rem;display:grid;gap:1.5rem;">
-    <header style="background:#fff;padding:1.5rem 2rem;border-radius:12px;border:1px solid #e2e8e5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+<body>
+  <aside class="staff-sidebar">
+    <div class="staff-brand">
+      <img src="../assets/img/logo.svg" alt="VWDO">
       <div>
-        <h1 style="margin:0 0 .25rem;font-size:1.4rem;">VWDO Staff Workspace</h1>
-        <p style="margin:0;font-size:.88rem;color:#4b5563;">Sign-in role: Staff · News &amp; Press Release Publishing</p>
+        <strong style="display:block;font-size:1.05rem;">VWDO Staff</strong>
+        <span style="font-size:.72rem;color:var(--vw-gold);">Permission Workspace</span>
       </div>
-      <div style="display:flex;gap:.75rem;align-items:center;">
-        <a href="/news.html" target="_blank" style="padding:.5rem .9rem;border:1px solid #145924;color:#145924;text-decoration:none;border-radius:6px;font-weight:700;font-size:.85rem;">View News Page ↗</a>
-        <a href="/api/logout" style="padding:.5rem .9rem;background:#145924;color:#fff;text-decoration:none;border-radius:6px;font-weight:700;font-size:.85rem;">Log out</a>
+    </div>
+    <ul id="staff-nav" class="staff-menu"></ul>
+    <div class="staff-footer">
+      <strong id="staff-user-name" style="display:block;">Staff User</strong>
+      <span id="staff-user-role" style="color:#8F9E95;font-size:.75rem;">Loading permissions...</span>
+    </div>
+  </aside>
+
+  <main class="staff-main">
+    <header class="staff-topbar">
+      <div>
+        <h2 id="staff-portal-title" style="margin:0;font-size:1.2rem;">Staff Workspace</h2>
+        <span id="staff-perm-summary" style="font-size:.8rem;color:#6b7280;">Loading assigned modules...</span>
+      </div>
+      <div style="display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleStaffLang()">አማርኛ / EN</button>
+        <a href="../index.html" target="_blank" class="btn btn-outline btn-sm">View Live Site &rarr;</a>
+        <a href="/api/logout" class="btn btn-green btn-sm">Log out</a>
       </div>
     </header>
-    <div id="staff-news-manager"></div>
+
+    <div class="staff-body">
+      <section id="st-projects" class="staff-tab">
+        <div class="staff-card">
+          <div class="staff-card-head"><h3 style="margin:0;">Projects Portfolio</h3></div>
+          <table class="staff-table">
+            <thead><tr><th>Title</th><th>Region</th><th>Status</th><th>Open</th></tr></thead>
+            <tbody id="st-projects-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="st-news" class="staff-tab">
+        <div id="staff-news-manager"></div>
+      </section>
+
+      <section id="st-inquiries" class="staff-tab">
+        <div class="staff-card">
+          <div class="staff-card-head"><h3 style="margin:0;">Inquiries &amp; Pledges</h3></div>
+          <table class="staff-table">
+            <thead><tr><th>Visitor</th><th>Category</th><th>Contact</th><th>Status</th></tr></thead>
+            <tbody id="st-inquiries-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="st-publications" class="staff-tab">
+        <div class="staff-card">
+          <div class="staff-card-head"><h3 style="margin:0;">Publications &amp; PDFs</h3></div>
+          <table class="staff-table">
+            <thead><tr><th>Document</th><th>Destination</th><th>Size</th></tr></thead>
+            <tbody id="st-pubs-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="st-tenders" class="staff-tab">
+        <div class="staff-card">
+          <div class="staff-card-head"><h3 style="margin:0;">Vacancies &amp; Tenders</h3></div>
+          <table class="staff-table">
+            <thead><tr><th>Type</th><th>Title</th><th>Deadline</th></tr></thead>
+            <tbody id="st-notices-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="st-events" class="staff-tab">
+        <div class="staff-card">
+          <div class="staff-card-head"><h3 style="margin:0;">Upcoming Events</h3></div>
+          <table class="staff-table">
+            <thead><tr><th>Event</th><th>Date</th><th>Location</th></tr></thead>
+            <tbody id="st-events-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="st-settings" class="staff-tab">
+        <div class="staff-card" style="max-width:560px;">
+          <div class="staff-card-head"><h3 style="margin:0;">Change My Password</h3></div>
+          <div style="padding:1.5rem;">
+            <form id="staff-pwd-form">
+              <div class="form-group"><label class="form-label">Current Password *</label><input id="sp-cur" type="password" class="form-control" required></div>
+              <div class="form-group"><label class="form-label">New Password (min 6 chars) *</label><input id="sp-new" type="password" class="form-control" required minlength="6"></div>
+              <button type="submit" class="btn btn-green btn-sm">Update Password</button>
+              <p id="sp-msg" style="margin:.75rem 0 0;font-size:.86rem;font-weight:700;"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
-  <script src="/assets/js/news-manager.js"></script>
+
+  <script src="../assets/js/news-manager.js"></script>
   <script>
-    if (window.mountNewsManager) window.mountNewsManager("staff-news-manager");
+    const MODULE_META = {
+      projects: { label: 'Projects Portfolio', tab: 'st-projects' },
+      news: { label: 'News Manager', tab: 'st-news' },
+      inquiries: { label: 'Inquiries & Pledges', tab: 'st-inquiries' },
+      publications: { label: 'Publications & PDFs', tab: 'st-publications' },
+      tenders: { label: 'Vacancies & Tenders', tab: 'st-tenders' },
+      events: { label: 'Upcoming Events', tab: 'st-events' }
+    };
+
+    function switchStaffTab(tabId, linkEl) {
+      document.querySelectorAll('.staff-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('#staff-nav a').forEach(a => a.classList.remove('active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      if (linkEl) linkEl.classList.add('active');
+    }
+
+    let staffLang = 'en';
+    window.toggleStaffLang = function () {
+      staffLang = staffLang === 'en' ? 'am' : 'en';
+      document.getElementById('staff-portal-title').textContent = staffLang === 'am' ? 'የሰራተኛ መቆጣጠሪያ ገጽ' : 'Staff Workspace';
+    };
+
+    (async function initStaffPortal() {
+      const res = await fetch('/api/session');
+      if (!res.ok) { location.href = '/login.html'; return; }
+      const session = await res.json();
+      document.getElementById('staff-user-name').textContent = session.fullName || session.username;
+      document.getElementById('staff-user-role').textContent = 'Role: ' + (session.role || 'staff').toUpperCase();
+      const perms = Array.isArray(session.permissions) && session.permissions.length ? session.permissions : ['news'];
+      document.getElementById('staff-perm-summary').textContent = 'Assigned permissions: ' + perms.join(', ');
+
+      const nav = document.getElementById('staff-nav');
+      const allowedTabs = [];
+      perms.forEach(p => {
+        if (MODULE_META[p]) allowedTabs.push({ key: p, ...MODULE_META[p] });
+      });
+      allowedTabs.push({ key: 'settings', label: 'Settings & Password', tab: 'st-settings' });
+
+      nav.innerHTML = allowedTabs.map((item, i) => `
+        <li><a href="#" class="${i === 0 ? 'active' : ''}" onclick="switchStaffTab('${item.tab}', this); return false;">${item.label}</a></li>
+      `).join('');
+      if (allowedTabs[0]) switchStaffTab(allowedTabs[0].tab, nav.querySelector('a'));
+
+      if (perms.includes('news') && window.mountNewsManager) window.mountNewsManager('staff-news-manager');
+      if (perms.includes('projects')) {
+        const pr = await fetch('/api/projects').then(r => r.ok ? r.json() : []);
+        document.getElementById('st-projects-tbody').innerHTML = pr.map(p => `<tr><td><strong>${p.title}</strong></td><td>${p.region}</td><td>${p.status}</td><td><a href="../project.html?slug=${encodeURIComponent(p.slug)}" target="_blank">Open</a></td></tr>`).join('');
+      }
+      if (perms.includes('inquiries')) {
+        const inq = await fetch('/api/inquiries').then(r => r.ok ? r.json() : []);
+        document.getElementById('st-inquiries-tbody').innerHTML = inq.map(i => `<tr><td><strong>${i.name}</strong></td><td>${i.category}</td><td>${i.contact}</td><td>${i.status}</td></tr>`).join('');
+      }
+      if (perms.includes('publications')) {
+        const pb = await fetch('/api/publications').then(r => r.ok ? r.json() : []);
+        document.getElementById('st-pubs-tbody').innerHTML = pb.map(p => `<tr><td><strong>${p.title}</strong></td><td>${p.destination}</td><td>${p.size}</td></tr>`).join('');
+      }
+      if (perms.includes('tenders')) {
+        const nt = await fetch('/api/notices').then(r => r.ok ? r.json() : []);
+        document.getElementById('st-notices-tbody').innerHTML = nt.map(n => `<tr><td>${n.type}</td><td><strong>${n.title}</strong></td><td>${n.deadline}</td></tr>`).join('');
+      }
+      if (perms.includes('events')) {
+        const ev = await fetch('/api/events').then(r => r.ok ? r.json() : []);
+        document.getElementById('st-events-tbody').innerHTML = ev.map(e => `<tr><td><strong>${e.title}</strong></td><td>${e.date}</td><td>${e.location}</td></tr>`).join('');
+      }
+    })();
+
+    document.getElementById('staff-pwd-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('sp-msg');
+      const r = await fetch('/api/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword: document.getElementById('sp-cur').value, newPassword: document.getElementById('sp-new').value })
+      });
+      const d = await r.json();
+      msg.style.color = r.ok ? '#145924' : '#a12b25';
+      msg.textContent = r.ok ? d.message : (d.error || 'Error updating password');
+      if (r.ok) this.reset();
+    });
   </script>
 </body>
 </html>

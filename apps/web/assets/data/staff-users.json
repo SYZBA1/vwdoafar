@@ -1,0 +1,38 @@
+{
+  "vwdo.admin": {
+    "password": "VWDO@Admin2026!",
+    "role": "admin",
+    "active": true,
+    "fullName": "Beletew Mengesha",
+    "permissions": [
+      "projects",
+      "news",
+      "inquiries",
+      "resources",
+      "staff"
+    ]
+  },
+  "vwdo.staff": {
+    "password": "VWDO@Staff2026!",
+    "role": "staff",
+    "active": true,
+    "fullName": "VWDO Field Staff",
+    "permissions": [
+      "projects",
+      "news",
+      "inquiries"
+    ]
+  },
+  "samuelyosefakalu@gmail.com": {
+    "password": "VWDO@Staff2027!",
+    "role": "staff",
+    "active": true,
+    "fullName": "Samuel Yosef",
+    "email": "samuelyosefakalu@gmail.com",
+    "permissions": [
+      "projects",
+      "news",
+      "inquiries"
+    ]
+  }
+}

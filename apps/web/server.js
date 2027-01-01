@@ -178,26 +178,40 @@ const server = http.createServer(async (request, response) => {
       const users = loadStaffUsers();
       if (body.action === "approve" && body.requestId) {
         const reqItem = requests.find(r => r.id === body.requestId);
+        let mailInfo = null;
         if (reqItem) {
-          reqItem.status = "approved";
           const uname = reqItem.email;
+          const tempPass = body.password || "VWDO@Temp2027!";
+          const assignedRole = body.role || reqItem.requestedRole || "staff";
+          const assignedPerms = Array.isArray(body.permissions) ? body.permissions : ["projects", "news", "inquiries"];
           users[uname] = {
-            password: body.password || "VWDO@Temp2027!",
-            role: body.role || reqItem.requestedRole || "staff",
+            password: tempPass,
+            role: assignedRole,
             active: true,
             fullName: reqItem.fullName,
             email: reqItem.email,
-            permissions: Array.isArray(body.permissions) ? body.permissions : ["projects", "news", "inquiries"]
+            permissions: assignedPerms
           };
-          saveStaffRequests(requests);
+          const remaining = requests.filter(r => r.id !== body.requestId);
+          saveStaffRequests(remaining);
           saveStaffUsers(users);
+          mailInfo = {
+            from: "admin@vwdoafar.org",
+            to: reqItem.email,
+            fullName: reqItem.fullName,
+            username: uname,
+            password: tempPass,
+            role: assignedRole,
+            permissions: assignedPerms
+          };
+          sendJson(response, 200, { requests: remaining, users, mailInfo });
+          return;
         }
       } else if (body.action === "revoke" && body.requestId) {
-        const reqItem = requests.find(r => r.id === body.requestId);
-        if (reqItem) {
-          reqItem.status = "revoked";
-          saveStaffRequests(requests);
-        }
+        const remaining = requests.filter(r => r.id !== body.requestId);
+        saveStaffRequests(remaining);
+        sendJson(response, 200, { requests: remaining, users });
+        return;
       } else if (body.action === "toggle-user" && body.username && users[body.username]) {
         users[body.username].active = !users[body.username].active;
         saveStaffUsers(users);
@@ -270,6 +284,47 @@ const server = http.createServer(async (request, response) => {
     pathname = decodeURIComponent(requestUrl.pathname);
   } catch {
     response.writeHead(400).end("Bad request");
+    return;
+  }
+
+  if (requestUrl.pathname === "/api/change-password" && request.method === "POST") {
+    const session = sessionFor(request);
+    if (!session) { sendJson(response, 401, { error: "Authentication required." }); return; }
+    try {
+      const body = await readJson(request);
+      const users = loadStaffUsers();
+      const user = users[session.username];
+      if (!user || user.password !== body.currentPassword) {
+        sendJson(response, 400, { error: "Current password is incorrect." });
+        return;
+      }
+      if (!body.newPassword || String(body.newPassword).length < 6) {
+        sendJson(response, 400, { error: "New password must be at least 6 characters." });
+        return;
+      }
+      user.password = String(body.newPassword);
+      saveStaffUsers(users);
+      sendJson(response, 200, { message: "Password updated successfully." });
+    } catch { sendJson(response, 400, { error: "Invalid password change request." }); }
+    return;
+  }
+
+  if (requestUrl.pathname === "/api/sync" && request.method === "POST") {
+    const session = sessionFor(request);
+    if (!session || !["admin", "staff"].includes(session.role)) { sendJson(response, 401, { error: "Authentication required." }); return; }
+    try {
+      const dataDir = path.join(root, "assets", "data");
+      const distDataDir = path.join(root, "dist", "assets", "data");
+      if (fs.existsSync(dataDir) && fs.existsSync(path.join(root, "dist"))) {
+        fs.mkdirSync(distDataDir, { recursive: true });
+        for (const f of fs.readdirSync(dataDir)) {
+          if (f.endsWith(".json")) {
+            fs.copyFileSync(path.join(dataDir, f), path.join(distDataDir, f));
+          }
+        }
+      }
+      sendJson(response, 200, { ok: true, syncedAt: new Date().toLocaleTimeString() });
+    } catch { sendJson(response, 500, { error: "Sync failed." }); }
     return;
   }
 
