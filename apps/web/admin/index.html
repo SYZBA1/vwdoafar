@@ -47,12 +47,13 @@
     }
     .admin-menu {
       list-style: none;
-      padding: 1.25rem 0.75rem;
+      padding: 0.85rem 0.75rem;
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      flex-grow: 1;
+      gap: 0.25rem;
+      flex: 1 1 auto;
+      overflow-y: auto;
     }
     .admin-menu a {
       display: flex;
@@ -71,11 +72,12 @@
       color: #FFFFFF;
     }
     .admin-footer-user {
-      padding: 1.25rem;
+      padding: 1rem 1.15rem;
       border-top: 1px solid rgba(255,255,255,0.1);
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      flex-shrink: 0;
     }
     .user-avatar {
       width: 38px;
@@ -200,6 +202,69 @@
     .admin-tab.active { display: block; }
     .admin-icon { width: 17px; height: 17px; flex-shrink: 0; }
     .admin-btn-icon { display: inline-flex; align-items: center; gap: .45rem; }
+    .admin-icon-actions { display: inline-flex; align-items: center; gap: .4rem; }
+    .btn-icon-only {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1px solid var(--admin-border);
+      background: #ffffff;
+      color: #1f2937;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .btn-icon-only:hover {
+      background: #e8f5ec;
+      border-color: var(--vw-green);
+      color: #145924;
+    }
+    .admin-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+    .admin-modal-backdrop.open { display: flex; }
+    .admin-modal {
+      background: #ffffff;
+      width: min(640px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      padding: 1.5rem;
+    }
+    .admin-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid var(--admin-border);
+    }
+    .admin-perm-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      font-size: .8rem;
+    }
+    .admin-perm-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      background: #f3f4f6;
+      padding: .25rem .55rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
     @media (max-width: 900px) {
       body { flex-direction: column; }
       .admin-sidebar { position: static; width: 100%; height: auto; }
@@ -236,10 +301,10 @@
     </ul>
 
     <div class="admin-footer-user">
-      <div class="user-avatar">BM</div>
+      <div class="user-avatar" style="flex-shrink:0;">BM</div>
       <div style="flex-grow: 1; min-width: 0;">
-        <strong style="display: block; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Beletew Mengesha</strong>
-        <span style="font-size: 0.72rem; color: #8F9E95;">Executive Director (Super Admin)</span>
+        <strong style="display: block; font-size: 0.85rem; line-height: 1.25;">Beletew Mengesha</strong>
+        <span style="font-size: 0.72rem; color: #8F9E95; display: block; line-height: 1.25;">Executive Director (Super Admin)</span>
       </div>
     </div>
   </aside>
@@ -365,10 +430,10 @@
         <div class="admin-card">
           <div class="admin-card-header">
             <div>
-              <h3 style="font-size: 1.1rem; margin: 0;">Portfolio Projects (16)</h3>
-              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Publish, edit and archive verified field projects</span>
+              <h3 style="font-size: 1.1rem; margin: 0;">Portfolio Projects (<span id="admin-proj-count">16</span>)</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Publish, edit details, manage photos, and open live project subpages</span>
             </div>
-            <button class="btn btn-green btn-sm" onclick="alert('Project Editor Modal opened')">+ Add New Project</button>
+            <button class="btn btn-green btn-sm" onclick="openProjectModal(-1)">+ Add New Project</button>
           </div>
 
           <table class="admin-table">
@@ -381,43 +446,7 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><strong>Asgefen Primary School</strong></td>
-                <td>Afar (Sumu Robi)</td>
-                <td>IDRB-Ethiopia &amp; CPA-UK</td>
-                <td><span class="badge badge-green">Completed (Handed Over)</span></td>
-                <td><button class="btn-action">Edit</button> <button class="btn-action">Photos</button></td>
-              </tr>
-              <tr>
-                <td><strong>Hope Center for Disabilities</strong></td>
-                <td>Afar (Sumu Robi)</td>
-                <td>Go-Design Inc. (Phase 1)</td>
-                <td><span class="badge badge-gold">Active / Phase 2 Seeking</span></td>
-                <td><button class="btn-action">Edit</button> <button class="btn-action">Photos</button></td>
-              </tr>
-              <tr>
-                <td><strong>Komame Kindergarten</strong></td>
-                <td>Afar (Komame)</td>
-                <td>Founded 2004</td>
-                <td><span class="badge badge-gold">Seeking Funding Partner</span></td>
-                <td><button class="btn-action">Edit</button> <button class="btn-action">Photos</button></td>
-              </tr>
-              <tr>
-                <td><strong>Daletiy Clean Water Pipeline</strong></td>
-                <td>Afar (Daletiy)</td>
-                <td>RURP South Korea</td>
-                <td><span class="badge badge-green">Serving 4,000+</span></td>
-                <td><button class="btn-action">Edit</button> <button class="btn-action">Photos</button></td>
-              </tr>
-              <tr>
-                <td><strong>Girls' Boarding Dormitory</strong></td>
-                <td>Afar (Komame)</td>
-                <td>Embassy of Japan &amp; CPA</td>
-                <td><span class="badge badge-green">Active Operational</span></td>
-                <td><button class="btn-action">Edit</button> <button class="btn-action">Photos</button></td>
-              </tr>
-            </tbody>
+            <tbody id="admin-projects-tbody"></tbody>
           </table>
         </div>
       </section>
@@ -613,48 +642,316 @@
         </div>
       </section>
 
-      <!-- TAB 7: SETTINGS -->
+      <!-- TAB 7: SETTINGS & STAFF ACCESS CONTROL -->
       <section id="tab-settings" class="admin-tab">
-        <div class="admin-card" style="max-width: 640px;">
+        <div class="admin-card" style="margin-bottom: 1.5rem;">
           <div class="admin-card-header">
-            <h3 style="font-size: 1.1rem; margin: 0;">System Roles &amp; Security</h3>
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Incoming Staff Access &amp; Password Requests</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Review new staff requests or password resets, assign permissions, and activate access</span>
+            </div>
+            <button class="btn-action" onclick="loadStaffManagement()">Refresh</button>
           </div>
-          <div style="padding: 1.75rem;">
-            <p style="font-size: 0.9rem; color: var(--vw-ink-muted); margin-bottom: 1.25rem;">
-              Manage multi-tier admin permissions aligned with Joomla &amp; SP Page Builder roles.
-            </p>
-            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
-              <div style="padding: 0.75rem 1rem; border: 1px solid var(--admin-border); border-radius: var(--radius-sm); display: flex; justify-content: space-between;">
-                <span><strong>Beletew Mengesha</strong> (Executive Director)</span>
-                <span class="badge badge-green">Super Administrator</span>
-              </div>
-              <div style="padding: 0.75rem 1rem; border: 1px solid var(--admin-border); border-radius: var(--radius-sm); display: flex; justify-content: space-between;">
-                <span><strong>Zebra Digital Solution</strong> (Web Technical Support)</span>
-                <span class="badge badge-gold">Technical Super User</span>
-              </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Requester</th>
+                <th>Type</th>
+                <th>Role &amp; Permissions</th>
+                <th>Set Temp Password</th>
+                <th>Status / Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-staff-requests-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3 style="font-size: 1.1rem; margin: 0;">Active Staff Accounts &amp; Permissions</h3>
+              <span style="font-size: 0.8rem; color: var(--vw-ink-muted);">Activate, deactivate, or update module permissions</span>
             </div>
             <button class="btn btn-outline btn-sm admin-btn-icon" onclick="alert('Backup snapshot downloaded')">
               <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download System Backup
             </button>
           </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Role</th>
+                <th>Permissions</th>
+                <th>State</th>
+                <th>Control</th>
+              </tr>
+            </thead>
+            <tbody id="admin-staff-users-tbody"></tbody>
+          </table>
         </div>
       </section>
 
     </div>
   </main>
 
+  <!-- Project Edit Modal -->
+  <div id="projEditModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Edit Project">
+    <div class="admin-modal">
+      <div class="admin-modal-head">
+        <h3 id="projModalTitle" style="margin:0;">Edit Project</h3>
+        <button type="button" class="btn-icon-only" onclick="closeModal('projEditModal')" aria-label="Close">&times;</button>
+      </div>
+      <form id="projEditForm">
+        <input type="hidden" id="pe-index">
+        <div class="form-group"><label class="form-label">Project Title *</label><input id="pe-title" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">Region / Location *</label><input id="pe-region" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">Funder / Partner *</label><input id="pe-funder" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">Timeline / Date</label><input id="pe-date" class="form-control"></div>
+        <div class="form-group"><label class="form-label">Status *</label><input id="pe-status" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">Summary *</label><textarea id="pe-summary" class="form-control" rows="3" required></textarea></div>
+        <div style="display:flex;gap:.75rem;justify-content:flex-end;margin-top:1rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('projEditModal')">Cancel</button>
+          <button type="submit" class="btn btn-green btn-sm">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Project Photos Modal -->
+  <div id="projPhotoModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Manage Project Photos">
+    <div class="admin-modal">
+      <div class="admin-modal-head">
+        <h3 id="photoModalTitle" style="margin:0;">Project Photos</h3>
+        <button type="button" class="btn-icon-only" onclick="closeModal('projPhotoModal')" aria-label="Close">&times;</button>
+      </div>
+      <input type="hidden" id="pp-index">
+      <div id="pp-gallery-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.75rem;margin-bottom:1rem;"></div>
+      <div class="form-group">
+        <label class="form-label">Add Photo Path / URL</label>
+        <div style="display:flex;gap:.5rem;">
+          <input id="pp-new-url" class="form-control" placeholder="assets/img/projects/...">
+          <button type="button" class="btn btn-green btn-sm" onclick="addProjectPhoto()">Add Photo</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:flex-end;margin-top:1rem;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('projPhotoModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script src="../assets/js/news-manager.js"></script>
   <script>
     function switchAdminTab(tabId, el) {
       document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.admin-menu a').forEach(a => a.classList.remove('active'));
-      
       const target = document.getElementById(tabId);
       if (target) target.classList.add('active');
       if (el) el.classList.add('active');
     }
     if (window.mountNewsManager) window.mountNewsManager('admin-news-manager');
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    let adminProjects = [];
+    async function loadAdminProjects() {
+      try {
+        const r = await fetch('/api/projects');
+        adminProjects = await r.json();
+        renderAdminProjects();
+      } catch (e) { console.error(e); }
+    }
+
+    function renderAdminProjects() {
+      const tbody = document.getElementById('admin-projects-tbody');
+      const countEl = document.getElementById('admin-proj-count');
+      if (countEl) countEl.textContent = adminProjects.length;
+      if (!tbody) return;
+      tbody.innerHTML = adminProjects.map((p, idx) => `
+        <tr>
+          <td><strong>${p.title}</strong></td>
+          <td>${p.region}</td>
+          <td>${p.funder}</td>
+          <td><span class="badge ${p.badgeType === 'gold' ? 'badge-gold' : 'badge-green'}">${p.status}</span></td>
+          <td>
+            <div class="admin-icon-actions">
+              <button type="button" class="btn-icon-only" title="Edit Project" aria-label="Edit Project" onclick="openProjectModal(${idx})">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </button>
+              <button type="button" class="btn-icon-only" title="Manage Photos" aria-label="Manage Photos" onclick="openPhotoModal(${idx})">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </button>
+              <a class="btn-icon-only" href="../project.html?slug=${encodeURIComponent(p.slug)}" target="_blank" title="Open Project Page" aria-label="Open Project Page">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </td>
+        </tr>`).join('');
+    }
+
+    async function saveAdminProjects() {
+      const r = await fetch('/api/projects', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(adminProjects)
+      });
+      if (!r.ok) { alert('Save failed (ensure you are logged in as admin)'); return; }
+      adminProjects = await r.json();
+      renderAdminProjects();
+    }
+
+    window.openProjectModal = function (idx) {
+      document.getElementById('pe-index').value = idx;
+      const p = idx >= 0 ? adminProjects[idx] : { title: '', region: '', funder: '', date: '2026–Present', status: 'Active', summary: '' };
+      document.getElementById('projModalTitle').textContent = idx >= 0 ? 'Edit Project: ' + p.title : 'Add New Project';
+      document.getElementById('pe-title').value = p.title || '';
+      document.getElementById('pe-region').value = p.region || '';
+      document.getElementById('pe-funder').value = p.funder || '';
+      document.getElementById('pe-date').value = p.date || '';
+      document.getElementById('pe-status').value = p.status || '';
+      document.getElementById('pe-summary').value = p.summary || '';
+      document.getElementById('projEditModal').classList.add('open');
+    };
+
+    document.getElementById('projEditForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById('pe-index').value);
+      const title = document.getElementById('pe-title').value.trim();
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const updated = {
+        ...(idx >= 0 ? adminProjects[idx] : { slug, category: 'afar', badgeType: 'green', coverPhoto: 'assets/img/projects/asgefen-school-exterior.jpg', gallery: ['assets/img/projects/asgefen-school-exterior.jpg'] }),
+        title,
+        region: document.getElementById('pe-region').value.trim(),
+        funder: document.getElementById('pe-funder').value.trim(),
+        date: document.getElementById('pe-date').value.trim(),
+        status: document.getElementById('pe-status').value.trim(),
+        summary: document.getElementById('pe-summary').value.trim()
+      };
+      if (idx >= 0) adminProjects[idx] = updated; else adminProjects.unshift(updated);
+      await saveAdminProjects();
+      closeModal('projEditModal');
+    });
+
+    window.openPhotoModal = function (idx) {
+      document.getElementById('pp-index').value = idx;
+      const p = adminProjects[idx];
+      document.getElementById('photoModalTitle').textContent = 'Photos: ' + p.title;
+      renderPhotoList(idx);
+      document.getElementById('projPhotoModal').classList.add('open');
+    };
+
+    function renderPhotoList(idx) {
+      const p = adminProjects[idx];
+      const imgs = p.gallery || (p.coverPhoto ? [p.coverPhoto] : []);
+      document.getElementById('pp-gallery-list').innerHTML = imgs.map((src, i) => `
+        <div style="border:1px solid var(--admin-border);border-radius:6px;overflow:hidden;padding:.4rem;">
+          <img src="../${src}" alt="" style="width:100%;height:84px;object-fit:cover;border-radius:4px;display:block;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.35rem;gap:.25rem;">
+            <button type="button" class="btn-action" style="font-size:.7rem;padding:.2rem .4rem;" onclick="setCoverPhoto(${idx}, '${src}')">${p.coverPhoto === src ? 'Cover' : 'Set Cover'}</button>
+            <button type="button" class="btn-action" style="font-size:.7rem;padding:.2rem .4rem;color:#a12b25;" onclick="removeProjectPhoto(${idx}, ${i})">Remove</button>
+          </div>
+        </div>`).join('');
+    }
+
+    window.setCoverPhoto = async function (idx, src) {
+      adminProjects[idx].coverPhoto = src;
+      await saveAdminProjects();
+      renderPhotoList(idx);
+    };
+    window.removeProjectPhoto = async function (idx, imgIdx) {
+      adminProjects[idx].gallery = (adminProjects[idx].gallery || []).filter((_, i) => i !== imgIdx);
+      await saveAdminProjects();
+      renderPhotoList(idx);
+    };
+    window.addProjectPhoto = async function () {
+      const idx = Number(document.getElementById('pp-index').value);
+      const url = document.getElementById('pp-new-url').value.trim();
+      if (!url) return;
+      adminProjects[idx].gallery = adminProjects[idx].gallery || [];
+      adminProjects[idx].gallery.push(url);
+      if (!adminProjects[idx].coverPhoto) adminProjects[idx].coverPhoto = url;
+      document.getElementById('pp-new-url').value = '';
+      await saveAdminProjects();
+      renderPhotoList(idx);
+    };
+
+    async function loadStaffManagement() {
+      try {
+        const r = await fetch('/api/staff-requests');
+        if (!r.ok) return;
+        const data = await r.json();
+        const reqTbody = document.getElementById('admin-staff-requests-tbody');
+        const usrTbody = document.getElementById('admin-staff-users-tbody');
+        if (reqTbody) {
+          reqTbody.innerHTML = (data.requests || []).length
+            ? data.requests.map(req => `
+              <tr>
+                <td><strong>${req.fullName}</strong><br><small>${req.email}</small></td>
+                <td>${req.requestType}</td>
+                <td>
+                  <select id="role-${req.id}" class="form-control" style="height:32px;padding:0 .5rem;font-size:.8rem;margin-bottom:.35rem;">
+                    <option value="staff" ${req.requestedRole==='staff'?'selected':''}>Staff</option>
+                    <option value="editor" ${req.requestedRole==='editor'?'selected':''}>Editor</option>
+                    <option value="admin" ${req.requestedRole==='admin'?'selected':''}>Admin</option>
+                  </select>
+                  <div class="admin-perm-row">
+                    <label><input type="checkbox" class="perm-${req.id}" value="projects" checked> Projects</label>
+                    <label><input type="checkbox" class="perm-${req.id}" value="news" checked> News</label>
+                    <label><input type="checkbox" class="perm-${req.id}" value="inquiries" checked> Inquiries</label>
+                  </div>
+                </td>
+                <td><input id="pwd-${req.id}" class="form-control" value="VWDO@Staff2027!" style="height:32px;font-size:.8rem;min-width:130px;"></td>
+                <td>
+                  <span class="badge ${req.status==='approved'?'badge-green':req.status==='revoked'?'badge-terracotta':'badge-gold'}" style="margin-bottom:.35rem;display:inline-block;">${req.status}</span><br>
+                  <button type="button" class="btn-action" style="color:#145924;" onclick="approveStaffReq('${req.id}')">Activate</button>
+                  <button type="button" class="btn-action" style="color:#a12b25;" onclick="revokeStaffReq('${req.id}')">Revoke</button>
+                </td>
+              </tr>`).join('')
+            : '<tr><td colspan="5" style="color:var(--vw-ink-muted);">No pending staff or password requests. Requests from login.html appear here.</td></tr>';
+        }
+        if (usrTbody) {
+          usrTbody.innerHTML = Object.entries(data.users || {}).map(([uname, u]) => `
+            <tr>
+              <td><strong>${u.fullName || uname}</strong><br><small>${uname}</small></td>
+              <td><span class="badge badge-green">${u.role}</span></td>
+              <td>${(u.permissions || []).join(', ') || 'standard'}</td>
+              <td><span class="badge ${u.active === false ? 'badge-terracotta' : 'badge-green'}">${u.active === false ? 'Deactivated' : 'Active'}</span></td>
+              <td><button type="button" class="btn-action" onclick="toggleStaffUser('${uname}')">${u.active === false ? 'Activate' : 'Deactivate'}</button></td>
+            </tr>`).join('');
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    window.approveStaffReq = async function (reqId) {
+      const role = document.getElementById('role-' + reqId).value;
+      const password = document.getElementById('pwd-' + reqId).value;
+      const permissions = Array.from(document.querySelectorAll('.perm-' + reqId + ':checked')).map(c => c.value);
+      await fetch('/api/staff-requests/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'approve', requestId: reqId, role, password, permissions })
+      });
+      loadStaffManagement();
+    };
+    window.revokeStaffReq = async function (reqId) {
+      await fetch('/api/staff-requests/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'revoke', requestId: reqId })
+      });
+      loadStaffManagement();
+    };
+    window.toggleStaffUser = async function (username) {
+      await fetch('/api/staff-requests/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'toggle-user', username })
+      });
+      loadStaffManagement();
+    };
+
+    loadAdminProjects();
+    loadStaffManagement();
   </script>
 </body>
 <script>

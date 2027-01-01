@@ -1,0 +1,288 @@
+[
+  {
+    "slug": "asgefen-primary-school",
+    "title": "Asgefen Primary School",
+    "region": "Asgefen Kebele, Sumu Robi Woreda, Afar",
+    "category": "education afar",
+    "date": "Established 2006 (c. 2021 update)",
+    "status": "Completed (Handed to Government)",
+    "badgeType": "green",
+    "funder": "IDRB-Ethiopia (US) & CPA-UK",
+    "summary": "Built to serve children of marginalized pastoralist society. Reached Grade 8 level benefiting ~650 students with full classrooms, educational materials, and school feeding. Now successfully handed over to the government.",
+    "details": "Asgefen Primary School transformed educational access in Sumu Robi Woreda by providing permanent classrooms, scholastic supplies, and daily school feeding for ~650 pastoralist children up to Grade 8 before being formally handed over to the regional education bureau.",
+    "coverPhoto": "assets/img/projects/asgefen-school-exterior.jpg",
+    "gallery": [
+      "assets/img/projects/asgefen-school-exterior.jpg",
+      "assets/img/projects/asgefen-classroom.jpg",
+      "assets/img/projects/asgefen-students-yard.jpg"
+    ]
+  },
+  {
+    "slug": "komame-kindergarten",
+    "title": "Komame Kindergarten",
+    "region": "Komame Town, Sumu Robi Woreda, Afar",
+    "category": "education afar seeking",
+    "date": "2004–Present (Over 1,600 Graduates)",
+    "status": "Seeking Partner to Reopen",
+    "badgeType": "gold",
+    "funder": "Founded 2004; looking for funding partner",
+    "summary": "First VWDO project that created initial early childhood access in a district with no prior school. Over 1,600 children graduated into primary education. Currently seeking funding partners to resume operations.",
+    "details": "Established in 2004 as VWDO's foundational intervention, Komame Kindergarten introduced early childhood learning to a community with no prior formal schooling, graduating over 1,600 children into primary school.",
+    "coverPhoto": "assets/img/projects/komame-kg-children.jpg",
+    "gallery": [
+      "assets/img/projects/komame-kg-children.jpg",
+      "assets/img/projects/komame-kg-building.jpg",
+      "assets/img/projects/komame-kg-compound.jpg"
+    ]
+  },
+  {
+    "slug": "model-girls-boarding-dormitory",
+    "title": "Model Girls' Boarding Dormitory",
+    "region": "Komame Town, Afar Region",
+    "category": "education women afar ongoing",
+    "date": "2012–Present (85+ to University)",
+    "status": "Ongoing Operational",
+    "badgeType": "green",
+    "funder": "Embassy of Japan, Embassy of Finland & CPA-UK",
+    "summary": "First and model girls' boarding dormitory in Sumu Robi Woreda. Hosts female students through Grade 10 with feeding, clothing, sanitary supplies, academic tutoring and mentoring. Over 85 girls have advanced to university.",
+    "details": "The Model Girls' Boarding Dormitory protects adolescent girls from early marriage and long daily commutes, providing safe accommodation, meals, tutoring, and mentorship with a 96% retention rate.",
+    "coverPhoto": "assets/img/projects/girls-dormitory-exterior.jpg",
+    "gallery": [
+      "assets/img/projects/girls-dormitory-exterior.jpg",
+      "assets/img/projects/girls-dormitory-students.jpg",
+      "assets/img/projects/girls-dormitory-graduates.jpg",
+      "assets/img/projects/girls-dormitory-interior.jpg"
+    ]
+  },
+  {
+    "slug": "komame-high-school",
+    "title": "Komame High School",
+    "region": "Komame Town, Sumu Robi Woreda, Afar",
+    "category": "education afar",
+    "date": "2014–2016",
+    "status": "Completed (Handed Over)",
+    "badgeType": "green",
+    "funder": "Embassy of Japan in Ethiopia",
+    "summary": "First secondary school in Sumu Robi Woreda, featuring classrooms, library, laboratory, and sanitation facilities so pastoralist youth no longer have to walk 40+ km for high school.",
+    "details": "Constructed with support from the Embassy of Japan in Ethiopia, Komame High School eliminated the 40+ km barrier to secondary education for hundreds of pastoralist students.",
+    "coverPhoto": "assets/img/projects/komame-highschool-main.jpg",
+    "gallery": [
+      "assets/img/projects/komame-highschool-main.jpg",
+      "assets/img/projects/komame-highschool-library.jpg",
+      "assets/img/projects/komame-highschool-block.jpg",
+      "assets/img/projects/komame-highschool-latrines.jpg"
+    ]
+  },
+  {
+    "slug": "hope-center-for-disabilities",
+    "title": "Hope Center for Disabilities",
+    "region": "Sumu Robi Woreda, Afar Region",
+    "category": "disability afar seeking",
+    "date": "Phase 1 Completed · Phase 2 Seeking",
+    "status": "Active / Phase 2 Seeking",
+    "badgeType": "gold",
+    "funder": "Go-Design Inc. (USA) — Phase 1",
+    "summary": "A 150-capacity residential care, rehabilitation, physiotherapy, and inclusive education center serving children and youth with disabilities across Afar Region.",
+    "details": "Out of 9,950 persons with disabilities in Afar Region, most rural residents lack accessible shelter and schooling. Phase 1 construction is complete; Phase 2 seeks funding for assistive devices, solar power, and staff operations.",
+    "coverPhoto": "assets/img/projects/hope-center-child-afar.jpg",
+    "gallery": [
+      "assets/img/projects/hope-center-child-afar.jpg",
+      "assets/img/projects/hope-center-architectural-3d.jpg",
+      "assets/img/projects/hope-center-foundation.jpg",
+      "assets/img/projects/hope-center-excavation.jpg"
+    ]
+  },
+  {
+    "slug": "daletiy-clean-water-pipeline",
+    "title": "Daletiy Clean Water Pipeline",
+    "region": "Daletiy Kebele, Sumu Robi Woreda, Afar",
+    "category": "water afar",
+    "date": "2018–Present",
+    "status": "Serving 4,000+ Residents",
+    "badgeType": "green",
+    "funder": "Reach Unreached People (RURP South Korea)",
+    "summary": "Solar and gravity-fed clean water pipeline delivering potable drinking water to Daletiy school and surrounding pastoralist settlements, reducing waterborne illness and walking time for women and girls.",
+    "details": "Financed by RURP South Korea, the Daletiy pipeline provides reliable potable water to more than 4,000 residents and school children.",
+    "coverPhoto": "assets/img/projects/daletiy-water-tap-clean-water.jpg",
+    "gallery": [
+      "assets/img/projects/daletiy-water-tap-clean-water.jpg",
+      "assets/img/projects/daletiy-water-installation.jpg",
+      "assets/img/projects/daletiy-water-pipes.jpg"
+    ]
+  },
+  {
+    "slug": "daletiy-primary-school",
+    "title": "Daletiy Primary School",
+    "region": "Daletiy Kebele, Afar Region",
+    "category": "education afar",
+    "date": "2015–2019",
+    "status": "Completed (Handed Over)",
+    "badgeType": "green",
+    "funder": "Embassy of Japan in Ethiopia",
+    "summary": "Full primary school blocks constructed to bring foundational literacy and numeracy directly to remote Daletiy pastoralist settlements.",
+    "details": "Built in partnership with the Embassy of Japan, Daletiy Primary School provides safe classrooms and WASH facilities for pastoralist children.",
+    "coverPhoto": "assets/img/projects/daletiy-school.jpg",
+    "gallery": [
+      "assets/img/projects/daletiy-school.jpg",
+      "assets/img/projects/daletiy-classroom.jpg"
+    ]
+  },
+  {
+    "slug": "fentigera-primary-school",
+    "title": "Fentigera Primary School",
+    "region": "Fentigera Kebele, Afar Region",
+    "category": "education afar",
+    "date": "2016–2019",
+    "status": "Completed (Handed Over)",
+    "badgeType": "green",
+    "funder": "Embassy of Japan in Ethiopia",
+    "summary": "Constructed multi-classroom primary school serving pastoralist clans in Fentigera, increasing enrollment and retention among girls.",
+    "details": "Fentigera Primary School expanded rural basic education infrastructure in Sumu Robi Woreda with community-owned maintenance.",
+    "coverPhoto": "assets/img/projects/fentigera-school.jpg",
+    "gallery": [
+      "assets/img/projects/fentigera-school.jpg"
+    ]
+  },
+  {
+    "slug": "additional-classrooms-go-design",
+    "title": "3 Additional Classroom Blocks",
+    "region": "Komame & Sumu Robi, Afar",
+    "category": "education afar",
+    "date": "2020–2022",
+    "status": "Completed",
+    "badgeType": "green",
+    "funder": "Go-Design Inc. (USA)",
+    "summary": "Expanded classroom capacity to relieve overcrowding and accommodate growing primary and secondary enrollment in Sumu Robi Woreda.",
+    "details": "Three permanent classroom blocks built with Go-Design Inc. to support growing student cohorts.",
+    "coverPhoto": "assets/img/projects/additional-classrooms-go-design.jpg",
+    "gallery": [
+      "assets/img/projects/additional-classrooms-go-design.jpg",
+      "assets/img/projects/go-design-classrooms-2.jpg",
+      "assets/img/projects/go-design-classrooms-3.jpg"
+    ]
+  },
+  {
+    "slug": "abayatir-school-amhara",
+    "title": "Abayatir School & Community Support",
+    "region": "Amhara Regional State",
+    "category": "education amhara",
+    "date": "2013–2017",
+    "status": "Completed",
+    "badgeType": "green",
+    "funder": "Christian Partners in Africa (CPA-UK)",
+    "summary": "Classroom construction, educational materials, and community seed distribution serving rural households in Amhara Region.",
+    "details": "Implemented alongside CPA-UK to strengthen rural schooling and household resilience in Amhara.",
+    "coverPhoto": "assets/img/projects/compassion-amhara-school.jpg",
+    "gallery": [
+      "assets/img/projects/compassion-amhara-school.jpg",
+      "assets/img/projects/compassion-amhara-building.jpg"
+    ]
+  },
+  {
+    "slug": "cssp-girls-education-program",
+    "title": "Gender-Sensitive Girls' Education (CSSP)",
+    "region": "4 Primary Schools, Afar Region",
+    "category": "women education afar",
+    "date": "2015–2018",
+    "status": "Completed",
+    "badgeType": "green",
+    "funder": "British Council (CSSP Program)",
+    "summary": "Gender-sensitive pedagogy training for teachers, community dialogues against early marriage, and girls' clubs across 4 Afar primary schools.",
+    "details": "Supported by the British Council Civil Society Support Programme (CSSP) to keep adolescent girls in school.",
+    "coverPhoto": "assets/img/projects/cssp-girls-education-british-council.jpg",
+    "gallery": [
+      "assets/img/projects/cssp-girls-education-british-council.jpg",
+      "assets/img/projects/cssp-capacity-building.jpg",
+      "assets/img/projects/cssp-girls-community.jpg"
+    ]
+  },
+  {
+    "slug": "drought-relief-school-feeding",
+    "title": "El Niño Drought Relief & School Feeding",
+    "region": "Sefi Beret & Komame, Afar & Amhara",
+    "category": "livelihood afar amhara",
+    "date": "2016–2021",
+    "status": "Completed",
+    "badgeType": "green",
+    "funder": "IDRB-Ethiopia & Emergency Donors",
+    "summary": "Emergency food distribution, cooking oil, fortified biscuits, and daily school feeding protecting children from drought-induced malnutrition.",
+    "details": "Provided vital nutrition and emergency food relief to pastoralist families and school children during severe drought cycles.",
+    "coverPhoto": "assets/img/projects/relief-school-feeding-sefi-beret.jpg",
+    "gallery": [
+      "assets/img/projects/relief-school-feeding-sefi-beret.jpg",
+      "assets/img/projects/relief-food-komame-kg-1.jpg",
+      "assets/img/projects/relief-oil-distribution.jpg"
+    ]
+  },
+  {
+    "slug": "climate-resilient-seed-distribution",
+    "title": "Seed Distribution for 700+ Farmers",
+    "region": "Afar & Amhara Agro-Pastoralist Belt",
+    "category": "livelihood afar amhara",
+    "date": "2019–2022",
+    "status": "Completed",
+    "badgeType": "green",
+    "funder": "CPA-UK & PELUM Partners",
+    "summary": "Drought-tolerant seed packages, small-scale irrigation tools, and agro-ecological training reaching 700+ farming households.",
+    "details": "Strengthened household food security and climate adaptation across 700+ smallholder and agro-pastoralist farms.",
+    "coverPhoto": "assets/img/projects/seed-distribution-700-farmers-1.jpg",
+    "gallery": [
+      "assets/img/projects/seed-distribution-700-farmers-1.jpg",
+      "assets/img/projects/seed-distribution-700-farmers-2.jpg",
+      "assets/img/projects/school-farm-irrigation.jpg"
+    ]
+  },
+  {
+    "slug": "child-sponsorship-uniform-support",
+    "title": "Child Sponsorship & Scholastic Support",
+    "region": "Afar & Addis Ababa (Goro)",
+    "category": "education afar ongoing",
+    "date": "Ongoing",
+    "status": "Active Program",
+    "badgeType": "green",
+    "funder": "Redeemer Church St. Louis & Individual Sponsors",
+    "summary": "Annual uniforms, exercise books, bags, tutoring, and nutritional assistance for 150+ orphaned and vulnerable students.",
+    "details": "Direct child sponsorship program matching compassionate donors with vulnerable students for uninterrupted schooling.",
+    "coverPhoto": "assets/img/projects/uniform-support-classroom.jpg",
+    "gallery": [
+      "assets/img/projects/uniform-support-classroom.jpg",
+      "assets/img/projects/uniform-support-hall.jpg",
+      "assets/img/projects/uniform-tutorial-support.jpg"
+    ]
+  },
+  {
+    "slug": "school-farm-agro-ecology",
+    "title": "School Farm & Irrigation Initiative",
+    "region": "Sumu Robi Woreda, Afar",
+    "category": "livelihood education afar",
+    "date": "2021–Present",
+    "status": "Active",
+    "badgeType": "green",
+    "funder": "VWDO & Community Cooperatives",
+    "summary": "Demonstrating small-scale drip irrigation and vegetable farming on school grounds to supplement school feeding and teach youth.",
+    "details": "Produces fresh vegetables for school feeding programs while training pastoralist youth in climate-smart agriculture.",
+    "coverPhoto": "assets/img/projects/school-farm-crops.jpg",
+    "gallery": [
+      "assets/img/projects/school-farm-crops.jpg",
+      "assets/img/projects/school-farm-irrigation.jpg"
+    ]
+  },
+  {
+    "slug": "youth-sports-mentorship",
+    "title": "District Youth Sports & Mentorship",
+    "region": "Sumu Robi Woreda, Afar",
+    "category": "education afar",
+    "date": "2018–Present",
+    "status": "Active",
+    "badgeType": "green",
+    "funder": "VWDO & Local Youth Associations",
+    "summary": "Community football clubs and peer mentorship keeping adolescents engaged in positive teamwork, leadership, and schooling.",
+    "details": "Uses youth sports as a bridge for peer mentoring, school retention, and community cohesion across pastoralist kebeles.",
+    "coverPhoto": "assets/img/projects/district-football-club-1.jpg",
+    "gallery": [
+      "assets/img/projects/district-football-club-1.jpg",
+      "assets/img/projects/district-football-club-2.jpg",
+      "assets/img/projects/district-football-club-3.jpg"
+    ]
+  }
+]

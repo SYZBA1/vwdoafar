@@ -31,7 +31,7 @@
       <h1>User account</h1>
       <div class="login-tabs">
         <button id="loginTab" class="active" type="button">Log in</button>
-        <button id="requestTab" type="button">Request new password</button>
+        <button id="requestTab" type="button">New Staff / Password Request</button>
       </div>
       <form id="loginForm">
         <div class="login-field"><label for="username">Email or username *</label><input id="username" name="username" autocomplete="username" required></div>
@@ -39,9 +39,11 @@
         <button class="login-submit" type="submit">Log in</button>
       </form>
       <form id="requestForm" class="request-panel">
-        <div class="login-field"><label for="requestEmail">Email address *</label><input id="requestEmail" name="email" type="email" required></div>
-        <div class="login-field"><label for="requestRole">Requested role</label><select id="requestRole" name="role"><option>Staff</option></select></div>
-        <button class="login-submit" type="submit">Request password</button>
+        <div class="login-field"><label for="requestType">Request type *</label><select id="requestType" name="requestType" style="height:42px;border:1px solid #9baaa2;padding:.5rem .75rem;font:inherit;"><option value="New Staff Access">New Staff Account Request</option><option value="Password Reset">New / Reset Password Request</option></select></div>
+        <div class="login-field"><label for="requestName">Full name *</label><input id="requestName" name="fullName" type="text" required placeholder="Your full name"></div>
+        <div class="login-field"><label for="requestEmail">Email address *</label><input id="requestEmail" name="email" type="email" required placeholder="name@vwdoafar.org"></div>
+        <div class="login-field"><label for="requestRole">Requested role</label><select id="requestRole" name="role" style="height:42px;border:1px solid #9baaa2;padding:.5rem .75rem;font:inherit;"><option value="staff">Field Staff</option><option value="editor">Program Editor</option><option value="admin">Administrator</option></select></div>
+        <button class="login-submit" type="submit">Submit Request for Approval</button>
       </form>
       <div id="loginMessage" class="login-message" role="status"></div>
     </div>
@@ -52,7 +54,7 @@
     loginTab.onclick=()=>{loginTab.classList.add("active");requestTab.classList.remove("active");loginForm.style.display="block";requestForm.style.display="none";message.textContent=""};
     requestTab.onclick=()=>{requestTab.classList.add("active");loginTab.classList.remove("active");loginForm.style.display="none";requestForm.style.display="block";message.textContent=""};
     loginForm.onsubmit=async e=>{e.preventDefault();message.textContent="Signing in…";const body={username:username.value,password:password.value};try{const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Login failed");location.href=d.role==="admin"?"admin/index.html":"staff/index.html"}catch(err){message.textContent=err.message}};
-    requestForm.onsubmit=async e=>{e.preventDefault();message.textContent="Submitting…";try{const r=await fetch("/api/request-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:requestEmail.value,role:requestRole.value})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed");message.style.color="#145924";message.textContent=d.message}catch(err){message.style.color="#a12b25";message.textContent=err.message}};
+    requestForm.onsubmit=async e=>{e.preventDefault();message.textContent="Submitting…";try{const r=await fetch("/api/request-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:requestName.value,email:requestEmail.value,requestType:requestType.value,role:requestRole.value})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed");message.style.color="#145924";message.textContent=d.message;requestForm.reset()}catch(err){message.style.color="#a12b25";message.textContent=err.message}};
   </script>
 </body>
 </html>
